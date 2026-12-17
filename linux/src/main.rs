@@ -5,6 +5,7 @@
 
 mod application;
 mod config;
+mod display;
 mod libvirt;
 mod system_check;
 #[cfg(test)]
@@ -39,7 +40,8 @@ fn main() -> glib::ExitCode {
 
     gio::resources_register_include!("hostel.gresource").expect("Failed to register resources");
 
-    HostelApplication::new().run()
+    let args: Vec<String> = std::env::args().collect();
+    HostelApplication::for_args(&args).run()
 }
 
 /// Picks the directory gettext reads translations from: the first candidate

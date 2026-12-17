@@ -10,8 +10,9 @@ Hostel is a native app on two platforms:
 - **macOS (Apple Silicon):** Swift and SwiftUI, with Apple's Virtualization
   framework (planned)
 
-> **Status: early preview (51.alpha).** The Linux app has its system check;
-> creating and running virtual machines follows. See [docs/PLAN.md](docs/PLAN.md)
+> **Status: early preview (51.alpha).** The Linux app has its system check
+> and a working prototype of its own VM display; creating and running
+> virtual machines follows. See [docs/PLAN.md](docs/PLAN.md)
 > and the [feature matrix](shared/FEATURES.md).
 
 ## Features

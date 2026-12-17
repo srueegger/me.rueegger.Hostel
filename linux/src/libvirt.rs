@@ -4,7 +4,7 @@
 //! The libvirt side of the system check. These calls block; run them off the
 //! GTK main thread.
 
-use hostel_core::system_check::libvirt::{LibvirtFailure, SESSION_URI, SYSTEM_URI};
+use hostel_core::system_check::libvirt::{LibvirtFailure, SESSION_URI, SYSTEM_SOCKETS, SYSTEM_URI};
 use virt::connect::Connect;
 
 /// libvirt encodes versions as major * 1_000_000 + minor * 1_000 + release.
@@ -34,9 +34,16 @@ pub fn check_session() -> Result<Option<String>, LibvirtFailure> {
 
 /// Opens the host's system libvirt read-only. A read-write connection could
 /// make polkit ask for a password; the system check must never do that.
-pub fn check_system() -> Result<Option<String>, LibvirtFailure> {
+/// `None` when no daemon socket exists.
+pub fn check_system() -> Option<Result<Option<String>, LibvirtFailure>> {
+    if !SYSTEM_SOCKETS
+        .iter()
+        .any(|socket| std::path::Path::new(socket).exists())
+    {
+        return None;
+    }
     virt::error::clear_error_callback();
-    outcome(Connect::open_read_only(Some(SYSTEM_URI)))
+    Some(outcome(Connect::open_read_only(Some(SYSTEM_URI))))
 }
 
 #[cfg(test)]

@@ -5,6 +5,7 @@
 //! expandable row per check, with an explanation and, where possible, a
 //! command to copy.
 
+pub mod report;
 pub mod texts;
 
 use std::cell::RefCell;

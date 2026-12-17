@@ -312,7 +312,7 @@ JSON Schema für die Validierung etabliert ist.
 ### E4 – Anzeigetechnik
 
 Entschieden (D11): ein eigenes GTK4-Widget in Hostel (`linux/src/display/`) auf Basis von
-`spice-client-glib`.
+`spice-client-glib`. In Phase 3 auf echter Hardware bestätigt (`shared/docs/display.md`).
 
 | Aufgabe | Umsetzung |
 |---|---|
@@ -354,7 +354,7 @@ Entschieden: macOS 27, nur Apple Silicon (siehe D9).
    - Flatpak-Manifest (je nach E1 zunächst ohne QEMU-Module), Skripte `vm-*.sh` und `release.sh`
    - CI-Workflow inklusive Veröffentlichung auf `flatpak.rueegger.dev`
    - LICENSE (MPL-2.0), README und CLAUDE.md
-3. **Anzeige-Prototyp:** Minimales eigenes Widget (Bild, Tastatur, absolute Maus,
+3. **Anzeige-Prototyp (abgeschlossen, siehe `shared/docs/display.md`):** Minimales eigenes Widget (Bild, Tastatur, absolute Maus,
    Auflösungsanpassung) gegen eine laufende VM auf dem KVM-Rechner. Vergleich mit rdw4-spice.
    Samuel testet Eingabeverzögerung, Schweizer Tastatur, HiDPI und Zwischenablage.
    Ergebnis in `shared/docs/display.md`.

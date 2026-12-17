@@ -5,14 +5,22 @@
 //!
 //! The frontend opens the connection (it links libvirt); the core decides
 //! what the outcome means and which fix to suggest. libvirt reports most
-//! connection problems only as text, so the classification looks at the
-//! error message.
+//! connection problems only as text, and translated: so a missing daemon is
+//! recognised by its missing socket, and the error message is only a
+//! fallback for English.
 
 use super::host::{Distro, HostInfo};
 use super::{AfterFix, Check, CheckId, Finding, Fix, FlatpakPermission, Status};
 
 pub const SESSION_URI: &str = "qemu:///session";
 pub const SYSTEM_URI: &str = "qemu:///system";
+
+/// The read-only sockets of the host's system libvirt: the modular QEMU
+/// daemon and the monolithic libvirtd. One of them exists while it runs.
+pub const SYSTEM_SOCKETS: [&str; 2] = [
+    "/run/libvirt/virtqemud-sock-ro",
+    "/run/libvirt/libvirt-sock-ro",
+];
 
 /// Why a libvirt connection failed.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -84,12 +92,19 @@ pub fn session_check(outcome: Result<Option<String>, LibvirtFailure>, host: &Hos
 /// This connection is optional: it offers bridged networking and virtual
 /// machines that keep running without Hostel. Problems therefore only make
 /// it unavailable, never an error.
-pub fn system_check(outcome: Result<Option<String>, LibvirtFailure>, host: &HostInfo) -> Check {
+///
+/// `outcome` is `None` when no socket exists (see [`SYSTEM_SOCKETS`]); then
+/// there is nothing to connect to.
+pub fn system_check(
+    outcome: Option<Result<Option<String>, LibvirtFailure>>,
+    host: &HostInfo,
+) -> Check {
     let uri = SYSTEM_URI.to_string();
     let sandbox_blocks = host
         .flatpak
         .as_ref()
         .is_some_and(|info| !info.has_run_libvirt());
+    let outcome = outcome.unwrap_or(Err(LibvirtFailure::NotRunning));
     match outcome {
         Ok(version) => Check::new(
             CheckId::LibvirtSystem,
@@ -233,7 +248,7 @@ mod tests {
     #[test]
     fn system_blocked_by_sandbox_suggests_override() {
         let check = system_check(
-            Err(LibvirtFailure::NotRunning),
+            None,
             &host(Some(
                 "[Application]\nname=me.rueegger.Hostel\n[Context]\ndevices=kvm;\n",
             )),
@@ -254,7 +269,7 @@ mod tests {
     #[test]
     fn system_not_installed_suggests_install() {
         let check = system_check(
-            Err(LibvirtFailure::NotRunning),
+            None,
             &host(Some(
                 "[Application]\nname=me.rueegger.Hostel\n[Context]\nfilesystems=/run/libvirt;\n",
             )),
@@ -270,10 +285,22 @@ mod tests {
 
     #[test]
     fn system_permission_suggests_group() {
-        let check = system_check(Err(LibvirtFailure::PermissionDenied), &host(None));
+        let check = system_check(Some(Err(LibvirtFailure::PermissionDenied)), &host(None));
         let fix = check.fix.unwrap();
         assert!(fix.command.contains("usermod -aG libvirt"));
         assert_eq!(fix.after, AfterFix::LogOutAndIn);
+    }
+
+    #[test]
+    fn system_ok_and_translated_errors() {
+        let ok = system_check(Some(Ok(Some("12.6.0".into()))), &host(None));
+        assert_eq!(ok.status, Status::Ok);
+        // A German libvirt message does not match the English patterns; it
+        // stays a generic failure instead of a wrong diagnosis.
+        let german = LibvirtFailure::from_message(
+            "Socket-Erstellung zu '/run/libvirt/virtqemud-sock-ro' fehlgeschlagen: Datei oder Verzeichnis nicht gefunden",
+        );
+        assert!(matches!(german, LibvirtFailure::Other(_)));
     }
 
     #[test]

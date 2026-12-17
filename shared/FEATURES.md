@@ -3,7 +3,7 @@
 Welche Option auf welcher Plattform wie umgesetzt wird. Diese Datei wird bei jeder
 Änderung an Funktionen mitgepflegt.
 
-Stand: 2026-12-17 (51.alpha: Systemcheck unter Linux umgesetzt, alles andere geplant)
+Stand: 2026-12-17 (51.alpha: Systemcheck und Anzeige-Prototyp unter Linux umgesetzt, alles andere geplant)
 
 Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkung · ❌ technisch nicht verfügbar · ❓ noch zu prüfen
 
@@ -42,7 +42,7 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Bootreihenfolge | ✅ | ❌ nicht konfigurierbar |
 | Starten, Stoppen, Pausieren | ✅ | ✅ |
 | Snapshots | ✅ libvirt-Snapshots (qcow2) | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
-| Eingebettete Anzeige | ✅ eigenes GTK4-Widget auf `spice-client-glib` (Prototyp in Phase 3) | ✅ `VZVirtualMachineView` |
+| Eingebettete Anzeige | 🟢 Prototyp: eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)); in die VM-Verwaltung eingebunden ab Phase 4 | ✅ `VZVirtualMachineView` |
 
 ## Gast einrichten (Funktionen auf Knopfdruck)
 
@@ -50,5 +50,5 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 |---|---|---|---|
 | Gemeinsame Zwischenablage | ✅ SPICE-Agent-Kanal | ✅ `VZSpiceAgentPortAttachment` (macOS 13+, Linux-Gäste) | `spice-vdagent` |
 | Geteilte Ordner | ⚠️ virtiofs (im Flatpak-Session-Modus ❓) | ✅ `VZVirtioFileSystemDeviceConfiguration` | Mount-Befehl bzw. Treiber |
-| Auflösung automatisch anpassen | ✅ SPICE-Agent / D-Bus-Display | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
+| Auflösung automatisch anpassen | 🟢 im Prototyp: SPICE-Agent, in Gerätepixeln (fraktionale Skalierung) | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
 | USB-Weiterleitung | ⚠️ SPICE usbredir, braucht `--device=usb` | ❌ | – |

@@ -39,6 +39,7 @@ jobs:
             build-essential meson ninja-build pkg-config git \
             rustup cmake clang \
             libgtk-4-dev libadwaita-1-dev libvirt-dev \
+            libspice-client-glib-2.0-dev libusb-1.0-0-dev \
             libglib2.0-dev-bin libxml2-utils adwaita-icon-theme \
             gettext desktop-file-utils appstream \
             xvfb xauth dbus-daemon

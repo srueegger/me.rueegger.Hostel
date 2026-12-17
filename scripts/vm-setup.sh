@@ -40,6 +40,7 @@ multipass exec "$VM_NAME" -- bash -c '
         build-essential meson ninja-build pkg-config git cmake clang \
         rustup \
         libgtk-4-dev libadwaita-1-dev libvirt-dev \
+        libspice-client-glib-2.0-dev libusb-1.0-0-dev \
         libglib2.0-dev-bin libxml2-utils \
         gettext desktop-file-utils appstream \
         python3-aiohttp python3-tomlkit \

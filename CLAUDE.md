@@ -11,7 +11,21 @@ matrix (keep it current with every feature change): [shared/FEATURES.md](shared/
   VM (`scripts/vm-update.sh` updates it).
 - The VM has **no KVM** (no nested virtualization through Multipass on Apple
   Silicon). Builds, unit/UI tests and the system check work there; real
-  guests run on a separate Linux machine with KVM (being set up).
+  guests run on the KVM test machine below.
+
+### KVM test machine
+- `compresso@minix1` (Minix, i5-12600H, 14 GB, Ubuntu 26.04, GNOME on
+  Wayland), reached by SSH key; override with `HOSTEL_KVM_HOST`.
+- **No sudo** (it asks for a password): everything runs as user Flatpaks.
+  `org.flatpak.Builder`, `org.gnome.Sdk//51` and the rust-stable extension
+  are user installations there. Ubuntu's own GTK (4.22) is too old to build
+  Hostel directly.
+- `scripts/kvm-flatpak.sh` syncs the tree (`kvm-sync.sh`) and builds and
+  installs the x86_64 Flatpak there; `scripts/kvm-prototype.sh <iso>` starts
+  the display prototype on its desktop (ISOs in `~/Downloads`, e.g.
+  `Fedora-Workstation-Live-45-1.4.x86_64.iso`). Samuel looks at the screen;
+  screenshots from outside are not possible under Wayland.
+- `flatpak run me.rueegger.Hostel --check` prints the system check over SSH.
 - The repo is mounted at `/home/ubuntu/hostel`. Build dirs stay in the VM's
   own home (`~/build`, `~/build-run`, `~/flatpak`); `sed -i` fails on the mount.
 - The VM has no graphical session: `scripts/vm-run.sh [seconds] [locale]`
@@ -65,6 +79,15 @@ scripts/vm-enter.sh          # shell inside the VM
   `GETTEXT_PACKAGE`, `LOCALEDIR`, `PKGDATADIR` (`linux/src/config.rs`); the
   scripts set them.
 
+## Display
+- `linux/src/display/`: Hostel's own GTK 4 SPICE widget (`HostelDisplay`),
+  keymap (GDK keycode → PC scan code), geometry. Results, design and known
+  gaps: [shared/docs/display.md](shared/docs/display.md).
+- Developer option `hostel --prototype-vm <iso>` (own instance, untranslated
+  on purpose) boots an ISO in a temporary `qemu:///session` domain.
+- Always use `gdk::Surface::scale()` (fractional) for device pixels, never
+  `Widget::scale_factor()` (rounded up).
+
 ## Translations
 - English source, German (`linux/po/de.po`) always complete, Swiss spelling
   (ss, no ß), formal "Sie", quotes «…».
@@ -82,9 +105,11 @@ scripts/vm-enter.sh          # shell inside the VM
 - Release branches `release-X.Y`, tags `vX.Y`.
 
 ## Flatpak
-- Manifest `me.rueegger.Hostel.yml` (GNOME 51). Bundles libvirt (with the
-  monitor-socket patch in `build-aux/flatpak/`) and its dependencies; QEMU
-  follows in Phase 4. Permissions: `kvm`, `dri`, network, `/run/libvirt`;
+- Manifest `me.rueegger.Hostel.yml` (GNOME 51). Bundles QEMU 11 (x86_64 and
+  aarch64 targets, SPICE, slirp, edk2 from the QEMU tarball), libvirt (with
+  the monitor-socket patch in `build-aux/flatpak/`) and spice-client-glib
+  without its GTK 3 widget. Permissions: `kvm`, `dri`, network, pulseaudio,
+  `/run/libvirt`;
   never `--device=all` or `--filesystem=host` (Flathub later).
 - All sources pinned with sha256, the build is offline (`cargo-sources.json`).
 - **No blanket `cargo update`**; update crates one by one and run

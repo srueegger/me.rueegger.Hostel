@@ -19,6 +19,8 @@ finish-args:
   - --device=kvm
   # Guest networking (user-mode networking runs inside the sandbox)
   - --share=network
+  # Guest sound
+  - --socket=pulseaudio
   # The host's system-wide libvirt (optional: bridged networking, virtual
   # machines that keep running without Hostel)
   - --filesystem=/run/libvirt
@@ -35,8 +37,136 @@ cleanup:
   - '*.a'
 
 modules:
+  # SPICE protocol headers, shared by the SPICE server (QEMU) and client
+  - name: spice-protocol
+    buildsystem: meson
+    sources:
+      - type: archive
+        url: https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v0.14.5/spice-protocol-v0.14.5.tar.gz
+        sha256: 1be179b3dfbb23946432275f4b7a4b59bb5e9acc25c3128bc930b8264a9f0a20
+        x-checker-data:
+          type: anitya
+          project-id: 14892
+          stable-only: true
+          url-template: https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v$version/spice-protocol-v$version.tar.gz
+
+  # QEMU runs the virtual machines (KVM, SPICE display, user-mode networking).
+  # Its release tarball brings the UEFI firmware (edk2).
+  - name: qemu
+    config-opts:
+      - --target-list=x86_64-softmmu,aarch64-softmmu
+      - --enable-kvm
+      - --enable-spice
+      - --enable-spice-protocol
+      - --enable-slirp
+      - --enable-fdt=system
+      - --enable-attr
+      - --enable-iconv
+      - --enable-malloc-trim
+      - --audio-drv-list=pa
+      - --disable-download
+      - --disable-docs
+      - --disable-debug-info
+      - --disable-werror
+      - --disable-user
+      - --disable-linux-user
+      - --disable-bsd-user
+      - --disable-xen
+      - --disable-glusterfs
+      - --disable-sdl
+      - --disable-gtk
+      - --disable-opengl
+      - --disable-oss
+      - --python=/usr/bin/python3
+    sources:
+      - type: archive
+        url: https://download.qemu.org/qemu-11.0.1.tar.xz
+        sha256: 0d235f5820278d914a3155ec27af8e4258d697ea892895570807d69c0cb8cd64
+        x-checker-data:
+          type: anitya
+          project-id: 13607
+          url-template: https://download.qemu.org/qemu-$version.tar.xz
+    cleanup:
+      - /share/applications
+      - /share/icons
+      - /include
+    modules:
+      # Build tool only (QEMU's Python venv)
+      - name: python3-distlib
+        buildsystem: simple
+        build-commands:
+          - pip3 install --no-index --find-links="file://${PWD}" --prefix="${FLATPAK_DEST}"
+            --no-build-isolation distlib
+        sources:
+          - type: file
+            url: https://files.pythonhosted.org/packages/c9/02/bd72be9134d25ed783ecbbc38a539ffaefbf90c78418c7fb7229600dbac7/distlib-0.4.3.tar.gz
+            sha256: f152097224a0ae24be5a0f6bae1b9359af82133bce63f98a95f86cae1aede9ed
+        cleanup:
+          - '*'
+      - name: slirp
+        buildsystem: meson
+        sources:
+          - type: archive
+            url: https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.1.tar.gz
+            sha256: 9aef0c439abb5126f935ffec56be7da45a3dec7b8ba4a163d7ede74749f97d56
+      - name: spice-server
+        buildsystem: autotools
+        config-opts:
+          - --disable-lz4
+          - --disable-manual
+          - --disable-test
+        sources:
+          - type: archive
+            url: https://www.spice-space.org/download/releases/spice-0.16.0.tar.bz2
+            sha256: 0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d
+      - name: dtc
+        buildsystem: meson
+        config-opts:
+          - -Dtests=false
+          - -Dpython=disabled
+        sources:
+          - type: archive
+            url: https://git.kernel.org/pub/scm/utils/dtc/dtc.git/snapshot/v1.8.1.tar.gz
+            sha256: a6bea318d8d4c80ad9637a0c94571ba1148d482604006f02b70e70126ac2310b
+
+  # SPICE client library (without its GTK 3 widget): Hostel draws the
+  # display with its own GTK 4 widget (docs/PLAN.md, D11).
+  - name: spice-client-glib
+    buildsystem: meson
+    config-opts:
+      - -Dgtk=disabled
+      - -Dwebdav=disabled
+      - -Dusbredir=disabled
+      - -Dsmartcard=disabled
+      - -Dpolkit=disabled
+      - -Dintrospection=disabled
+      - -Dvapi=disabled
+      - -Dgtk_doc=disabled
+    sources:
+      - type: archive
+        url: https://www.spice-space.org/download/gtk/spice-gtk-0.43.tar.xz
+        sha256: cee26e5b2d22909f35b40a94398d1e863ca3962ee46494ca97aab206abc3203b
+        x-checker-data:
+          type: anitya
+          project-id: 11576
+          stable-only: true
+          url-template: https://www.spice-space.org/download/gtk/spice-gtk-$version.tar.xz
+    modules:
+      # Build tool only (code generator)
+      - name: python-pyparsing
+        buildsystem: simple
+        build-commands:
+          - pip3 install --verbose --exists-action=i --no-index --find-links=file://${PWD}
+            --prefix=${FLATPAK_DEST} pyparsing --no-build-isolation
+        sources:
+          - type: file
+            url: https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl
+            sha256: ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4
+        cleanup:
+          - '*'
+
   # libvirt with the QEMU driver; the session daemon starts inside the
-  # sandbox. QEMU itself follows with the virtual machine management.
+  # sandbox.
   - name: libvirt
     buildsystem: meson
     build-options:
