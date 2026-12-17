@@ -1,0 +1,17 @@
+[package]
+name = "hostel-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Toolkit-independent core of Hostel: system check, VM configuration format"
+
+# No GTK, GLib, gettext, UniFFI or Apple frameworks here: the core is shared
+# by the GNOME app and the macOS app. Texts shown to users live in the
+# frontends; the core only reports structured results.
+
+[dependencies]
+# statvfs for the free disk space check
+rustix = { version = "1.1.6", features = ["fs"] }

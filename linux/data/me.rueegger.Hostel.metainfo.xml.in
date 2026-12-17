@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>me.rueegger.Hostel</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+
+  <name>Hostel</name>
+  <summary>Run and manage virtual machines</summary>
+
+  <developer id="me.rueegger">
+    <name translate="no">Samuel Rüegger</name>
+  </developer>
+
+  <description>
+    <p>
+      Hostel runs virtual machines on your computer. It is as easy to use as
+      it gets, yet lets you change every setting that matters: processor
+      cores, memory, disks, firmware, Secure Boot, TPM, networking and
+      display.
+    </p>
+    <p>
+      A system check tells you whether your computer is ready for virtual
+      machines and, if it is not, exactly what to do about it.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">me.rueegger.Hostel.desktop</launchable>
+
+  <url type="homepage">https://github.com/srueegger/me.rueegger.Hostel</url>
+  <url type="bugtracker">https://github.com/srueegger/me.rueegger.Hostel/issues</url>
+  <url type="vcs-browser">https://github.com/srueegger/me.rueegger.Hostel</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#f9d38c</color>
+    <color type="primary" scheme_preference="dark">#865e3c</color>
+  </branding>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="51.alpha" date="2026-12-17" type="development">
+      <description>
+        <p>First preview: the system check.</p>
+        <ul>
+          <li>Checks processor virtualization, KVM, VirtualBox modules, the virtual machine service, sandbox permissions and free disk space</li>
+          <li>Shows advanced features: device passthrough (IOMMU) and nested virtualization</li>
+          <li>Explains every problem and offers a command to fix it</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+</component>

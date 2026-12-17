@@ -1,0 +1,4 @@
+/* Fix commands in the system check */
+.command {
+    padding: 6px 6px 6px 12px;
+}

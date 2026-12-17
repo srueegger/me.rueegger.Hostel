@@ -1,0 +1,532 @@
+# German translation for Hostel
+# Copyright (C) 2026 Samuel Rüegger
+# This file is distributed under the same license as the hostel package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hostel 51.alpha\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 19:34+0100\n"
+"PO-Revision-Date: 2026-12-17\n"
+"Last-Translator: Samuel Rüegger\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: linux/data/me.rueegger.Hostel.desktop.in:2
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:7
+msgid "Hostel"
+msgstr "Hostel"
+
+#: linux/data/me.rueegger.Hostel.desktop.in:3
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:8
+msgid "Run and manage virtual machines"
+msgstr "Virtuelle Maschinen ausführen und verwalten"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: linux/data/me.rueegger.Hostel.desktop.in:11
+msgid "vm;virtual;machine;virtualization;qemu;kvm;libvirt;emulator;"
+msgstr "vm;virtuell;maschine;virtualisierung;qemu;kvm;libvirt;emulator;"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:15
+msgid ""
+"Hostel runs virtual machines on your computer. It is as easy to use as it "
+"gets, yet lets you change every setting that matters: processor cores, "
+"memory, disks, firmware, Secure Boot, TPM, networking and display."
+msgstr "Hostel führt virtuelle Maschinen auf Ihrem Computer aus. Es ist so einfach wie möglich zu bedienen und lässt Sie trotzdem jede wichtige Einstellung ändern: Prozessorkerne, Arbeitsspeicher, Datenträger, Firmware, Secure Boot, TPM, Netzwerk und Anzeige."
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:21
+msgid ""
+"A system check tells you whether your computer is ready for virtual machines "
+"and, if it is not, exactly what to do about it."
+msgstr "Ein Systemcheck zeigt, ob Ihr Computer für virtuelle Maschinen bereit ist, und wenn nicht, was genau zu tun ist."
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:43
+msgid "First preview: the system check."
+msgstr "Erste Vorschau: der Systemcheck."
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:45
+msgid ""
+"Checks processor virtualization, KVM, VirtualBox modules, the virtual "
+"machine service, sandbox permissions and free disk space"
+msgstr "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:46
+msgid ""
+"Shows advanced features: device passthrough (IOMMU) and nested virtualization"
+msgstr "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte Virtualisierung"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:47
+msgid "Explains every problem and offers a command to fix it"
+msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
+
+#: linux/data/me.rueegger.Hostel.gschema.xml:7
+msgid "Window width"
+msgstr "Fensterbreite"
+
+#: linux/data/me.rueegger.Hostel.gschema.xml:12
+msgid "Window height"
+msgstr "Fensterhöhe"
+
+#: linux/data/me.rueegger.Hostel.gschema.xml:17
+msgid "Whether the window is maximized"
+msgstr "Ob das Fenster maximiert ist"
+
+#: linux/data/me.rueegger.Hostel.gschema.xml:22
+msgid "Whether the system check was shown once"
+msgstr "Ob der Systemcheck bereits einmal angezeigt wurde"
+
+#: linux/data/me.rueegger.Hostel.gschema.xml:23
+msgid "The system check opens by itself on the first start."
+msgstr "Der Systemcheck öffnet sich beim ersten Start von selbst."
+
+#: linux/data/ui/window.ui:9
+msgid "_System Check"
+msgstr "_Systemcheck"
+
+#: linux/data/ui/window.ui:15
+msgid "_Keyboard Shortcuts"
+msgstr "_Tastenkürzel"
+
+#: linux/data/ui/window.ui:19
+msgid "_About Hostel"
+msgstr "_Info zu Hostel"
+
+#: linux/data/ui/window.ui:44
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#: linux/data/ui/window.ui:54
+msgid "No Virtual Machines"
+msgstr "Keine virtuellen Maschinen"
+
+#: linux/data/ui/window.ui:55
+msgid ""
+"Creating virtual machines follows in a later version. You can already check "
+"whether this computer is ready for them."
+msgstr "Virtuelle Maschinen erstellen folgt in einer späteren Version. Sie können aber schon prüfen, ob dieser Computer dafür bereit ist."
+
+#: linux/data/ui/window.ui:58
+msgid "_Run System Check"
+msgstr "Systemcheck _ausführen"
+
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:135
+msgid "System Check"
+msgstr "Systemcheck"
+
+#: linux/data/ui/system_check_page.ui:16
+msgid "Check Again"
+msgstr "Erneut prüfen"
+
+#: linux/data/ui/system_check_page.ui:29
+msgid "Checking This Computer…"
+msgstr "Dieser Computer wird geprüft …"
+
+#. Translators: Replace "translator-credits" with your name/username,
+#. and optionally an email or URL.
+#: linux/src/application.rs:93
+msgid "translator-credits"
+msgstr "Samuel Rüegger"
+
+#: linux/src/application.rs:95
+msgid "Built On"
+msgstr "Basiert auf"
+
+#: linux/src/window.rs:136
+msgid "Show Keyboard Shortcuts"
+msgstr "Tastenkürzel anzeigen"
+
+#: linux/src/window.rs:137
+msgid "Close Window"
+msgstr "Fenster schliessen"
+
+#: linux/src/window.rs:138
+msgid "Quit"
+msgstr "Beenden"
+
+#: linux/src/system_check/mod.rs:192
+msgid "Run this command in a terminal:"
+msgstr "Führen Sie diesen Befehl in einem Terminal aus:"
+
+#: linux/src/system_check/mod.rs:238
+msgid "Copy"
+msgstr "Kopieren"
+
+#: linux/src/system_check/mod.rs:249
+msgid "Command copied"
+msgstr "Befehl kopiert"
+
+#: linux/src/system_check/texts.rs:48
+msgid "Virtualization"
+msgstr "Virtualisierung"
+
+#: linux/src/system_check/texts.rs:49
+msgid "Virtual Machine Service"
+msgstr "Dienst für virtuelle Maschinen"
+
+#: linux/src/system_check/texts.rs:50
+msgid "Storage"
+msgstr "Speicher"
+
+#: linux/src/system_check/texts.rs:51
+msgid "Advanced Features"
+msgstr "Erweiterte Funktionen"
+
+#: linux/src/system_check/texts.rs:58
+msgid ""
+"Not needed for everyday use. Only required for device passthrough and "
+"virtual machines inside virtual machines."
+msgstr "Für den Alltag nicht nötig. Nur für die Durchreichung von Geräten und für virtuelle Maschinen in virtuellen Maschinen."
+
+#: linux/src/system_check/texts.rs:67
+msgid "Processor Virtualization"
+msgstr "Prozessorvirtualisierung"
+
+#: linux/src/system_check/texts.rs:68
+msgid "KVM"
+msgstr "KVM"
+
+#: linux/src/system_check/texts.rs:69
+msgid "VirtualBox"
+msgstr "VirtualBox"
+
+#: linux/src/system_check/texts.rs:70
+msgid "Sandbox Permissions"
+msgstr "Sandbox-Berechtigungen"
+
+#: linux/src/system_check/texts.rs:71
+msgid "Personal Virtual Machines"
+msgstr "Persönliche virtuelle Maschinen"
+
+#: linux/src/system_check/texts.rs:72
+msgid "System Virtual Machines"
+msgstr "Systemweite virtuelle Maschinen"
+
+#: linux/src/system_check/texts.rs:73
+msgid "Free Disk Space"
+msgstr "Freier Speicherplatz"
+
+#: linux/src/system_check/texts.rs:74
+msgid "Device Passthrough (IOMMU)"
+msgstr "Geräte-Durchreichung (IOMMU)"
+
+#: linux/src/system_check/texts.rs:75
+msgid "Nested Virtualization"
+msgstr "Verschachtelte Virtualisierung"
+
+#: linux/src/system_check/texts.rs:83
+msgid "hardware virtualization"
+msgstr "Hardware-Virtualisierung"
+
+#: linux/src/system_check/texts.rs:98
+#, rust-format
+msgid "{tech} is available"
+msgstr "{tech} ist verfügbar"
+
+#: linux/src/system_check/texts.rs:99
+msgid "The processor can run virtual machines at nearly full speed."
+msgstr "Der Prozessor kann virtuelle Maschinen mit nahezu voller Geschwindigkeit ausführen."
+
+#: linux/src/system_check/texts.rs:102
+#, rust-format
+msgid "{tech} is not available"
+msgstr "{tech} ist nicht verfügbar"
+
+#: linux/src/system_check/texts.rs:104
+msgid ""
+"The processor does not offer hardware virtualization, or it is switched off. "
+"Most computers can switch it on in the firmware settings (UEFI or BIOS), "
+"often called “Virtualization Technology”, “VT-x”, “AMD-V” or “SVM”."
+msgstr "Der Prozessor bietet keine Hardware-Virtualisierung an, oder sie ist ausgeschaltet. Bei den meisten Computern lässt sie sich in den Firmware-Einstellungen (UEFI oder BIOS) einschalten, oft unter «Virtualization Technology», «VT-x», «AMD-V» oder «SVM»."
+
+#: linux/src/system_check/texts.rs:108
+msgid "Decided by KVM"
+msgstr "Wird von KVM bestimmt"
+
+#: linux/src/system_check/texts.rs:110
+msgid ""
+"This processor does not report virtualization support directly. If KVM is "
+"available, virtual machines can run."
+msgstr "Dieser Prozessor meldet die Virtualisierungsunterstützung nicht direkt. Wenn KVM verfügbar ist, können virtuelle Maschinen laufen."
+
+#: linux/src/system_check/texts.rs:114
+msgid "Ready"
+msgstr "Bereit"
+
+#: linux/src/system_check/texts.rs:115
+msgid "Hostel can use KVM to run virtual machines with hardware acceleration."
+msgstr "Hostel kann KVM nutzen, um virtuelle Maschinen mit Hardwarebeschleunigung auszuführen."
+
+#: linux/src/system_check/texts.rs:118
+msgid "Not loaded"
+msgstr "Nicht geladen"
+
+#: linux/src/system_check/texts.rs:121
+#, rust-format
+msgid "The kernel module {module} is not loaded, so /dev/kvm does not exist."
+msgstr "Das Kernelmodul {module} ist nicht geladen, deshalb gibt es /dev/kvm nicht."
+
+#: linux/src/system_check/texts.rs:124
+msgid "The KVM kernel module is not loaded, so /dev/kvm does not exist."
+msgstr "Das KVM-Kernelmodul ist nicht geladen, deshalb gibt es /dev/kvm nicht."
+
+#: linux/src/system_check/texts.rs:128 linux/src/system_check/texts.rs:174
+msgid "Not available in the sandbox"
+msgstr "In der Sandbox nicht verfügbar"
+
+#: linux/src/system_check/texts.rs:129
+msgid ""
+"The computer has KVM, but the Flatpak sandbox does not give Hostel access "
+"to /dev/kvm."
+msgstr "Der Computer hat KVM, aber die Flatpak-Sandbox gibt Hostel keinen Zugriff auf /dev/kvm."
+
+#: linux/src/system_check/texts.rs:132 linux/src/system_check/texts.rs:170
+msgid "No permission"
+msgstr "Keine Berechtigung"
+
+#: linux/src/system_check/texts.rs:133
+msgid ""
+"/dev/kvm exists, but your user account is not allowed to use it. Adding it "
+"to the kvm group fixes this."
+msgstr "/dev/kvm ist vorhanden, aber Ihr Benutzerkonto darf es nicht verwenden. Die Aufnahme in die Gruppe kvm behebt das."
+
+#: linux/src/system_check/texts.rs:136
+msgid "No conflict"
+msgstr "Kein Konflikt"
+
+#: linux/src/system_check/texts.rs:137
+msgid "No VirtualBox kernel modules are loaded."
+msgstr "Es sind keine VirtualBox-Kernelmodule geladen."
+
+#: linux/src/system_check/texts.rs:140
+msgid "Kernel modules loaded"
+msgstr "Kernelmodule geladen"
+
+#: linux/src/system_check/texts.rs:143
+#, rust-format
+msgid ""
+"VirtualBox modules are loaded ({modules}). They can prevent KVM virtual "
+"machines from starting. Unload them while you use Hostel, or quit VirtualBox "
+"first."
+msgstr "VirtualBox-Module sind geladen ({modules}). Sie können verhindern, dass virtuelle Maschinen mit KVM starten. Entladen Sie sie, solange Sie Hostel verwenden, oder beenden Sie zuerst VirtualBox."
+
+#: linux/src/system_check/texts.rs:150
+#, rust-format
+msgid "Connected, libvirt {version}"
+msgstr "Verbunden, libvirt {version}"
+
+#: linux/src/system_check/texts.rs:151
+msgid "Connected"
+msgstr "Verbunden"
+
+#: linux/src/system_check/texts.rs:155
+msgid ""
+"The system-wide virtual machine service is running. It offers bridged "
+"networking and virtual machines that keep running when Hostel is closed."
+msgstr "Der systemweite Dienst für virtuelle Maschinen läuft. Er bietet Netzwerkbrücken und virtuelle Maschinen, die weiterlaufen, wenn Hostel geschlossen wird."
+
+#: linux/src/system_check/texts.rs:157
+msgid "Hostel can create and run virtual machines for your user account."
+msgstr "Hostel kann für Ihr Benutzerkonto virtuelle Maschinen erstellen und ausführen."
+
+#: linux/src/system_check/texts.rs:161
+msgid "Not running"
+msgstr "Läuft nicht"
+
+#: linux/src/system_check/texts.rs:164
+msgid ""
+"The system-wide virtual machine service (libvirt) is not installed or not "
+"running. Hostel works without it; it is only needed for bridged networking "
+"and virtual machines that keep running when Hostel is closed."
+msgstr "Der systemweite Dienst für virtuelle Maschinen (libvirt) ist nicht installiert oder läuft nicht. Hostel funktioniert auch ohne; er wird nur für Netzwerkbrücken und für virtuelle Maschinen benötigt, die weiterlaufen sollen, wenn Hostel geschlossen wird."
+
+#: linux/src/system_check/texts.rs:166
+msgid "The virtual machine service (libvirt) could not be started."
+msgstr "Der Dienst für virtuelle Maschinen (libvirt) konnte nicht gestartet werden."
+
+#: linux/src/system_check/texts.rs:171
+msgid ""
+"The virtual machine service refused the connection. Members of the libvirt "
+"group may use it."
+msgstr "Der Dienst für virtuelle Maschinen hat die Verbindung abgelehnt. Mitglieder der Gruppe libvirt dürfen ihn verwenden."
+
+#: linux/src/system_check/texts.rs:175
+msgid ""
+"The Flatpak sandbox does not give Hostel access to the system-wide virtual "
+"machine service."
+msgstr "Die Flatpak-Sandbox gibt Hostel keinen Zugriff auf den systemweiten Dienst für virtuelle Maschinen."
+
+#: linux/src/system_check/texts.rs:178
+msgid "Connection failed"
+msgstr "Verbindung fehlgeschlagen"
+
+#: linux/src/system_check/texts.rs:180
+#, rust-format
+msgid "The virtual machine service reported an error: {message}"
+msgstr "Der Dienst für virtuelle Maschinen hat einen Fehler gemeldet: {message}"
+
+#: linux/src/system_check/texts.rs:185
+msgid "Not running in a sandbox"
+msgstr "Läuft nicht in einer Sandbox"
+
+#: linux/src/system_check/texts.rs:186
+msgid ""
+"Hostel runs without Flatpak, so there are no sandbox permissions to check."
+msgstr "Hostel läuft ohne Flatpak, es gibt also keine Sandbox-Berechtigungen zu prüfen."
+
+#: linux/src/system_check/texts.rs:189
+msgid "Complete"
+msgstr "Vollständig"
+
+#: linux/src/system_check/texts.rs:190
+msgid "The sandbox gives Hostel everything it needs."
+msgstr "Die Sandbox gibt Hostel alles, was es braucht."
+
+#: linux/src/system_check/texts.rs:193
+msgid "Permissions missing"
+msgstr "Berechtigungen fehlen"
+
+#: linux/src/system_check/texts.rs:195
+#, rust-format
+msgid ""
+"The sandbox lacks: {permissions}. The command below grants them; restart "
+"Hostel afterwards."
+msgstr "In der Sandbox fehlt: {permissions}. Der Befehl unten erteilt die Berechtigungen; starten Sie Hostel danach neu."
+
+#: linux/src/system_check/texts.rs:201
+msgid "access to KVM"
+msgstr "Zugriff auf KVM"
+
+#: linux/src/system_check/texts.rs:202
+msgid "access to the system virtual machine service"
+msgstr "Zugriff auf den systemweiten Dienst für virtuelle Maschinen"
+
+#: linux/src/system_check/texts.rs:210
+#, rust-format
+msgid "{size} free"
+msgstr "{size} frei"
+
+#: linux/src/system_check/texts.rs:213
+#, rust-format
+msgid ""
+"Very little space is left where virtual machines are stored ({path}). An "
+"operating system usually needs 20 GB or more."
+msgstr "Am Speicherort der virtuellen Maschinen ({path}) ist kaum noch Platz frei. Ein Betriebssystem braucht meist 20 GB oder mehr."
+
+#: linux/src/system_check/texts.rs:217
+#, rust-format
+msgid ""
+"Space is getting low where virtual machines are stored ({path}). An "
+"operating system usually needs 20 GB or more."
+msgstr "Am Speicherort der virtuellen Maschinen ({path}) wird der Platz knapp. Ein Betriebssystem braucht meist 20 GB oder mehr."
+
+#: linux/src/system_check/texts.rs:221
+#, rust-format
+msgid "Virtual machines are stored in {path}."
+msgstr "Virtuelle Maschinen werden in {path} gespeichert."
+
+#: linux/src/system_check/texts.rs:227 linux/src/system_check/texts.rs:256
+#: linux/src/system_check/texts.rs:308
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: linux/src/system_check/texts.rs:228
+#, rust-format
+msgid "The free space in {path} could not be determined."
+msgstr "Der freie Speicherplatz in {path} konnte nicht ermittelt werden."
+
+#: linux/src/system_check/texts.rs:231 linux/src/system_check/texts.rs:241
+msgid "Enabled"
+msgstr "Eingeschaltet"
+
+#: linux/src/system_check/texts.rs:232
+msgid ""
+"Devices such as graphics cards can be passed through to virtual machines."
+msgstr "Geräte wie Grafikkarten können an virtuelle Maschinen durchgereicht werden."
+
+#: linux/src/system_check/texts.rs:235 linux/src/system_check/texts.rs:245
+msgid "Not enabled"
+msgstr "Nicht eingeschaltet"
+
+#: linux/src/system_check/texts.rs:237
+msgid ""
+"To pass devices such as graphics cards to a virtual machine, the IOMMU must "
+"be switched on in the firmware settings and on the kernel command line."
+msgstr "Um Geräte wie Grafikkarten an eine virtuelle Maschine durchzureichen, muss die IOMMU in den Firmware-Einstellungen und in der Kernel-Befehlszeile eingeschaltet sein."
+
+#: linux/src/system_check/texts.rs:242
+msgid "Virtual machines can run virtual machines of their own."
+msgstr "Virtuelle Maschinen können selbst virtuelle Maschinen ausführen."
+
+#: linux/src/system_check/texts.rs:247
+#, rust-format
+msgid ""
+"Virtual machines cannot run virtual machines of their own. The option "
+"“nested” of the kernel module {module} switches this on."
+msgstr "Virtuelle Maschinen können keine eigenen virtuellen Maschinen ausführen. Die Option «nested» des Kernelmoduls {module} schaltet das ein."
+
+#: linux/src/system_check/texts.rs:252 linux/src/system_check/texts.rs:307
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+#: linux/src/system_check/texts.rs:253
+msgid ""
+"This processor has no setting for nested virtualization that Hostel can "
+"check."
+msgstr "Dieser Prozessor hat keine Einstellung für verschachtelte Virtualisierung, die Hostel prüfen kann."
+
+#: linux/src/system_check/texts.rs:258
+#, rust-format
+msgid "Hostel cannot read {path}. The sandbox may hide it."
+msgstr "Hostel kann {path} nicht lesen. Möglicherweise verbirgt die Sandbox die Datei."
+
+#: linux/src/system_check/texts.rs:269
+msgid "Log out and back in afterwards."
+msgstr "Melden Sie sich danach ab und wieder an."
+
+#: linux/src/system_check/texts.rs:270
+msgid "Restart the computer afterwards."
+msgstr "Starten Sie den Computer danach neu."
+
+#: linux/src/system_check/texts.rs:271
+msgid "Restart Hostel afterwards."
+msgstr "Starten Sie Hostel danach neu."
+
+#: linux/src/system_check/texts.rs:279
+msgid "Virtual Machines Cannot Run Yet"
+msgstr "Virtuelle Maschinen können noch nicht laufen"
+
+#: linux/src/system_check/texts.rs:280
+msgid "Fix the problems marked below. Each one explains what to do."
+msgstr "Beheben Sie die unten markierten Probleme. Bei jedem steht, was zu tun ist."
+
+#: linux/src/system_check/texts.rs:283
+msgid "Ready, With Warnings"
+msgstr "Bereit, mit Warnungen"
+
+#: linux/src/system_check/texts.rs:284
+msgid "Virtual machines can run, but something below may cause trouble."
+msgstr "Virtuelle Maschinen können laufen, aber etwas weiter unten kann Probleme bereiten."
+
+#: linux/src/system_check/texts.rs:287
+msgid "Ready for Virtual Machines"
+msgstr "Bereit für virtuelle Maschinen"
+
+#: linux/src/system_check/texts.rs:288
+msgid "This computer can run virtual machines."
+msgstr "Dieser Computer kann virtuelle Maschinen ausführen."
+
+#: linux/src/system_check/texts.rs:306
+msgid "OK"
+msgstr "OK"
+
+#: linux/src/system_check/texts.rs:309
+msgid "Warning"
+msgstr "Warnung"
+
+#: linux/src/system_check/texts.rs:310
+msgid "Problem"
+msgstr "Problem"

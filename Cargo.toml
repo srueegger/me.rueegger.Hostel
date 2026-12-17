@@ -1,0 +1,13 @@
+[workspace]
+members = ["linux", "shared/core"]
+resolver = "3"
+
+# The version is maintained in the file VERSION; scripts/release.sh copies it
+# here (51.0 -> 51.0.0, 51.alpha -> 51.0.0-alpha).
+[workspace.package]
+version = "51.0.0-alpha"
+edition = "2024"
+rust-version = "1.92"
+license = "MPL-2.0"
+authors = ["Samuel Rüegger"]
+repository = "https://github.com/srueegger/me.rueegger.Hostel"

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/me/rueegger/Hostel">
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/system_check_page.ui</file>
+    <file>style.css</file>
+    <!-- Untranslated source of the metainfo; read by the About dialog -->
+    <file alias="me.rueegger.Hostel.metainfo.xml">me.rueegger.Hostel.metainfo.xml.in</file>
+    <!-- Found by the icon theme through the application's resource base path -->
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/me.rueegger.Hostel-symbolic.svg">icons/me.rueegger.Hostel-symbolic.svg</file>
+  </gresource>
+</gresources>
