@@ -44,7 +44,7 @@ multipass exec "$VM_NAME" -- bash -c '
         libglib2.0-dev-bin libxml2-utils \
         gettext desktop-file-utils appstream \
         python3-aiohttp python3-tomlkit \
-        libvirt-daemon-system libvirt-clients \
+        libvirt-daemon-system libvirt-clients osinfo-db qemu-utils qemu-efi-aarch64 \
         xvfb dbus-daemon xdotool imagemagick fonts-adwaita \
         flatpak flatpak-builder
     rustup default stable

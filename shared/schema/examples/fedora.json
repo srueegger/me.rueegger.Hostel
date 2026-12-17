@@ -1,0 +1,39 @@
+{
+  "format": "hostel-vm",
+  "format_version": 1,
+  "id": "6f1c2b0e-8d6a-4c2e-9a51-3b7e2f0c9d41",
+  "name": "Fedora 45",
+  "created": "2026-12-17T20:15:00Z",
+  "architecture": "x86_64",
+  "os": {
+    "id": "http://fedoraproject.org/fedora/45",
+    "name": "Fedora Linux 45",
+    "family": "linux"
+  },
+  "cpu": { "cores": 4 },
+  "memory": { "mib": 4096 },
+  "firmware": { "type": "uefi", "secure_boot": true },
+  "tpm": { "enabled": false },
+  "disks": [
+    {
+      "id": "system",
+      "file": "disks/system.qcow2",
+      "format": "qcow2",
+      "size_bytes": 68719476736
+    }
+  ],
+  "media": [
+    { "id": "installer", "file": "/home/samuel/Downloads/Fedora-Workstation-Live-45.iso" }
+  ],
+  "boot_order": ["media:installer", "disk:system"],
+  "network": { "mode": "nat", "mac": "52:54:00:3a:9f:12" },
+  "display": { "resolution": "auto" },
+  "integrations": {
+    "clipboard": true,
+    "auto_resize": true,
+    "shared_folders": [],
+    "usb_redirection": false
+  },
+  "linux": { "connection": "session", "machine": "q35" },
+  "macos": {}
+}

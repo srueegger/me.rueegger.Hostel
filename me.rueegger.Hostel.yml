@@ -165,6 +165,70 @@ modules:
         cleanup:
           - '*'
 
+  # UEFI firmware with Secure Boot and Microsoft's keys enrolled (x86_64):
+  # QEMU's own Secure Boot firmware has no keys, so Secure Boot would not be
+  # on (Windows 11, signed Linux bootloaders). Fedora's edk2 build, unpacked
+  # from its package; hostel --verify-firmware checks it below.
+  - name: edk2-ovmf
+    only-arches:
+      - x86_64
+    buildsystem: simple
+    build-commands:
+      - bsdtar -xf edk2-ovmf.rpm
+      - install -Dm644 -t ${FLATPAK_DEST}/share/edk2/ovmf usr/share/edk2/ovmf/OVMF_CODE.secboot.fd
+        usr/share/edk2/ovmf/OVMF_VARS.secboot.fd
+      - mkdir -p ${FLATPAK_DEST}/share/qemu/firmware
+      - sed 's|/usr/share/edk2/|/app/share/edk2/|g' usr/share/qemu/firmware/31-edk2-ovmf-2m-raw-x64-sb-enrolled.json
+        > ${FLATPAK_DEST}/share/qemu/firmware/30-edk2-ovmf-x86_64-secure-enrolled.json
+      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/edk2-ovmf usr/share/licenses/edk2-ovmf/*
+    sources:
+      - type: file
+        url: https://kojipkgs.fedoraproject.org/packages/edk2/20261117/3.fc45/noarch/edk2-ovmf-20261117-3.fc45.noarch.rpm
+        sha256: 2587f55a163a28fdfd1ea41a5426738001a3b32d4491d2356b9c0185af1d6d2c
+        dest-filename: edk2-ovmf.rpm
+
+  # TPM 2.0 emulator for the virtual machines (Windows 11 needs it)
+  - name: swtpm
+    buildsystem: autotools
+    config-opts:
+      - --with-gnutls
+      - --disable-tests
+    sources:
+      - type: archive
+        url: https://github.com/stefanberger/swtpm/archive/refs/tags/v0.10.2.tar.gz
+        sha256: f61cf6f1e9bbcb4cefb30b70cafaf1c4df54c6961e65cfa63830e8ad0e220134
+        x-checker-data:
+          type: anitya
+          project-id: 116461
+          stable-only: true
+          url-template: https://github.com/stefanberger/swtpm/archive/refs/tags/v$version.tar.gz
+    cleanup:
+      - /libexec/installed_tests
+    modules:
+      - name: libtpms
+        buildsystem: autotools
+        sources:
+          - type: archive
+            url: https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.3.tar.gz
+            sha256: 624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723
+            x-checker-data:
+              type: anitya
+              project-id: 116460
+              stable-only: true
+              url-template: https://github.com/stefanberger/libtpms/archive/refs/tags/v$version.tar.gz
+
+  # Operating system database (data only, read by hostel-core): detection of
+  # installation images and recommended resources
+  - name: osinfo-db
+    buildsystem: simple
+    build-commands:
+      - mkdir -p ${FLATPAK_DEST}/share/osinfo
+      - cp -a . ${FLATPAK_DEST}/share/osinfo/
+    sources:
+      - type: archive
+        url: https://gitlab.com/libosinfo/osinfo-db/-/releases/v20260812/downloads/osinfo-db-20260812.tar.xz
+        sha256: f13ed6e1e480b5266d39cad7f0010febdf0265dfc45579de2fb34543bc6b35de
+
   # libvirt with the QEMU driver; the session daemon starts inside the
   # sandbox.
   - name: libvirt
@@ -258,6 +322,10 @@ modules:
         CARGO_NET_OFFLINE: 'true'
     config-opts:
       - -Dprofile=release
+    # Fails the build when a firmware Hostel asks for is missing (UEFI, and
+    # UEFI with Secure Boot and enrolled keys on x86_64).
+    post-install:
+      - ${FLATPAK_DEST}/bin/hostel --verify-firmware
     sources:
       - type: dir
         path: .

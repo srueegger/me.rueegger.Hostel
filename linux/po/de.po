@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:16+0100\n"
+"POT-Creation-Date: 2026-12-17 21:40+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -105,27 +105,36 @@ msgstr "_Tastenkürzel"
 msgid "_About Hostel"
 msgstr "_Info zu Hostel"
 
-#: linux/data/ui/window.ui:44
+#: linux/data/ui/window.ui:44 linux/src/new_machine.rs:94
+#: linux/src/new_machine.rs:187 linux/src/new_machine.rs:336
+msgid "New Virtual Machine"
+msgstr "Neue virtuelle Maschine"
+
+#: linux/data/ui/window.ui:51
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
-#: linux/data/ui/window.ui:54
+#: linux/data/ui/window.ui:67
 msgid "No Virtual Machines"
 msgstr "Keine virtuellen Maschinen"
 
-#: linux/data/ui/window.ui:55
+#: linux/data/ui/window.ui:68
 msgid ""
-"Creating virtual machines follows in a later version. You can already check "
-"whether this computer is ready for them."
+"Create a virtual machine from an installation image, for example the ISO "
+"file of a Linux distribution or of Windows."
 msgstr ""
-"Virtuelle Maschinen erstellen folgt in einer späteren Version. Sie können "
-"aber schon prüfen, ob dieser Computer dafür bereit ist."
+"Erstellen Sie eine virtuelle Maschine aus einem Installationsabbild, zum "
+"Beispiel der ISO-Datei einer Linux-Distribution oder von Windows."
 
-#: linux/data/ui/window.ui:58
+#: linux/data/ui/window.ui:76
+msgid "_Create Virtual Machine"
+msgstr "Virtuelle Maschine _erstellen"
+
+#: linux/data/ui/window.ui:87
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:137
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:405
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -143,25 +152,437 @@ msgstr "Systemcheck ausgeben und beenden"
 
 #. Translators: Replace "translator-credits" with your name/username,
 #. and optionally an email or URL.
-#: linux/src/application.rs:139
+#: linux/src/application.rs:170
 msgid "translator-credits"
 msgstr "Samuel Rüegger"
 
-#: linux/src/application.rs:141
+#: linux/src/application.rs:179
 msgid "Built On"
 msgstr "Basiert auf"
 
-#: linux/src/window.rs:138
+#. Translators: The row in the About dialog that shows the release notes;
+#. the underscore marks the keyboard shortcut.
+#: linux/src/application.rs:202
+msgid "What’s _New"
+msgstr "_Neuigkeiten"
+
+#: linux/src/window.rs:342
+msgid "Could Not Start “{name}”"
+msgstr "«{name}» konnte nicht gestartet werden"
+
+#: linux/src/window.rs:343
+#, rust-format
+msgid "Could Not Shut Down “{name}”"
+msgstr "«{name}» konnte nicht heruntergefahren werden"
+
+#: linux/src/window.rs:344
+#, rust-format
+msgid "Could Not Switch Off “{name}”"
+msgstr "«{name}» konnte nicht ausgeschaltet werden"
+
+#: linux/src/window.rs:345
+msgid "Could Not Pause “{name}”"
+msgstr "«{name}» konnte nicht pausiert werden"
+
+#: linux/src/window.rs:346
+msgid "Could Not Resume “{name}”"
+msgstr "«{name}» konnte nicht fortgesetzt werden"
+
+#: linux/src/window.rs:352
+#, rust-format
+msgid "Details: {details}"
+msgstr "Details: {details}"
+
+#: linux/src/window.rs:355
+msgid "_Close"
+msgstr "_Schliessen"
+
+#: linux/src/window.rs:362
+#, rust-format
+msgid "Delete “{name}”?"
+msgstr "«{name}» löschen?"
+
+#: linux/src/window.rs:366
+msgid ""
+"The virtual machine and its disks are moved to the trash. You can restore "
+"them from there."
+msgstr ""
+"Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
+"verschoben. Von dort können Sie sie wiederherstellen."
+
+#: linux/src/window.rs:370
+msgid "_Cancel"
+msgstr "_Abbrechen"
+
+#: linux/src/window.rs:371
+msgid "_Delete"
+msgstr "_Löschen"
+
+#: linux/src/window.rs:388 linux/src/new_machine.rs:405
+#: linux/src/settings.rs:306
+msgid "The operation failed unexpectedly."
+msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
+
+#: linux/src/window.rs:406
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:139
+#: linux/src/window.rs:407
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:140
+#: linux/src/window.rs:408
 msgid "Quit"
 msgstr "Beenden"
+
+#: linux/src/machine_list.rs:21
+msgid ""
+"The folder of this virtual machine is not available. It may be on a disk "
+"that is not connected."
+msgstr ""
+"Der Ordner dieser virtuellen Maschine ist nicht verfügbar. Er liegt "
+"möglicherweise auf einem Datenträger, der nicht angeschlossen ist."
+
+#: linux/src/machine_list.rs:24
+msgid ""
+"This virtual machine was created with a newer version of Hostel. Update "
+"Hostel to use it."
+msgstr ""
+"Diese virtuelle Maschine wurde mit einer neueren Version von Hostel "
+"erstellt. Aktualisieren Sie Hostel, um sie zu verwenden."
+
+#: linux/src/machine_list.rs:27
+msgid "The settings of this virtual machine are damaged and cannot be read."
+msgstr ""
+"Die Einstellungen dieser virtuellen Maschine sind beschädigt und können "
+"nicht gelesen werden."
+
+#: linux/src/machine_list.rs:38
+msgid ""
+"No suitable UEFI firmware was found for these settings. Switch off Secure "
+"Boot in the settings, or report this as a bug."
+msgstr "Für diese Einstellungen wurde keine passende UEFI-Firmware gefunden. Schalten Sie Secure Boot in den Einstellungen aus, oder melden Sie dies als Fehler."
+
+#: linux/src/machine_list.rs:41
+msgid ""
+"Hardware acceleration (KVM) is not available. The system check shows what to "
+"do."
+msgstr "Die Hardwarebeschleunigung (KVM) ist nicht verfügbar. Der Systemcheck zeigt, was zu tun ist."
+
+#: linux/src/machine_list.rs:43
+msgid ""
+"A file of the virtual machine is missing, for example the installation image."
+msgstr "Eine Datei der virtuellen Maschine fehlt, zum Beispiel das Installationsabbild."
+
+#: linux/src/machine_list.rs:45
+msgid "Hostel is not allowed to access a file of the virtual machine."
+msgstr "Hostel darf auf eine Datei der virtuellen Maschine nicht zugreifen."
+
+#: linux/src/machine_list.rs:47
+msgid "The virtual machine service reported a problem."
+msgstr "Der Dienst für virtuelle Maschinen hat ein Problem gemeldet."
+
+#: linux/src/machine_list.rs:54
+msgid "The name must not be empty."
+msgstr "Der Name darf nicht leer sein."
+
+#: linux/src/machine_list.rs:55
+msgid "At least one processor core is needed."
+msgstr "Es wird mindestens ein Prozessorkern benötigt."
+
+#: linux/src/machine_list.rs:56
+msgid "At least 256 MB of memory are needed."
+msgstr "Es werden mindestens 256 MB Arbeitsspeicher benötigt."
+
+#: linux/src/machine_list.rs:57
+msgid "A disk is needed."
+msgstr "Es wird ein Datenträger benötigt."
+
+#: linux/src/machine_list.rs:59
+#, rust-format
+msgid "The disk “{disk}” is too small."
+msgstr "Der Datenträger «{disk}» ist zu klein."
+
+#: linux/src/machine_list.rs:63
+#, rust-format
+msgid "The disk “{disk}” must be inside the virtual machine’s folder."
+msgstr ""
+"Der Datenträger «{disk}» muss im Ordner der virtuellen Maschine liegen."
+
+#: linux/src/machine_list.rs:67
+#, rust-format
+msgid "The name “{id}” is used twice."
+msgstr "Der Name «{id}» wird doppelt verwendet."
+
+#: linux/src/machine_list.rs:70
+#, rust-format
+msgid "The boot order lists an unknown device ({entry})."
+msgstr "Die Startreihenfolge enthält ein unbekanntes Gerät ({entry})."
+
+#: linux/src/machine_list.rs:73
+msgid "At least one boot device is needed."
+msgstr "Es wird mindestens ein Startgerät benötigt."
+
+#: linux/src/machine_list.rs:74
+msgid "Secure Boot needs UEFI firmware."
+msgstr "Secure Boot benötigt UEFI-Firmware."
+
+#: linux/src/machine_list.rs:75
+msgid "A bridged network needs the name of a bridge."
+msgstr "Ein Netzwerk mit Brücke benötigt den Namen der Brücke."
+
+#: linux/src/machine_list.rs:76
+msgid "The network address (MAC) is invalid."
+msgstr "Die Netzwerkadresse (MAC) ist ungültig."
+
+#: linux/src/machine_page.rs:33
+msgid "Running"
+msgstr "Läuft"
+
+#: linux/src/machine_page.rs:34
+msgid "Paused"
+msgstr "Pausiert"
+
+#: linux/src/machine_page.rs:35
+msgid "Stopped"
+msgstr "Ausgeschaltet"
+
+#: linux/src/machine_page.rs:36 linux/src/system_check/texts.rs:290
+#: linux/src/system_check/texts.rs:347
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+#: linux/src/machine_page.rs:63
+msgid "Shut Down"
+msgstr "Herunterfahren"
+
+#: linux/src/machine_page.rs:67 linux/src/machine_page.rs:245
+msgid "Pause"
+msgstr "Pausieren"
+
+#: linux/src/machine_page.rs:72
+msgid "_Settings"
+msgstr "_Einstellungen"
+
+#: linux/src/machine_page.rs:75
+msgid "_Force Off"
+msgstr "Sofort _ausschalten"
+
+#: linux/src/machine_page.rs:76
+msgid "_Delete…"
+msgstr "_Löschen …"
+
+#: linux/src/machine_page.rs:80
+msgid "Machine Menu"
+msgstr "Menü der Maschine"
+
+#: linux/src/machine_page.rs:88
+msgid "_Start"
+msgstr "_Starten"
+
+#: linux/src/machine_page.rs:216
+msgid ""
+"This virtual machine was made for another processor architecture and cannot "
+"run on this computer."
+msgstr ""
+"Diese virtuelle Maschine wurde für eine andere Prozessorarchitektur erstellt "
+"und kann auf diesem Computer nicht laufen."
+
+#: linux/src/machine_page.rs:241
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: linux/src/new_machine.rs:79
+msgid "_Choose Installation Image…"
+msgstr "Installationsabbild _wählen …"
+
+#: linux/src/new_machine.rs:87
+msgid "Installation Image"
+msgstr "Installationsabbild"
+
+#: linux/src/new_machine.rs:89
+msgid ""
+"Choose the ISO file of the operating system you want to install. Hostel "
+"recognises the system and suggests suitable settings."
+msgstr ""
+"Wählen Sie die ISO-Datei des Betriebssystems, das Sie installieren möchten. "
+"Hostel erkennt das System und schlägt passende Einstellungen vor."
+
+#. Page 2: the settings
+#: linux/src/new_machine.rs:99 linux/src/settings.rs:58
+msgid "Name"
+msgstr "Name"
+
+#: linux/src/new_machine.rs:101 linux/src/settings.rs:65
+msgid "Operating System"
+msgstr "Betriebssystem"
+
+#: linux/src/new_machine.rs:107 linux/src/settings.rs:74
+msgid "Processor Cores"
+msgstr "Prozessorkerne"
+
+#: linux/src/new_machine.rs:113 linux/src/settings.rs:81
+msgid "Memory (GB)"
+msgstr "Arbeitsspeicher (GB)"
+
+#: linux/src/new_machine.rs:118 linux/src/settings.rs:88
+msgid "Disk Size (GB)"
+msgstr "Grösse des Datenträgers (GB)"
+
+#: linux/src/new_machine.rs:119
+msgid "Takes only the space the system actually uses"
+msgstr "Belegt nur den Platz, den das System tatsächlich nutzt"
+
+#: linux/src/new_machine.rs:122 linux/src/settings.rs:106
+msgid "UEFI Firmware"
+msgstr "UEFI-Firmware"
+
+#: linux/src/new_machine.rs:123 linux/src/settings.rs:107
+msgid "Off: classic BIOS, for older systems"
+msgstr "Aus: klassisches BIOS, für ältere Systeme"
+
+#: linux/src/new_machine.rs:126 linux/src/settings.rs:111
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#: linux/src/new_machine.rs:129 linux/src/settings.rs:118
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+#: linux/src/new_machine.rs:130 linux/src/settings.rs:119
+msgid "Needed by Windows 11"
+msgstr "Wird von Windows 11 benötigt"
+
+#: linux/src/new_machine.rs:137
+msgid "Location"
+msgstr "Speicherort"
+
+#: linux/src/new_machine.rs:147
+msgid "Resources"
+msgstr "Ressourcen"
+
+#: linux/src/new_machine.rs:153 linux/src/settings.rs:123
+msgid "Firmware"
+msgstr "Firmware"
+
+#: linux/src/new_machine.rs:159 linux/src/system_check/texts.rs:53
+msgid "Storage"
+msgstr "Speicher"
+
+#: linux/src/new_machine.rs:170
+msgid "_Create"
+msgstr "_Erstellen"
+
+#: linux/src/new_machine.rs:178 linux/src/settings.rs:223
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: linux/src/new_machine.rs:218
+msgid "Installation Images"
+msgstr "Installationsabbilder"
+
+#: linux/src/new_machine.rs:224
+msgid "Choose Installation Image"
+msgstr "Installationsabbild wählen"
+
+#: linux/src/new_machine.rs:242
+msgid "Choose Location"
+msgstr "Speicherort wählen"
+
+#: linux/src/new_machine.rs:304
+msgid "Hostel’s folder"
+msgstr "Ordner von Hostel"
+
+#: linux/src/new_machine.rs:330 linux/src/system_check/texts.rs:260
+#: linux/src/system_check/texts.rs:296 linux/src/system_check/texts.rs:348
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: linux/src/new_machine.rs:344
+#, rust-format
+msgid "This image is for {arch} and cannot run on this computer."
+msgstr ""
+"Dieses Abbild ist für {arch} und kann auf diesem Computer nicht laufen."
+
+#: linux/src/settings.rs:95
+msgid "Can only grow; enlarge the partition in the guest afterwards"
+msgstr "Kann nur wachsen; vergrössern Sie danach die Partition im Gast"
+
+#: linux/src/settings.rs:98
+msgid "System"
+msgstr "System"
+
+#: linux/src/settings.rs:131
+msgid "Boot"
+msgstr "Start"
+
+#: linux/src/settings.rs:135
+msgid "Start From Installation Image"
+msgstr "Vom Installationsabbild starten"
+
+#: linux/src/settings.rs:137
+msgid "Otherwise the virtual machine starts from its disk"
+msgstr "Sonst startet die virtuelle Maschine von ihrem Datenträger"
+
+#: linux/src/settings.rs:146
+msgid "Remove Installation Image"
+msgstr "Installationsabbild entfernen"
+
+#: linux/src/settings.rs:148
+msgid "After the installation, the image is no longer needed"
+msgstr "Nach der Installation wird das Abbild nicht mehr gebraucht"
+
+#: linux/src/settings.rs:161
+msgid "Shared with the computer (NAT)"
+msgstr "Mit dem Computer geteilt (NAT)"
+
+#: linux/src/settings.rs:162
+msgid "Bridged"
+msgstr "Brücke"
+
+#: linux/src/settings.rs:163
+msgid "None"
+msgstr "Keines"
+
+#: linux/src/settings.rs:170 linux/src/settings.rs:194
+msgid "Network"
+msgstr "Netzwerk"
+
+#: linux/src/settings.rs:172
+msgid "Bridge"
+msgstr "Brücke"
+
+#: linux/src/settings.rs:181
+msgid "Hostel (for your account)"
+msgstr "Hostel (für Ihr Benutzerkonto)"
+
+#: linux/src/settings.rs:182
+msgid "System service (libvirt)"
+msgstr "Systemdienst (libvirt)"
+
+#: linux/src/settings.rs:185
+msgid "Run With"
+msgstr "Ausführen mit"
+
+#: linux/src/settings.rs:192
+msgid "Bridged networking needs the system service"
+msgstr "Ein Netzwerk mit Brücke benötigt den Systemdienst"
+
+#: linux/src/settings.rs:202
+msgid "Adjust Resolution to Window"
+msgstr "Auflösung ans Fenster anpassen"
+
+#: linux/src/settings.rs:206
+msgid "Shared Clipboard"
+msgstr "Gemeinsame Zwischenablage"
+
+#: linux/src/settings.rs:210
+msgid "Display and Integration"
+msgstr "Anzeige und Integration"
+
+#: linux/src/settings.rs:212
+msgid "Both need the SPICE agent (spice-vdagent) in the guest"
+msgstr "Beides benötigt den SPICE-Agenten (spice-vdagent) im Gast"
 
 #: linux/src/system_check/mod.rs:200
 msgid "Run this command in a terminal:"
@@ -186,10 +607,6 @@ msgstr "Virtualisierung"
 #: linux/src/system_check/texts.rs:52
 msgid "Virtual Machine Service"
 msgstr "Dienst für virtuelle Maschinen"
-
-#: linux/src/system_check/texts.rs:53
-msgid "Storage"
-msgstr "Speicher"
 
 #: linux/src/system_check/texts.rs:54
 msgid "Advanced Features"
@@ -491,11 +908,6 @@ msgstr ""
 msgid "Virtual machines are stored in {path}."
 msgstr "Virtuelle Maschinen werden in {path} gespeichert."
 
-#: linux/src/system_check/texts.rs:260 linux/src/system_check/texts.rs:296
-#: linux/src/system_check/texts.rs:348
-msgid "Unknown"
-msgstr "Unbekannt"
-
 #: linux/src/system_check/texts.rs:262
 #, rust-format
 msgid "The free space in {path} could not be determined."
@@ -536,10 +948,6 @@ msgid ""
 msgstr ""
 "Virtuelle Maschinen können keine eigenen virtuellen Maschinen ausführen. Die "
 "Option «nested» des Kernelmoduls {module} schaltet das ein."
-
-#: linux/src/system_check/texts.rs:290 linux/src/system_check/texts.rs:347
-msgid "Not available"
-msgstr "Nicht verfügbar"
 
 #: linux/src/system_check/texts.rs:292
 msgid ""
@@ -606,3 +1014,10 @@ msgstr "Warnung"
 #: linux/src/system_check/texts.rs:350
 msgid "Problem"
 msgstr "Problem"
+
+#~ msgid ""
+#~ "Creating virtual machines follows in a later version. You can already "
+#~ "check whether this computer is ready for them."
+#~ msgstr ""
+#~ "Virtuelle Maschinen erstellen folgt in einer späteren Version. Sie können "
+#~ "aber schon prüfen, ob dieser Computer dafür bereit ist."

@@ -29,6 +29,29 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 echo "== Unit and UI tests"
 dbus-run-session -- xvfb-run -a cargo test --workspace --locked
 
+echo "== Domain XML is valid for libvirt"
+for example in shared/schema/examples/*.json; do
+    cargo run -q -p hostel-core --example domain_xml -- "$example" > "$BUILD_DIR/domain.xml"
+    virt-xml-validate "$BUILD_DIR/domain.xml" domain > /dev/null || {
+        echo "Invalid domain XML for $example" >&2
+        exit 1
+    }
+done
+
+echo "== osinfo-db detection"
+# The distribution's osinfo-db is enough to check the detection against
+# real data; the Flatpak ships its own.
+if [ -d /usr/share/osinfo/os ]; then
+    HOSTEL_OSINFO_DB=/usr/share/osinfo cargo test -q -p hostel-core --test osinfo_db --locked
+fi
+
+echo "== UEFI firmware selection"
+# The rules Hostel uses to pick a firmware, against the distribution's
+# descriptors (the same rules libvirt applies at start).
+if [ -d /usr/share/qemu/firmware ]; then
+    HOSTEL_FIRMWARE_DIR=/usr/share/qemu/firmware cargo test -q -p hostel-core --test firmware_dir --locked
+fi
+
 echo "== Core stays toolkit-independent"
 if cargo tree -p hostel-core -e normal --locked | grep -E -i '\b(glib|gio|gtk4?|libadwaita|gettext-rs|virt|uniffi)\b'; then
     echo "hostel-core depends on a toolkit, libvirt or UniFFI" >&2

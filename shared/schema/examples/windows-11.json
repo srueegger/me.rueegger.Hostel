@@ -1,0 +1,62 @@
+{
+  "format": "hostel-vm",
+  "format_version": 1,
+  "id": "0b9e4a77-2f3c-4d18-8f6e-5c1d2a3b4e5f",
+  "name": "Windows 11",
+  "created": "2026-12-17T20:15:00Z",
+  "architecture": "x86_64",
+  "os": {
+    "id": "http://microsoft.com/win/11",
+    "name": "Microsoft Windows 11",
+    "family": "windows"
+  },
+  "cpu": {
+    "cores": 4
+  },
+  "memory": {
+    "mib": 8192
+  },
+  "firmware": {
+    "type": "uefi",
+    "secure_boot": true
+  },
+  "tpm": {
+    "enabled": true
+  },
+  "disks": [
+    {
+      "id": "system",
+      "file": "disks/system.qcow2",
+      "format": "qcow2",
+      "size_bytes": 137438953472
+    }
+  ],
+  "media": [
+    {
+      "id": "installer",
+      "file": "/home/samuel/Downloads/Win11_24H2_German_x64.iso"
+    }
+  ],
+  "boot_order": [
+    "media:installer",
+    "disk:system"
+  ],
+  "network": {
+    "mode": "nat",
+    "mac": "52:54:00:3a:9f:12"
+  },
+  "display": {
+    "resolution": "auto"
+  },
+  "integrations": {
+    "clipboard": true,
+    "auto_resize": true,
+    "shared_folders": [],
+    "usb_redirection": false
+  },
+  "linux": {
+    "connection": "session",
+    "machine": "q35"
+  },
+  "macos": {}
+}

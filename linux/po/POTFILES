@@ -5,6 +5,10 @@ linux/data/ui/window.ui
 linux/data/ui/system_check_page.ui
 linux/src/application.rs
 linux/src/window.rs
+linux/src/machine_list.rs
+linux/src/machine_page.rs
+linux/src/new_machine.rs
+linux/src/settings.rs
 linux/src/system_check/mod.rs
 linux/src/system_check/report.rs
 linux/src/system_check/texts.rs

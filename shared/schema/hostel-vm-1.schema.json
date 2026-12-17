@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/srueegger/me.rueegger.Hostel/shared/schema/hostel-vm-1.schema.json",
+  "title": "Hostel virtual machine configuration, version 1",
+  "description": "config.json in a .hostel package. Specification: shared/docs/config-format.md. Unknown properties are allowed and must be preserved by writers.",
+  "type": "object",
+  "required": [
+    "format",
+    "format_version",
+    "id",
+    "name",
+    "created",
+    "architecture",
+    "cpu",
+    "memory",
+    "firmware",
+    "tpm",
+    "disks",
+    "boot_order",
+    "network",
+    "display",
+    "integrations",
+    "linux"
+  ],
+  "properties": {
+    "format": {
+      "const": "hostel-vm"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "architecture": {
+      "enum": [
+        "x86_64",
+        "aarch64"
+      ]
+    },
+    "os": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "family"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "linux",
+            "windows",
+            "macos",
+            "bsd",
+            "other"
+          ]
+        }
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "required": [
+        "cores"
+      ],
+      "properties": {
+        "cores": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "required": [
+        "mib"
+      ],
+      "properties": {
+        "mib": {
+          "type": "integer",
+          "minimum": 256
+        }
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "uefi",
+            "bios"
+          ]
+        },
+        "secure_boot": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tpm": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "disks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "format",
+          "size_bytes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "description": "Relative to the package"
+          },
+          "format": {
+            "enum": [
+              "qcow2",
+              "raw"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 67108864
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "boot_order": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(disk|media):.+$"
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": [
+        "mode",
+        "mac"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "nat",
+            "bridged",
+            "none"
+          ]
+        },
+        "mac": {
+          "type": "string",
+          "pattern": "^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$"
+        },
+        "bridge": {
+          "type": "string"
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "required": [
+        "resolution"
+      ],
+      "properties": {
+        "resolution": {
+          "oneOf": [
+            {
+              "const": "auto"
+            },
+            {
+              "type": "object",
+              "required": [
+                "width",
+                "height"
+              ],
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "required": [
+        "clipboard",
+        "auto_resize"
+      ],
+      "properties": {
+        "clipboard": {
+          "type": "boolean"
+        },
+        "auto_resize": {
+          "type": "boolean"
+        },
+        "usb_redirection": {
+          "type": "boolean"
+        },
+        "shared_folders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tag",
+              "path"
+            ],
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "read_only": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "linux": {
+      "type": "object",
+      "required": [
+        "connection",
+        "machine"
+      ],
+      "properties": {
+        "connection": {
+          "enum": [
+            "session",
+            "system"
+          ]
+        },
+        "machine": {
+          "type": "string"
+        }
+      }
+    },
+    "macos": {
+      "type": "object"
+    }
+  }
+}

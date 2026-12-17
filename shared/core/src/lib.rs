@@ -7,4 +7,9 @@
 //! (`macos/`, through UniFFI). It never produces user-facing text: it reports
 //! structured results that each frontend turns into translated text.
 
+pub mod config;
+pub mod defaults;
+pub mod firmware;
+pub mod libvirt_xml;
+pub mod osinfo;
 pub mod system_check;

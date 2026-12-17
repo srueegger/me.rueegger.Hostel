@@ -28,6 +28,11 @@ Hostel ist kein eigener Hypervisor.
 | D11 | Anzeige (Linux) | **Eigenes GTK4-Widget in Hostel** auf Basis von `spice-client-glib` (Protokoll, frei von GTK). spice-gtk wird nicht portiert, nur das Widget neu geschrieben. rdw4-spice dient im Prototyp nur zum Vergleich. |
 | D12 | Flatpak-Backend | **Hybrid:** Die App bringt libvirt, QEMU, edk2, swtpm und passt mit und läuft ohne Einrichtung auf `qemu:///session` im Sandbox. Optional spricht sie über `--filesystem=/run/libvirt` mit dem `qemu:///system` des Hosts. Rechte: `kvm`, `dri`, `usb`; kein `--device=all`, kein `--filesystem=host`. |
 | D13 | Gemeinsamer Kern | **Rust-Kern `hostel-core`** in `shared/core/` (Format, Migration, Validierung, Standardwerte, OS-Erkennung aus der osinfo-db, Erzeugung des libvirt-XML), auf macOS über UniFFI (`macos/ffi/`), aufgebaut wie bei Cargo. Der Kern bleibt frei von GTK, GLib, gettext, UniFFI und Apple-Frameworks. |
+| D14 | Speicherort der VMs | Ein Ordner pro VM. Standard: `<Hostel-Datenordner>/machines/<id>/`; im Assistenten ist ein anderer Ordner wählbar (im Flatpak über den Dateiauswahl-Dialog). Eine Bibliothek (`library.json` im Datenordner) listet, wo jede VM liegt. |
+| D15 | Laufende VMs beim Schliessen | Laufen im Hintergrund weiter und erscheinen beim nächsten Öffnen wieder. |
+| D16 | Diskformat (Linux) | qcow2. Der Export auf den Mac wandelt in Raw um. |
+| D17 | Snapshots (Linux) | Externe libvirt-Snapshots inklusive Arbeitsspeicher (funktioniert mit UEFI und TPM). |
+| D18 | Transport von VMs | Jede VM ist ein **Paket-Ordner `Name.hostel`** (macOS: Dokumentpaket, erscheint als eine Datei; Linux: Ordner mit Endung), in dem sie direkt läuft. Zusätzlich **Export/Import als eine Datei `Name.hostel-export`** (komprimiertes Archiv). Austauschbar zwischen Linux und Mac sind nur VMs derselben Architektur (Apple Silicon: nur ARM-Gäste); Hostel prüft das beim Import. |
 | D8 | Verteilung | Linux: Flatpak über `flatpak.rueegger.dev`, so gebaut, dass später Flathub möglich ist. macOS: vorerst nur lokaler Xcode-Build. |
 
 ---

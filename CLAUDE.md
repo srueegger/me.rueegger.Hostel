@@ -79,6 +79,24 @@ scripts/vm-enter.sh          # shell inside the VM
   `GETTEXT_PACKAGE`, `LOCALEDIR`, `PKGDATADIR` (`linux/src/config.rs`); the
   scripts set them.
 
+## VM management (Phase 4)
+- Format and rules: [shared/docs/config-format.md](shared/docs/config-format.md);
+  schema and examples in `shared/schema/` (every example must validate in
+  the core tests and with `virt-xml-validate` in `scripts/ci-test.sh`).
+- Machines are **transient** libvirt domains named `hostel-<id>`, created
+  from `config.json` on every start (`hostel_core::libvirt_xml`): libvirt
+  stores nothing outside the `.hostel` package.
+- `linux/src/machines/`: library, packages (qemu-img), runtime (libvirt).
+  UI: `machine_list.rs`, `machine_page.rs`, `new_machine.rs`, `settings.rs`.
+- OS detection: osinfo-db (`/app/share/osinfo` in the Flatpak) plus
+  Hostel's own entries in `shared/core/src/osinfo/supplement.rs` (Linux
+  Mint, generic Linux). Guests from many distributions are covered by
+  `shared/core/tests/osinfo_db.rs`.
+- UEFI firmware: libvirt picks it by features; `hostel_core::firmware`
+  applies the same rules. Secure Boot needs enrolled keys (Fedora's edk2
+  in the manifest). `hostel --verify-firmware` runs as post-install of the
+  Flatpak build and fails it when a firmware is missing.
+
 ## Display
 - `linux/src/display/`: Hostel's own GTK 4 SPICE widget (`HostelDisplay`),
   keymap (GDK keycode → PC scan code), geometry. Results, design and known

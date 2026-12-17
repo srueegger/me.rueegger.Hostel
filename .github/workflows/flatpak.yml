@@ -42,7 +42,8 @@ jobs:
             libspice-client-glib-2.0-dev libusb-1.0-0-dev \
             libglib2.0-dev-bin libxml2-utils adwaita-icon-theme \
             gettext desktop-file-utils appstream \
-            xvfb xauth dbus-daemon
+            xvfb xauth dbus-daemon \
+            libvirt-clients osinfo-db qemu-utils ovmf
 
       - name: Install Rust
         run: |

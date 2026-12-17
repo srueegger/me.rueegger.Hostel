@@ -6,22 +6,40 @@ use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{CompositeTemplate, gio, glib};
 
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::time::Duration;
+
 use crate::application::HostelApplication;
 use crate::config::APP_ID;
+use crate::machine_page::{Action, MachinePage};
+use crate::machines::runtime::{self, State};
+use crate::machines::{self, Machine};
 use crate::system_check::HostelSystemCheckPage;
+
+/// How often the window asks libvirt for the machines' states.
+const STATE_INTERVAL: Duration = Duration::from_secs(2);
 
 mod imp {
     use super::*;
-    use std::cell::OnceCell;
+    use std::cell::{OnceCell, RefCell};
 
-    #[derive(Debug, Default, CompositeTemplate)]
+    #[derive(Default, CompositeTemplate)]
     #[template(resource = "/me/rueegger/Hostel/ui/window.ui")]
     pub struct HostelWindow {
         #[template_child]
         pub navigation_view: TemplateChild<adw::NavigationView>,
         #[template_child]
         pub toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
+        pub machines_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub machine_list: TemplateChild<gtk::ListBox>,
         pub settings: OnceCell<gio::Settings>,
+        pub machines: RefCell<Vec<Machine>>,
+        pub states: RefCell<HashMap<String, State>>,
+        /// The open machine page, if any.
+        pub page: RefCell<Option<Rc<MachinePage>>>,
     }
 
     #[glib::object_subclass]
@@ -40,6 +58,9 @@ mod imp {
             klass.install_action("win.show-shortcuts", None, |window, _, _| {
                 window.show_shortcuts();
             });
+            klass.install_action("win.new-machine", None, |window, _, _| {
+                crate::new_machine::present(window);
+            });
         }
 
         fn instance_init(obj: &glib::subclass::InitializingObject<Self>) {
@@ -52,6 +73,29 @@ mod imp {
             self.parent_constructed();
             let obj = self.obj();
             obj.load_window_size();
+            obj.reload_machines();
+            glib::timeout_add_local(
+                STATE_INTERVAL,
+                glib::clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or]
+                    glib::ControlFlow::Break,
+                    move || {
+                        obj.refresh_states();
+                        glib::ControlFlow::Continue
+                    }
+                ),
+            );
+            self.navigation_view.connect_popped(glib::clone!(
+                #[weak]
+                obj,
+                move |_, page| {
+                    if page.tag().as_deref() == Some("machine") {
+                        obj.imp().page.take();
+                    }
+                }
+            ));
 
             // The first start opens the system check by itself.
             let settings = obj.settings();
@@ -128,6 +172,230 @@ impl HostelWindow {
             }
         };
         page.run();
+    }
+
+    pub fn toast(&self, text: &str) {
+        self.imp().toast_overlay.add_toast(adw::Toast::new(text));
+    }
+
+    /// Reads the library and the machines' states again.
+    pub fn reload_machines(&self) {
+        self.reload_machines_and(None);
+    }
+
+    /// Reloads, then opens the machine `id` (a machine that was just created).
+    pub fn reload_machines_then_open(&self, id: &str) {
+        self.reload_machines_and(Some(id.to_string()));
+    }
+
+    fn reload_machines_and(&self, open: Option<String>) {
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let result =
+                    gio::spawn_blocking(|| (machines::load_machines(), runtime::states())).await;
+                let Ok((machines, states)) = result else {
+                    return;
+                };
+                match machines {
+                    Ok(machines) => {
+                        window.imp().machines.replace(machines);
+                        window.imp().states.replace(states);
+                        window.update_machines();
+                        if let Some(id) = open {
+                            window.open_machine(&id);
+                        }
+                    }
+                    Err(message) => window.toast(&message),
+                }
+            }
+        ));
+    }
+
+    fn refresh_states(&self) {
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let Ok(states) = gio::spawn_blocking(runtime::states).await else {
+                    return;
+                };
+                if *window.imp().states.borrow() != states {
+                    window.imp().states.replace(states);
+                    window.update_machines();
+                }
+            }
+        ));
+    }
+
+    /// Rebuilds the list and updates the open machine page.
+    fn update_machines(&self) {
+        let imp = self.imp();
+        let list = &imp.machine_list;
+        while let Some(child) = list.first_child() {
+            list.remove(&child);
+        }
+        let machines = imp.machines.borrow();
+        let states = imp.states.borrow();
+        for machine in machines.iter() {
+            let window = self.downgrade();
+            list.append(&crate::machine_list::row(machine, &states, move |id| {
+                if let Some(window) = window.upgrade() {
+                    window.open_machine(&id);
+                }
+            }));
+        }
+        imp.machines_stack
+            .set_visible_child_name(if machines.is_empty() { "empty" } else { "list" });
+
+        if let Some(page) = imp.page.borrow().as_ref() {
+            let id = page.id();
+            if let Some(machine) = machines.iter().find(|m| m.id == id) {
+                page.set_machine(machine.clone());
+                page.set_state(Some(states.get(&id).copied().unwrap_or(State::Stopped)));
+            }
+        }
+    }
+
+    pub fn open_machine(&self, id: &str) {
+        let imp = self.imp();
+        let Some(machine) = imp.machines.borrow().iter().find(|m| m.id == id).cloned() else {
+            return;
+        };
+        if imp.navigation_view.find_page("machine").is_some() {
+            imp.navigation_view.pop_to_tag("machines");
+        }
+        let window = self.downgrade();
+        let page = MachinePage::new(machine, move |id, action| {
+            if let Some(window) = window.upgrade() {
+                window.machine_action(id, action);
+            }
+        });
+        let state = imp
+            .states
+            .borrow()
+            .get(id)
+            .copied()
+            .unwrap_or(State::Stopped);
+        page.set_state(Some(state));
+        imp.navigation_view.push(&page.page);
+        imp.page.replace(Some(page));
+    }
+
+    fn machine(&self, id: &str) -> Option<Machine> {
+        self.imp()
+            .machines
+            .borrow()
+            .iter()
+            .find(|m| m.id == id)
+            .cloned()
+    }
+
+    fn machine_action(&self, id: &str, action: Action) {
+        let Some(machine) = self.machine(id) else {
+            return;
+        };
+        match action {
+            Action::Settings => {
+                crate::settings::present(self, machine);
+                return;
+            }
+            Action::Delete => {
+                self.confirm_delete(machine);
+                return;
+            }
+            _ => {}
+        }
+        let Ok(config) = machine.config.clone() else {
+            return;
+        };
+        let name = machine.name();
+        let package = machine.package.clone();
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let result = gio::spawn_blocking(move || match action {
+                    Action::Start => runtime::start(&config, &package),
+                    Action::Shutdown => runtime::shutdown(&config),
+                    Action::ForceOff => runtime::force_off(&config),
+                    Action::Pause => runtime::pause(&config),
+                    Action::Resume => runtime::resume(&config),
+                    Action::Settings | Action::Delete => Ok(()),
+                })
+                .await
+                .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
+                if let Err(message) = result {
+                    window.show_action_error(action, &name, &message);
+                }
+                window.refresh_states();
+            }
+        ));
+    }
+
+    /// A failed start, shutdown, … explained in words; libvirt's own message
+    /// (untranslated, technical) follows as details.
+    fn show_action_error(&self, action: Action, name: &str, details: &str) {
+        let fill = crate::system_check::texts::fill;
+        let heading = match action {
+            Action::Start => fill(gettext("Could Not Start “{name}”"), &[("name", name)]),
+            Action::Shutdown => fill(gettext("Could Not Shut Down “{name}”"), &[("name", name)]),
+            Action::ForceOff => fill(gettext("Could Not Switch Off “{name}”"), &[("name", name)]),
+            Action::Pause => fill(gettext("Could Not Pause “{name}”"), &[("name", name)]),
+            Action::Resume => fill(gettext("Could Not Resume “{name}”"), &[("name", name)]),
+            Action::Settings | Action::Delete => name.to_string(),
+        };
+        let body = format!(
+            "{}\n\n{}",
+            crate::machine_list::action_error_text(details),
+            fill(gettext("Details: {details}"), &[("details", details)])
+        );
+        let dialog = adw::AlertDialog::new(Some(&heading), Some(&body));
+        dialog.add_response("close", &gettext("_Close"));
+        dialog.present(Some(self));
+    }
+
+    fn confirm_delete(&self, machine: Machine) {
+        let dialog = adw::AlertDialog::new(
+            Some(&crate::system_check::texts::fill(
+                gettext("Delete “{name}”?"),
+                &[("name", &machine.name())],
+            )),
+            Some(&gettext(
+                "The virtual machine and its disks are moved to the trash. You can restore them from there.",
+            )),
+        );
+        dialog.add_responses(&[
+            ("cancel", &gettext("_Cancel")),
+            ("delete", &gettext("_Delete")),
+        ]);
+        dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+        let window = self.downgrade();
+        dialog.connect_response(None, move |_, response| {
+            if response != "delete" {
+                return;
+            }
+            let Some(window) = window.upgrade() else {
+                return;
+            };
+            let machine = machine.clone();
+            glib::spawn_future_local(async move {
+                let result = gio::spawn_blocking(move || machines::delete(&machine))
+                    .await
+                    .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
+                match result {
+                    Ok(()) => {
+                        window.imp().navigation_view.pop_to_tag("machines");
+                        window.reload_machines();
+                    }
+                    Err(message) => window.toast(&message),
+                }
+            });
+        });
+        dialog.present(Some(self));
     }
 
     fn show_shortcuts(&self) {

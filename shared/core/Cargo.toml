@@ -13,5 +13,12 @@ description = "Toolkit-independent core of Hostel: system check, VM configuratio
 # frontends; the core only reports structured results.
 
 [dependencies]
+# The configuration format (config.json, library.json)
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+# osinfo-db: operating system detection and defaults
+roxmltree = "0.21.3"
+regex = "1.13.2"
 # statvfs for the free disk space check
 rustix = { version = "1.1.6", features = ["fs"] }

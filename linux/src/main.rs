@@ -7,6 +7,11 @@ mod application;
 mod config;
 mod display;
 mod libvirt;
+mod machine_list;
+mod machine_page;
+mod machines;
+mod new_machine;
+mod settings;
 mod system_check;
 #[cfg(test)]
 mod test_support;

@@ -3,7 +3,7 @@
 Welche Option auf welcher Plattform wie umgesetzt wird. Diese Datei wird bei jeder
 Änderung an Funktionen mitgepflegt.
 
-Stand: 2026-12-17 (51.alpha: Systemcheck und Anzeige-Prototyp unter Linux umgesetzt, alles andere geplant)
+Stand: 2026-12-17 (51.alpha: Systemcheck, Anzeige und VM-Verwaltung unter Linux umgesetzt; ⚑ = auf echter Hardware noch nicht geprüft)
 
 Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkung · ❌ technisch nicht verfügbar · ❓ noch zu prüfen
 
@@ -27,22 +27,22 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 
 | Funktion | Linux (libvirt/QEMU) | macOS (Virtualization.framework) |
 |---|---|---|
-| Assistent mit ISO-Auswahl | ✅ | ✅ |
-| OS-Erkennung | ✅ osinfo-db über `hostel-core` | ✅ osinfo-db über `hostel-core` (UniFFI) |
-| CPU-Kerne, RAM | ✅ | ✅ |
-| Diskgrösse | ✅ | ✅ |
-| Diskformat | ✅ qcow2, raw | ⚠️ nur Raw (sparse); ASIF ❓ |
-| Firmware UEFI | ✅ OVMF/edk2 | ✅ `VZEFIBootLoader` |
-| Firmware BIOS | ✅ SeaBIOS | ❌ |
-| Secure Boot | ✅ OVMF mit Secure Boot | ❌ |
-| TPM | ✅ swtpm | ❌ |
-| Netzwerk NAT/User-Mode | ✅ | ✅ `VZNATNetworkDeviceAttachment` |
-| Netzwerk Bridge | ⚠️ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |
+| Assistent mit ISO-Auswahl | 🟢 | ✅ |
+| OS-Erkennung | 🟢 osinfo-db über `hostel-core`, dazu eigene Einträge (Linux Mint) und allgemeines Linux | ✅ osinfo-db über `hostel-core` (UniFFI) |
+| CPU-Kerne, RAM | 🟢 | ✅ |
+| Diskgrösse | 🟢 (nur vergrössern) | ✅ |
+| Diskformat | 🟢 qcow2 (D16) | ⚠️ nur Raw (sparse); ASIF ❓ |
+| Firmware UEFI | 🟢 edk2 aus QEMU | ✅ `VZEFIBootLoader` |
+| Firmware BIOS | 🟢 SeaBIOS | ❌ |
+| Secure Boot | 🟢 ⚑ Fedoras edk2 mit Microsoft-Schlüsseln; Build prüft die Firmware (`--verify-firmware`) | ❌ |
+| TPM | 🟢 ⚑ swtpm, Zustand im VM-Paket | ❌ |
+| Netzwerk NAT/User-Mode | 🟢 | ✅ `VZNATNetworkDeviceAttachment` |
+| Netzwerk Bridge | 🟢 ⚑ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |
 | Anzeige und Auflösung | ✅ | ✅ |
-| Bootreihenfolge | ✅ | ❌ nicht konfigurierbar |
-| Starten, Stoppen, Pausieren | ✅ | ✅ |
+| Bootreihenfolge | 🟢 Installationsabbild zuerst / Datenträger zuerst | ❌ nicht konfigurierbar |
+| Starten, Stoppen, Pausieren | 🟢 | ✅ |
 | Snapshots | ✅ libvirt-Snapshots (qcow2) | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
-| Eingebettete Anzeige | 🟢 Prototyp: eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)); in die VM-Verwaltung eingebunden ab Phase 4 | ✅ `VZVirtualMachineView` |
+| Eingebettete Anzeige | 🟢 eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)) | ✅ `VZVirtualMachineView` |
 
 ## Gast einrichten (Funktionen auf Knopfdruck)
 

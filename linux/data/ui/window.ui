@@ -38,6 +38,13 @@
                   <object class="AdwToolbarView">
                     <child type="top">
                       <object class="AdwHeaderBar">
+                        <child type="start">
+                          <object class="GtkButton">
+                            <property name="icon-name">list-add-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">New Virtual Machine</property>
+                            <property name="action-name">win.new-machine</property>
+                          </object>
+                        </child>
                         <child type="end">
                           <object class="GtkMenuButton">
                             <property name="icon-name">open-menu-symbolic</property>
@@ -49,22 +56,69 @@
                       </object>
                     </child>
                     <property name="content">
-                      <object class="AdwStatusPage">
-                        <property name="icon-name">me.rueegger.Hostel-symbolic</property>
-                        <property name="title" translatable="yes">No Virtual Machines</property>
-                        <property name="description" translatable="yes">Creating virtual machines follows in a later version. You can already check whether this computer is ready for them.</property>
-                        <property name="child">
-                          <object class="GtkButton">
-                            <property name="label" translatable="yes">_Run System Check</property>
-                            <property name="use-underline">true</property>
-                            <property name="halign">center</property>
-                            <property name="action-name">win.system-check</property>
-                            <style>
-                              <class name="pill"/>
-                              <class name="suggested-action"/>
-                            </style>
+                      <object class="GtkStack" id="machines_stack">
+                        <property name="transition-type">crossfade</property>
+                        <child>
+                          <object class="GtkStackPage">
+                            <property name="name">empty</property>
+                            <property name="child">
+                              <object class="AdwStatusPage">
+                                <property name="icon-name">me.rueegger.Hostel-symbolic</property>
+                                <property name="title" translatable="yes">No Virtual Machines</property>
+                                <property name="description" translatable="yes">Create a virtual machine from an installation image, for example the ISO file of a Linux distribution or of Windows.</property>
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">12</property>
+                                    <property name="halign">center</property>
+                                    <child>
+                                      <object class="GtkButton">
+                                        <property name="label" translatable="yes">_Create Virtual Machine</property>
+                                        <property name="use-underline">true</property>
+                                        <property name="action-name">win.new-machine</property>
+                                        <style>
+                                          <class name="pill"/>
+                                          <class name="suggested-action"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton">
+                                        <property name="label" translatable="yes">_Run System Check</property>
+                                        <property name="use-underline">true</property>
+                                        <property name="action-name">win.system-check</property>
+                                        <style>
+                                          <class name="pill"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </property>
                           </object>
-                        </property>
+                        </child>
+                        <child>
+                          <object class="GtkStackPage">
+                            <property name="name">list</property>
+                            <property name="child">
+                              <object class="AdwPreferencesPage">
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <child>
+                                      <object class="GtkListBox" id="machine_list">
+                                        <property name="selection-mode">none</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
                       </object>
                     </property>
                   </object>

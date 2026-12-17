@@ -38,6 +38,15 @@ mod imp {
                 &gettext("Print the system check and exit"),
                 None,
             );
+            // Build check, not translated on purpose (see the Flatpak manifest)
+            obj.add_main_option(
+                "verify-firmware",
+                glib::Char::from(0),
+                glib::OptionFlags::NONE,
+                glib::OptionArg::None,
+                "Check that every UEFI firmware Hostel needs is installed, then exit",
+                None,
+            );
             // Developer option (Phase 3), not translated on purpose
             obj.add_main_option(
                 "prototype-vm",
@@ -61,6 +70,10 @@ mod imp {
                 print!("{}", crate::system_check::report::format_report(&checks));
                 let code = crate::system_check::report::exit_code(&checks);
                 return std::ops::ControlFlow::Break(glib::ExitCode::from(code as u8));
+            }
+            if options.contains("verify-firmware") {
+                let code = crate::machines::verify_firmware();
+                return std::ops::ControlFlow::Break(glib::ExitCode::from(code));
             }
             if let Some(iso) = options
                 .lookup::<std::path::PathBuf>("prototype-vm")
@@ -155,6 +168,13 @@ impl HostelApplication {
         // Translators: Replace "translator-credits" with your name/username,
         // and optionally an email or URL.
         about.set_translator_credits(&gettext("translator-credits"));
+        // The release notes come from the untranslated metainfo in the
+        // resource; their texts are in Hostel's translation (metainfo
+        // strings), so translate them here.
+        let notes = about.release_notes();
+        if !notes.is_empty() {
+            about.set_release_notes(&translate_markup(&notes, |text| gettext(text)));
+        }
         about.add_credit_section(
             Some(&gettext("Built On")),
             &[
@@ -165,11 +185,72 @@ impl HostelApplication {
             ],
         );
         about.present(self.active_window().as_ref());
+        fix_untranslated_rows(about.upcast_ref());
     }
+}
+
+/// libadwaita 1.10's German translation lacks "What’s _New" (it only has
+/// the older "What’s New"). Where libadwaita returns the row title
+/// untranslated, Hostel puts in its own translation.
+fn fix_untranslated_rows(root: &gtk::Widget) {
+    const WHATS_NEW: &str = "What’s _New";
+    if gettextrs::dgettext("libadwaita", WHATS_NEW) != WHATS_NEW {
+        return;
+    }
+    // Translators: The row in the About dialog that shows the release notes;
+    // the underscore marks the keyboard shortcut.
+    let translated = gettext("What’s _New");
+    let mut stack = vec![root.clone()];
+    while let Some(widget) = stack.pop() {
+        if let Some(row) = widget.downcast_ref::<adw::PreferencesRow>()
+            && row.title() == WHATS_NEW
+        {
+            row.set_title(&translated);
+        }
+        let mut child = widget.first_child();
+        while let Some(c) = child {
+            child = c.next_sibling();
+            stack.push(c);
+        }
+    }
+}
+
+/// Translates the text of release notes markup (`<p>`, `<li>`), keeping the
+/// tags. Whitespace is collapsed first, like xgettext does for the msgids.
+pub fn translate_markup(markup: &str, translate: impl Fn(&str) -> String) -> String {
+    let mut out = String::new();
+    let mut rest = markup;
+    while let Some(start) = rest.find('<') {
+        let text = &rest[..start];
+        let collapsed = text.split_whitespace().collect::<Vec<_>>().join(" ");
+        if collapsed.is_empty() {
+            out.push_str(text);
+        } else {
+            out.push_str(&translate(&collapsed));
+        }
+        let end = rest[start..]
+            .find('>')
+            .map(|e| start + e + 1)
+            .unwrap_or(rest.len());
+        out.push_str(&rest[start..end]);
+        rest = &rest[end..];
+    }
+    out.push_str(rest);
+    out
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn release_notes_are_translated_text_by_text() {
+        let markup = "<p>First   preview:\n the system check.</p><ul><li>Checks KVM</li></ul>";
+        let out = super::translate_markup(markup, |text| format!("[{text}]"));
+        assert_eq!(
+            out,
+            "<p>[First preview: the system check.]</p><ul><li>[Checks KVM]</li></ul>"
+        );
+    }
+
     use super::*;
 
     #[test]
