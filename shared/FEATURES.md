@@ -52,6 +52,6 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 |---|---|---|---|
 | Gemeinsame Zwischenablage | 🟢 SPICE-Agent: Text und Bilder in beide Richtungen, nur solange die VM den Fokus hat; pro VM abschaltbar | ✅ `VZSpiceAgentPortAttachment` (macOS 13+, Linux-Gäste) | `spice-vdagent` |
 | Gast-Tools anbieten | 🟢 Popup, wenn ein installiertes System ohne SPICE-Agent läuft, und Menüeintrag; Windows (x86_64): CD aus dem Flatpak, Linux: Befehl der Distribution; pro VM abschaltbar | ❓ | – |
-| Geteilte Ordner | ⚠️ virtiofs (im Flatpak-Session-Modus ❓) | ✅ `VZVirtioFileSystemDeviceConfiguration` | Mount-Befehl bzw. Treiber |
+| Geteilter Ordner | 🟢 virtiofs, im laufenden Betrieb schaltbar, auf Wunsch nur lesen; mit Landlock auf den Ordner beschränkt; nicht mit dem Systemdienst | ✅ `VZVirtioFileSystemDeviceConfiguration` | Linux: einmaliger Befehl; Windows: WinFsp und virtio-win (Gast-Tools-CD) |
 | Auflösung automatisch anpassen | 🟢 SPICE-Agent, in Gerätepixeln (fraktionale Skalierung); pro VM abschaltbar | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
 | USB-Weiterleitung | ⚠️ SPICE usbredir, braucht `--device=usb` | ❌ | – |

@@ -13,6 +13,7 @@ export HOSTEL_VERSION="$(cat VERSION)"
 export GETTEXT_PACKAGE=hostel
 export LOCALEDIR=/usr/local/share/locale
 export PKGDATADIR=/usr/local/share/hostel
+export LIBEXECDIR=/usr/local/libexec
 export CARGO_TARGET_DIR="$BUILD_DIR/target"
 # UI tests must not be skipped here.
 export HOSTEL_REQUIRE_UI_TESTS=1

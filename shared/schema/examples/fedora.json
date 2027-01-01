@@ -33,7 +33,14 @@
     "microphone": false,
     "offer_tools": true,
     "auto_resize": true,
-    "shared_folders": [],
+    "shared_folders": [
+      {
+        "tag": "hostel",
+        "path": "/home/me/Documents",
+        "enabled": true,
+        "read_only": true
+      }
+    ],
     "usb_redirection": false
   },
   "linux": { "connection": "session", "machine": "q35" },

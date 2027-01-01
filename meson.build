@@ -22,6 +22,7 @@ version = meson.project_version()
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 localedir = prefix / get_option('localedir')
+libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
 pkgdatadir = datadir / meson.project_name()
 

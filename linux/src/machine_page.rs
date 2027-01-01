@@ -310,7 +310,6 @@ impl MachinePage {
         }
         // These need a stopped machine, and exporting one that can be read.
         for (name, possible) in [
-            ("settings", true),
             ("delete", true),
             ("export", self.machine.borrow().config.is_ok()),
         ] {

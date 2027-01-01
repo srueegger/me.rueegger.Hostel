@@ -1,5 +1,5 @@
 [workspace]
-members = ["linux", "shared/core"]
+members = ["linux", "linux/share", "shared/core"]
 resolver = "3"
 
 # The version is maintained in the file VERSION; scripts/release.sh copies it

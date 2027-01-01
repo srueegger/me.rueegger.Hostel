@@ -73,10 +73,12 @@ impl Snapshot {
     }
 
     /// The machine when it continues from this snapshot on new disk files.
-    /// Its name stays what it is now.
+    /// Its name stays what it is now, and so does the shared folder: a folder
+    /// that was switched off since must not be shared again.
     pub fn restored_config(&self, current: &MachineConfig, token: &str) -> MachineConfig {
         let mut config = on_new_disks(&self.config, &self.id, token);
         config.name = current.name.clone();
+        config.integrations.shared_folders = current.integrations.shared_folders.clone();
         config
     }
 }
@@ -262,7 +264,12 @@ mod tests {
         // Restoring keeps today's name and brings back the old settings
         m.name = "New Name".into();
         m.cpu.cores = 8;
+        // … but not a folder that was shared then
+        let folder: crate::config::SharedFolder =
+            serde_json::from_str(r#"{"tag": "hostel", "path": "/home/me"}"#).unwrap();
+        snapshots[0].config.integrations.shared_folders = vec![folder];
         let restored = snapshots[0].restored_config(&m, "r");
+        assert!(restored.integrations.shared_folders.is_empty());
         assert_eq!(restored.name, "New Name");
         assert_eq!(restored.cpu.cores, 2);
         assert_eq!(restored.disks[0].file, "disks/system-r.qcow2");

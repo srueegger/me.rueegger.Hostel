@@ -485,6 +485,8 @@ fn an_imported_machine_keeps_to_itself() {
         config.linux.connection = LibvirtConnection::System;
         config.integrations.microphone = true;
         config.integrations.usb_redirection = true;
+        config.integrations.shared_folders =
+            serde_json::from_str(r#"[{"tag": "hostel", "path": "/home"}]"#).unwrap();
     };
     let mut config = config::load(&package).unwrap();
     reach_out(&mut config);

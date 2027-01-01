@@ -252,6 +252,9 @@ pub struct SharedFolder {
     /// The name the guest mounts.
     pub tag: String,
     pub path: String,
+    /// Switched off, the folder is remembered but not shared.
+    #[serde(default = "yes")]
+    pub enabled: bool,
     #[serde(default)]
     pub read_only: bool,
     #[serde(flatten)]

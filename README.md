@@ -13,7 +13,7 @@ Hostel is a native app on two platforms:
 ![Fedora running in Hostel](docs/screenshots/en/fedora.png)
 
 > **Status: early preview (51.alpha).** The Linux app creates, configures
-> and runs virtual machines. Shared folders and USB devices follow.
+> and runs virtual machines. USB devices follow.
 > See [docs/PLAN.md](docs/PLAN.md) and the
 > [feature matrix](shared/FEATURES.md).
 
@@ -29,6 +29,8 @@ Hostel is a native app on two platforms:
   them.
 - **Sharp display:** the guest follows the size of the window, also with
   fractional scaling.
+- **Shared folder:** the guest uses a folder of your computer like a disk of its
+  own, on request read-only. It can be switched on and off while it runs.
 - **Export and import:** a whole machine in one file, to keep it or to move it
   to another computer. Files from others are checked before the import.
 - **All the settings that matter:** processor cores, memory, disk size,
@@ -90,3 +92,8 @@ in the file [VERSION](VERSION).
 ## License
 
 Hostel is licensed under the [Mozilla Public License 2.0](LICENSE).
+
+The CD with the guest tools for Windows contains the unchanged installers of
+[virtio-win](https://github.com/virtio-win/virtio-win-pkg-scripts) and of
+[WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos](https://github.com/winfsp/winfsp)
+(GPLv3 with an exception for free software).

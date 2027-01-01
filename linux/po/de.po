@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:39+0100\n"
+"POT-Creation-Date: 2027-01-01 15:12+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -75,13 +75,17 @@ msgid "The guest follows the size of the window"
 msgstr "Der Gast passt sich der Fenstergrösse an"
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:28
+msgid "Share a folder of the computer with the virtual machine"
+msgstr "Einen Ordner des Computers mit der virtuellen Maschine teilen"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:29
 msgid ""
 "Export a virtual machine into one file and import it on another computer"
 msgstr ""
 "Virtuelle Maschine in eine Datei exportieren und auf einem anderen Computer "
 "importieren"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:30
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:31
 msgid ""
 "A system check tells you whether your computer is ready for virtual machines "
 "and, if it is not, exactly what to do about it."
@@ -89,31 +93,31 @@ msgstr ""
 "Ein Systemcheck zeigt, ob Ihr Computer für virtuelle Maschinen bereit ist, "
 "und wenn nicht, was genau zu tun ist."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:44
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:45
 msgid "Fedora running in Hostel"
 msgstr "Fedora läuft in Hostel"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:49
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:50
 msgid "Windows 11 with the offer to install the guest tools"
 msgstr "Windows 11 mit dem Angebot, die Gast-Tools zu installieren"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:54
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:55
 msgid "Snapshots of a virtual machine"
 msgstr "Snapshots einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:59
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:60
 msgid "Settings of a virtual machine"
 msgstr "Einstellungen einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:64
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:65
 msgid "List of virtual machines"
 msgstr "Liste der virtuellen Maschinen"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:80
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:81
 msgid "First preview: the system check."
 msgstr "Erste Vorschau: der Systemcheck."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
 msgid ""
 "Checks processor virtualization, KVM, VirtualBox modules, the virtual "
 "machine service, sandbox permissions and free disk space"
@@ -121,14 +125,14 @@ msgstr ""
 "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für "
 "virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
 msgid ""
 "Shows advanced features: device passthrough (IOMMU) and nested virtualization"
 msgstr ""
 "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte "
 "Virtualisierung"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:85
 msgid "Explains every problem and offers a command to fix it"
 msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
 
@@ -201,7 +205,7 @@ msgstr "Virtuelle Maschine _erstellen"
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:502
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:530
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -219,64 +223,78 @@ msgstr "Systemcheck ausgeben und beenden"
 
 #. Translators: Replace "translator-credits" with your name/username,
 #. and optionally an email or URL.
-#: linux/src/application.rs:245
+#: linux/src/application.rs:250
 msgid "translator-credits"
 msgstr "Samuel Rüegger"
 
-#: linux/src/application.rs:254
+#: linux/src/application.rs:259
 msgid "Built On"
 msgstr "Basiert auf"
 
 #. Translators: The row in the About dialog that shows the release notes;
 #. the underscore marks the keyboard shortcut.
-#: linux/src/application.rs:277
+#: linux/src/application.rs:289
 msgid "What’s _New"
 msgstr "_Neuigkeiten"
 
-#: linux/src/window.rs:434
+#: linux/src/window.rs:443
 #, rust-format
 msgid "Could Not Start “{name}”"
 msgstr "«{name}» konnte nicht gestartet werden"
 
-#: linux/src/window.rs:435
+#: linux/src/window.rs:444
 #, rust-format
 msgid "Could Not Shut Down “{name}”"
 msgstr "«{name}» konnte nicht heruntergefahren werden"
 
-#: linux/src/window.rs:436
+#: linux/src/window.rs:445
 #, rust-format
 msgid "Could Not Switch Off “{name}”"
 msgstr "«{name}» konnte nicht ausgeschaltet werden"
 
-#: linux/src/window.rs:437
+#: linux/src/window.rs:446
 #, rust-format
 msgid "Could Not Pause “{name}”"
 msgstr "«{name}» konnte nicht pausiert werden"
 
-#: linux/src/window.rs:438
+#: linux/src/window.rs:447
 #, rust-format
 msgid "Could Not Resume “{name}”"
 msgstr "«{name}» konnte nicht fortgesetzt werden"
 
-#: linux/src/window.rs:439
+#: linux/src/window.rs:448
 msgid "Could Not Insert the CD With the Guest Tools"
 msgstr "CD mit den Gast-Tools konnte nicht eingelegt werden"
 
-#: linux/src/window.rs:449 linux/src/snapshots.rs:424 linux/src/transfer.rs:42
+#: linux/src/window.rs:458 linux/src/window.rs:472 linux/src/snapshots.rs:424
+#: linux/src/transfer.rs:42
 #, rust-format
 msgid "Details: {details}"
 msgstr "Details: {details}"
 
-#: linux/src/window.rs:452 linux/src/snapshots.rs:436 linux/src/transfer.rs:51
+#: linux/src/window.rs:461 linux/src/window.rs:480 linux/src/snapshots.rs:436
+#: linux/src/transfer.rs:51
 msgid "_Close"
 msgstr "_Schliessen"
 
-#: linux/src/window.rs:459 linux/src/snapshots.rs:365
+#: linux/src/window.rs:469
+msgid ""
+"The change takes effect when you switch the virtual machine off and start it "
+"again. Until then, a folder that was shared stays shared."
+msgstr ""
+"Die Änderung wirkt, sobald Sie die virtuelle Maschine ausschalten und neu "
+"starten. Bis dahin bleibt ein bereits geteilter Ordner geteilt."
+
+#: linux/src/window.rs:477
+msgid "The Shared Folder Could Not Be Changed Now"
+msgstr "Der geteilte Ordner lässt sich gerade nicht ändern"
+
+#: linux/src/window.rs:487 linux/src/snapshots.rs:365
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "«{name}» löschen?"
 
-#: linux/src/window.rs:463
+#: linux/src/window.rs:491
 msgid ""
 "The virtual machine and its disks are moved to the trash. You can restore "
 "them from there."
@@ -284,33 +302,41 @@ msgstr ""
 "Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
 "verschoben. Von dort können Sie sie wiederherstellen."
 
-#: linux/src/window.rs:467 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
+#: linux/src/window.rs:495 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
 #: linux/src/snapshots.rs:373 linux/src/transfer.rs:94
 #: linux/src/transfer.rs:181
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: linux/src/window.rs:468 linux/src/snapshots.rs:374
+#: linux/src/window.rs:496 linux/src/snapshots.rs:374
 msgid "_Delete"
 msgstr "_Löschen"
 
-#: linux/src/window.rs:485 linux/src/new_machine.rs:405
-#: linux/src/settings.rs:333 linux/src/snapshots.rs:243
-#: linux/src/snapshots.rs:410 linux/src/transfer.rs:75
+#: linux/src/window.rs:513 linux/src/new_machine.rs:405
+#: linux/src/settings.rs:346 linux/src/settings.rs:388
+#: linux/src/snapshots.rs:243 linux/src/snapshots.rs:410
+#: linux/src/transfer.rs:75
 msgid "The operation failed unexpectedly."
 msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
 
-#: linux/src/window.rs:503
+#: linux/src/window.rs:531
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:504
+#: linux/src/window.rs:532
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:505
+#: linux/src/window.rs:533
 msgid "Quit"
 msgstr "Beenden"
+
+#: linux/src/window.rs:553
+msgid ""
+"The shared folder was not found. The virtual machine started without it."
+msgstr ""
+"Der geteilte Ordner wurde nicht gefunden. Die virtuelle Maschine ist ohne "
+"ihn gestartet."
 
 #: linux/src/machine_list.rs:21
 msgid ""
@@ -492,7 +518,7 @@ msgstr ""
 msgid "Resume"
 msgstr "Fortsetzen"
 
-#: linux/src/machine_page.rs:335
+#: linux/src/machine_page.rs:334
 msgid "The guest tools are already running."
 msgstr "Die Gast-Tools laufen bereits."
 
@@ -513,25 +539,25 @@ msgstr ""
 "Hostel erkennt das System und schlägt passende Einstellungen vor."
 
 #. Page 2: the settings
-#: linux/src/new_machine.rs:99 linux/src/settings.rs:58
+#: linux/src/new_machine.rs:99 linux/src/settings.rs:66
 #: linux/src/snapshots.rs:56 linux/src/transfer.rs:370
 msgid "Name"
 msgstr "Name"
 
-#: linux/src/new_machine.rs:101 linux/src/settings.rs:65
+#: linux/src/new_machine.rs:101 linux/src/settings.rs:73
 #: linux/src/transfer.rs:376
 msgid "Operating System"
 msgstr "Betriebssystem"
 
-#: linux/src/new_machine.rs:107 linux/src/settings.rs:74
+#: linux/src/new_machine.rs:107 linux/src/settings.rs:82
 msgid "Processor Cores"
 msgstr "Prozessorkerne"
 
-#: linux/src/new_machine.rs:113 linux/src/settings.rs:81
+#: linux/src/new_machine.rs:113 linux/src/settings.rs:89
 msgid "Memory (GB)"
 msgstr "Arbeitsspeicher (GB)"
 
-#: linux/src/new_machine.rs:118 linux/src/settings.rs:88
+#: linux/src/new_machine.rs:118 linux/src/settings.rs:96
 msgid "Disk Size (GB)"
 msgstr "Grösse des Datenträgers (GB)"
 
@@ -539,23 +565,23 @@ msgstr "Grösse des Datenträgers (GB)"
 msgid "Takes only the space the system actually uses"
 msgstr "Belegt nur den Platz, den das System tatsächlich nutzt"
 
-#: linux/src/new_machine.rs:122 linux/src/settings.rs:106
+#: linux/src/new_machine.rs:122 linux/src/settings.rs:114
 msgid "UEFI Firmware"
 msgstr "UEFI-Firmware"
 
-#: linux/src/new_machine.rs:123 linux/src/settings.rs:107
+#: linux/src/new_machine.rs:123 linux/src/settings.rs:115
 msgid "Off: classic BIOS, for older systems"
 msgstr "Aus: klassisches BIOS, für ältere Systeme"
 
-#: linux/src/new_machine.rs:126 linux/src/settings.rs:111
+#: linux/src/new_machine.rs:126 linux/src/settings.rs:119
 msgid "Secure Boot"
 msgstr "Secure Boot"
 
-#: linux/src/new_machine.rs:129 linux/src/settings.rs:118
+#: linux/src/new_machine.rs:129 linux/src/settings.rs:126
 msgid "TPM 2.0"
 msgstr "TPM 2.0"
 
-#: linux/src/new_machine.rs:130 linux/src/settings.rs:119
+#: linux/src/new_machine.rs:130 linux/src/settings.rs:127
 msgid "Needed by Windows 11"
 msgstr "Wird von Windows 11 benötigt"
 
@@ -567,7 +593,7 @@ msgstr "Speicherort"
 msgid "Resources"
 msgstr "Ressourcen"
 
-#: linux/src/new_machine.rs:153 linux/src/settings.rs:123
+#: linux/src/new_machine.rs:153 linux/src/settings.rs:131
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -579,7 +605,8 @@ msgstr "Speicher"
 msgid "_Create"
 msgstr "_Erstellen"
 
-#: linux/src/new_machine.rs:178 linux/src/settings.rs:248
+#: linux/src/new_machine.rs:178 linux/src/settings.rs:259
+#: linux/src/settings.rs:365
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -611,12 +638,8 @@ msgstr ""
 "Dieses Abbild ist für {arch} und kann auf diesem Computer nicht laufen."
 
 #: linux/src/guest_tools.rs:47
-msgid ""
-"In the virtual machine, open the CD “Hostel Tools” and start “virtio-win-"
-"guest-tools”."
-msgstr ""
-"Öffnen Sie in der virtuellen Maschine die CD «Hostel Tools» und starten Sie "
-"«virtio-win-guest-tools»."
+msgid "In the virtual machine, open the CD “Hostel Tools” and start “install”."
+msgstr "Öffnen Sie in der virtuellen Maschine die CD «Hostel Tools» und starten Sie «install»."
 
 #: linux/src/guest_tools.rs:50
 #, rust-format
@@ -664,105 +687,192 @@ msgstr "_Später"
 msgid "_Install"
 msgstr "_Installieren"
 
-#: linux/src/settings.rs:95
+#: linux/src/settings.rs:103
 msgid "Can only grow; enlarge the partition in the guest afterwards"
 msgstr "Kann nur wachsen; vergrössern Sie danach die Partition im Gast"
 
-#: linux/src/settings.rs:98
+#: linux/src/settings.rs:106
 msgid "System"
 msgstr "System"
 
-#: linux/src/settings.rs:131
+#: linux/src/settings.rs:139
 msgid "Boot"
 msgstr "Start"
 
-#: linux/src/settings.rs:135
+#: linux/src/settings.rs:143
 msgid "Start From Installation Image"
 msgstr "Vom Installationsabbild starten"
 
-#: linux/src/settings.rs:137
+#: linux/src/settings.rs:145
 msgid "Otherwise the image is only used while the disk is empty"
 msgstr "Sonst wird das Abbild nur verwendet, solange der Datenträger leer ist"
 
-#: linux/src/settings.rs:146
+#: linux/src/settings.rs:154
 msgid "Remove Installation Image"
 msgstr "Installationsabbild entfernen"
 
-#: linux/src/settings.rs:148
+#: linux/src/settings.rs:156
 msgid "After the installation, the image is no longer needed"
 msgstr "Nach der Installation wird das Abbild nicht mehr gebraucht"
 
-#: linux/src/settings.rs:161
+#: linux/src/settings.rs:169
 msgid "Shared with the computer (NAT)"
 msgstr "Mit dem Computer geteilt (NAT)"
 
-#: linux/src/settings.rs:162
+#: linux/src/settings.rs:170
 msgid "Bridged"
 msgstr "Brücke"
 
-#: linux/src/settings.rs:163
+#: linux/src/settings.rs:171
 msgid "None"
 msgstr "Keines"
 
-#: linux/src/settings.rs:170 linux/src/settings.rs:194
+#: linux/src/settings.rs:178 linux/src/settings.rs:202
 msgid "Network"
 msgstr "Netzwerk"
 
-#: linux/src/settings.rs:172
+#: linux/src/settings.rs:180
 msgid "Bridge"
 msgstr "Brücke"
 
-#: linux/src/settings.rs:181
+#: linux/src/settings.rs:189
 msgid "Hostel (for your account)"
 msgstr "Hostel (für Ihr Benutzerkonto)"
 
-#: linux/src/settings.rs:182
+#: linux/src/settings.rs:190
 msgid "System service (libvirt)"
 msgstr "Systemdienst (libvirt)"
 
-#: linux/src/settings.rs:185
+#: linux/src/settings.rs:193
 msgid "Run With"
 msgstr "Ausführen mit"
 
-#: linux/src/settings.rs:192
+#: linux/src/settings.rs:200
 msgid "Bridged networking needs the system service"
 msgstr "Ein Netzwerk mit Brücke benötigt den Systemdienst"
 
-#: linux/src/settings.rs:202
+#: linux/src/settings.rs:210
 msgid "Adjust Resolution to Window"
 msgstr "Auflösung ans Fenster anpassen"
 
-#: linux/src/settings.rs:206
+#: linux/src/settings.rs:214
 msgid "Shared Clipboard"
 msgstr "Gemeinsame Zwischenablage"
 
-#: linux/src/settings.rs:210
+#: linux/src/settings.rs:218
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: linux/src/settings.rs:211
+#: linux/src/settings.rs:219
 msgid "The guest can record sound"
 msgstr "Der Gast kann Ton aufnehmen"
 
-#: linux/src/settings.rs:215
+#: linux/src/settings.rs:223
 msgid "Sound"
 msgstr "Ton"
 
-#: linux/src/settings.rs:220
+#: linux/src/settings.rs:228
 msgid "Display and Integration"
 msgstr "Anzeige und Integration"
 
-#: linux/src/settings.rs:222
+#: linux/src/settings.rs:230
 msgid "The resolution and the clipboard need the guest tools (spice-vdagent)"
 msgstr "Auflösung und Zwischenablage benötigen die Gast-Tools (spice-vdagent)"
 
-#: linux/src/settings.rs:228
+#: linux/src/settings.rs:236
 msgid "Offer Guest Tools"
 msgstr "Gast-Tools anbieten"
 
-#: linux/src/settings.rs:229
+#: linux/src/settings.rs:237
 msgid "Asks when they are missing in the virtual machine"
 msgstr "Fragt nach, wenn sie in der virtuellen Maschine fehlen"
+
+#: linux/src/settings.rs:361
+msgid "Switch the virtual machine off to change the other settings."
+msgstr ""
+"Schalten Sie die virtuelle Maschine aus, um die übrigen Einstellungen zu "
+"ändern."
+
+#: linux/src/shared_folder.rs:63
+msgid "Share a Folder"
+msgstr "Ordner teilen"
+
+#: linux/src/shared_folder.rs:65
+msgid "The virtual machine can use a folder of this computer"
+msgstr "Die virtuelle Maschine kann einen Ordner dieses Computers verwenden"
+
+#: linux/src/shared_folder.rs:67
+msgid "Not available with the system service"
+msgstr "Mit dem Systemdienst nicht verfügbar"
+
+#: linux/src/shared_folder.rs:73
+msgid "Folder"
+msgstr "Ordner"
+
+#: linux/src/shared_folder.rs:80
+msgid "Read Only"
+msgstr "Nur lesen"
+
+#: linux/src/shared_folder.rs:81
+msgid "The virtual machine cannot change the files"
+msgstr "Die virtuelle Maschine kann die Dateien nicht ändern"
+
+#: linux/src/shared_folder.rs:85
+msgid "Shared Folder"
+msgstr "Geteilter Ordner"
+
+#: linux/src/shared_folder.rs:87
+msgid "Snapshots and exports do not include the content of the folder."
+msgstr "Snapshots und Exporte enthalten den Inhalt des Ordners nicht."
+
+#: linux/src/shared_folder.rs:136
+#, rust-format
+msgid "{folder} (not found)"
+msgstr "{folder} (nicht gefunden)"
+
+#: linux/src/shared_folder.rs:139
+msgid "Choose a folder"
+msgstr "Ordner wählen"
+
+#: linux/src/shared_folder.rs:145
+msgid "Choose the Folder to Share"
+msgstr "Ordner zum Teilen wählen"
+
+#: linux/src/shared_folder.rs:192
+msgid "In the Virtual Machine"
+msgstr "In der virtuellen Maschine"
+
+#: linux/src/shared_folder.rs:198
+msgid ""
+"Enter this command once in a terminal. The folder is then at /mnt/hostel and "
+"in the sidebar of the file manager."
+msgstr ""
+"Geben Sie diesen Befehl einmal in einem Terminal ein. Der Ordner liegt "
+"danach unter /mnt/hostel und erscheint in der Seitenleiste der "
+"Dateiverwaltung."
+
+#: linux/src/shared_folder.rs:201
+msgid "_Copy Command"
+msgstr "Befehl _kopieren"
+
+#: linux/src/shared_folder.rs:208
+msgid "Copied"
+msgstr "Kopiert"
+
+#: linux/src/shared_folder.rs:213
+msgid ""
+"Install the guest tools from the machine menu once. The folder then appears "
+"as a drive in the Explorer."
+msgstr ""
+"Installieren Sie einmal die Gast-Tools über das Menü der Maschine. Der "
+"Ordner erscheint danach als Laufwerk im Explorer."
+
+#: linux/src/shared_folder.rs:216
+msgid ""
+"The system needs a driver for virtiofs. The name of the folder is “hostel”."
+msgstr ""
+"Das System benötigt einen Treiber für virtiofs. Der Name des Ordners lautet "
+"«hostel»."
 
 #: linux/src/snapshots.rs:33
 msgid "While running"

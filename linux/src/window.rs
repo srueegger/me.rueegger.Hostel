@@ -15,7 +15,7 @@ use hostel_core::guest_tools;
 use crate::application::HostelApplication;
 use crate::config::APP_ID;
 use crate::machine_page::{Action, MachinePage};
-use crate::machines::runtime::{self, State};
+use crate::machines::runtime::{self, ShareError, State};
 use crate::machines::{self, Machine};
 use crate::system_check::HostelSystemCheckPage;
 
@@ -313,7 +313,11 @@ impl HostelWindow {
         };
         match action {
             Action::Settings => {
-                crate::settings::present(self, machine);
+                let running = matches!(
+                    self.imp().states.borrow().get(id),
+                    Some(State::Running | State::Paused)
+                );
+                crate::settings::present(self, machine, running);
                 return;
             }
             Action::Snapshots => {
@@ -343,6 +347,7 @@ impl HostelWindow {
         };
         let name = machine.name();
         let package = machine.package.clone();
+        let folder_missing = crate::shared_folder::is_missing(&config);
         glib::spawn_future_local(glib::clone!(
             #[weak(rename_to = window)]
             self,
@@ -362,8 +367,12 @@ impl HostelWindow {
                 })
                 .await
                 .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
-                if let Err(message) = result {
-                    window.show_action_error(action, &name, &message);
+                match result {
+                    Err(message) => window.show_action_error(action, &name, &message),
+                    Ok(()) if action == Action::Start && folder_missing => {
+                        window.toast(&folder_missing_text())
+                    }
+                    Ok(()) => {}
                 }
                 window.refresh_states();
             }
@@ -453,6 +462,25 @@ impl HostelWindow {
         dialog.present(Some(self));
     }
 
+    /// The shared folder of a running machine did not change as wanted.
+    pub fn show_share_error(&self, error: &ShareError) {
+        let body = match error {
+            ShareError::NeedsRestart => gettext(
+                "The change takes effect when you switch the virtual machine off and start it again. Until then, a folder that was shared stays shared.",
+            ),
+            ShareError::Failed(details) => crate::system_check::texts::fill(
+                gettext("Details: {details}"),
+                &[("details", details)],
+            ),
+        };
+        let dialog = adw::AlertDialog::new(
+            Some(&gettext("The Shared Folder Could Not Be Changed Now")),
+            Some(&body),
+        );
+        dialog.add_response("close", &gettext("_Close"));
+        dialog.present(Some(self));
+    }
+
     fn confirm_delete(&self, machine: Machine) {
         let dialog = adw::AlertDialog::new(
             Some(&crate::system_check::texts::fill(
@@ -519,6 +547,10 @@ impl HostelWindow {
             .and_then(|page| page.tag())
             .map(|tag| tag.to_string())
     }
+}
+
+fn folder_missing_text() -> String {
+    gettext("The shared folder was not found. The virtual machine started without it.")
 }
 
 #[cfg(test)]

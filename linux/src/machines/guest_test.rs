@@ -3,15 +3,17 @@
 
 //! `hostel --test-guest <iso>`: creates and starts a machine for an
 //! installation image exactly as the assistant suggests it, without a window
-//! and without adding it to the library. `scripts/guest-test.sh` uses it to
+//! and without adding it to the library; for a `.hostel` package it starts
+//! that machine as it is. `scripts/guest-test.sh` uses it to
 //! check real guests with the Flatpak. Output is for scripts and developers,
 //! not translated on purpose.
 
 use std::path::Path;
 
-use hostel_core::config::{MachineConfig, validate};
+use hostel_core::config::{MachineConfig, SharedFolder, validate};
 use hostel_core::libvirt_xml::domain_name;
 
+use hostel_core::shared_folder;
 use hostel_core::transfer::{self as core, EXTENSION, Progress};
 
 use super::{runtime, snapshots, transfer};
@@ -35,6 +37,10 @@ fn suggested(image: &Path) -> MachineConfig {
 
 fn create_and_start(image: &Path, folder: &Path) -> Result<MachineConfig, String> {
     let image = image.canonicalize().map_err(|e| e.to_string())?;
+    if image.is_dir() {
+        runtime::start(&image)?;
+        return hostel_core::config::load(&image).map_err(|e| e.to_string());
+    }
     let config = suggested(&image);
     if let Some(error) = validate(&config).first() {
         return Err(format!("{error:?}"));
@@ -112,6 +118,25 @@ pub fn restore_newest(package: &Path) -> u8 {
         let newest = all.last().ok_or("There is no snapshot")?;
         snapshots::restore(package, &newest.id).map(|restored| format!("restored: {restored:?}"))
     }))
+}
+
+/// `--test-share`
+pub fn share(package: &Path) -> u8 {
+    let path = std::env::var("HOSTEL_TEST_FOLDER").unwrap_or_default();
+    let result = hostel_core::config::load(package)
+        .map_err(|e| e.to_string())
+        .and_then(|mut config| {
+            config.integrations.shared_folders = vec![SharedFolder {
+                tag: shared_folder::TAG.into(),
+                enabled: !path.is_empty(),
+                path: path.clone(),
+                read_only: std::env::var_os("HOSTEL_TEST_READ_ONLY").is_some(),
+                extra: Default::default(),
+            }];
+            hostel_core::config::save(package, &config).map_err(|e| e.to_string())?;
+            runtime::update_shared_folder(&config).map_err(|e| format!("{e:?}"))
+        });
+    report(result.map(|()| format!("shared: {path}")))
 }
 
 /// `--test-export`

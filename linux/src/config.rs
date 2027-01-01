@@ -10,5 +10,6 @@ pub const VERSION: &str = env!("HOSTEL_VERSION");
 pub const GETTEXT_PACKAGE: &str = env!("GETTEXT_PACKAGE");
 pub const LOCALEDIR: &str = env!("LOCALEDIR");
 pub const PKGDATADIR: &str = env!("PKGDATADIR");
+pub const LIBEXECDIR: &str = env!("LIBEXECDIR");
 /// The resource path that belongs to APP_ID.
 pub const RESOURCE_BASE: &str = "/me/rueegger/Hostel";

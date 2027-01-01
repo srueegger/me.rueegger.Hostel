@@ -112,6 +112,20 @@ Im Assistenten lässt sich ein anderer Ordner wählen (z. B. eine externe
 SSD). Im Flatpak geschieht das über den Dateiauswahl-Dialog, der den Ordner
 dauerhaft für Hostel freigibt.
 
+## Geteilter Ordner
+
+`integrations.shared_folders` ist eine Liste; Hostel verwendet den ersten
+Eintrag:
+
+```json
+{ "tag": "hostel", "path": "/home/me/Austausch", "enabled": true, "read_only": false }
+```
+
+- `tag` ist der Name, unter dem der Gast den Ordner einbindet.
+- `enabled: false` merkt sich den Ordner, teilt ihn aber nicht.
+- Fehlt der Ordner beim Start (z. B. USB-Stick), startet die VM ohne ihn.
+- Der Inhalt gehört weder zu Snapshots noch zum Export.
+
 ## Snapshots
 
 Ein Snapshot friert die bisherigen Disk-Dateien ein; die VM schreibt danach

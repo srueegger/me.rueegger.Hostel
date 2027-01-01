@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 use crate::config::{
     Architecture, BootEntry, DiskFormat, FirmwareType, MachineConfig, NetworkMode, OsFamily,
 };
+use crate::shared_folder;
 
 /// The libvirt domain name of a machine: unique and independent of the
 /// (changeable) display name.
@@ -33,6 +34,8 @@ pub struct Environment {
     pub kvm: bool,
     /// The UNIX socket SPICE listens on.
     pub spice_socket: PathBuf,
+    /// The program `hostel-share`, if folders can be shared here.
+    pub share_helper: Option<PathBuf>,
 }
 
 pub(crate) fn escape(text: &str) -> String {
@@ -196,6 +199,12 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     );
     let _ = writeln!(x, "  <memory unit='MiB'>{}</memory>", config.memory.mib);
     let _ = writeln!(x, "  <vcpu>{}</vcpu>", config.cpu.cores);
+    // Needed by virtiofsd, also for a folder that is switched on later.
+    if env.share_helper.is_some() {
+        x.push_str(
+            "  <memoryBacking><source type='memfd'/><access mode='shared'/></memoryBacking>\n",
+        );
+    }
 
     // Firmware and machine
     let uefi = config.firmware.kind == FirmwareType::Uefi;
@@ -374,6 +383,11 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
         let _ = writeln!(x, "    <audio id='1' type='spice'/>");
     }
 
+    if let (Some(helper), Some(folder)) = (&env.share_helper, shared_folder::active(config)) {
+        x.push_str(&shared_folder::device_xml(folder, helper));
+        x.push('\n');
+    }
+
     if config.tpm.enabled {
         let model = if arm { "tpm-tis" } else { "tpm-crb" };
         let _ = writeln!(x, "    <tpm model='{model}'>");
@@ -424,6 +438,7 @@ mod tests {
             package: PathBuf::from("/data/machines/Fedora & Co.hostel"),
             kvm: true,
             spice_socket: PathBuf::from("/run/user/1000/hostel/6f1c.spice"),
+            share_helper: None,
         }
     }
 
@@ -498,6 +513,33 @@ mod tests {
                 assert!(xml.contains(&format!("<target dev='{name}'")), "{name}");
             }
         }
+    }
+
+    #[test]
+    fn shared_folder() {
+        let mut config = linux();
+        config.integrations.shared_folders = vec![crate::config::SharedFolder {
+            tag: "hostel".into(),
+            path: "/home/me/Share".into(),
+            enabled: true,
+            read_only: false,
+            extra: Default::default(),
+        }];
+        // The system's libvirt cannot start the helper.
+        let xml = domain_xml(&config, &env());
+        assert!(!xml.contains("<filesystem") && !xml.contains("memoryBacking"));
+
+        let mut env = env();
+        env.share_helper = Some("/app/libexec/hostel-share".into());
+        let xml = domain_xml(&config, &env);
+        assert_well_formed(&xml);
+        assert!(crate::shared_folder::find_device(&xml).is_some());
+        assert!(crate::shared_folder::can_attach(&xml));
+
+        config.integrations.shared_folders[0].enabled = false;
+        let xml = domain_xml(&config, &env);
+        assert!(crate::shared_folder::find_device(&xml).is_none());
+        assert!(crate::shared_folder::can_attach(&xml));
     }
 
     #[test]

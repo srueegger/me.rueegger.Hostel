@@ -278,6 +278,9 @@
               "path": {
                 "type": "string"
               },
+              "enabled": {
+                "type": "boolean"
+              },
               "read_only": {
                 "type": "boolean"
               }

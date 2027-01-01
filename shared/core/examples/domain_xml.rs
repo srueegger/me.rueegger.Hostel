@@ -20,6 +20,7 @@ fn main() {
         package: PathBuf::from("/var/lib/hostel/machines/Example.hostel"),
         kvm: true,
         spice_socket: PathBuf::from("/run/user/1000/hostel/example.spice"),
+        share_helper: Some(PathBuf::from("/app/libexec/hostel-share")),
     };
     print!("{}", domain_xml(&config, &env));
 }

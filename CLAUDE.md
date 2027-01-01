@@ -79,7 +79,7 @@ builds on the Mac itself:
   GSettings backend, schema compiled by `build.rs`. They skip without a
   display, except when `HOSTEL_REQUIRE_UI_TESTS` is set (scripts and CI set it).
 - `cargo test` outside Meson needs `APP_ID`, `HOSTEL_VERSION`,
-  `GETTEXT_PACKAGE`, `LOCALEDIR`, `PKGDATADIR` (`linux/src/config.rs`); the
+  `GETTEXT_PACKAGE`, `LOCALEDIR`, `PKGDATADIR`, `LIBEXECDIR` (`linux/src/config.rs`); the
   scripts set them.
 
 ## VM management (Phase 4)
@@ -136,6 +136,27 @@ builds on the Mac itself:
   module `guest-tools-windows` of the Flatpak from the unchanged virtio-win
   installer; the debug build has none. With a real guest: `tools` in
   `scripts/guest-test.sh`.
+
+## Shared folder
+- virtiofs: `hostel_core::shared_folder` (device, guest command), switched on
+  and off in the running machine by `runtime::update_shared_folder`; UI:
+  `linux/src/shared_folder.rs`. Only the Flatpak has virtiofsd.
+- libvirt starts `hostel-share` (`linux/share/`), which locks itself to the
+  folder with Landlock and then becomes virtiofsd: its own sandbox needs user
+  namespaces, which a Flatpak does not get. **Never start virtiofsd without
+  it**, and keep its test that tries to get out.
+- A new virtiofsd: change URL and hash in the manifest, then
+  `scripts/sources.sh virtiofsd`.
+- WinFsp on the CD for Windows: its license allows the unchanged installer
+  only next to free software, with the notice in the About dialog, README and
+  the CD. A proprietary edition needs a commercial license or must leave it out.
+- The Flatpak build runs `build-aux/flatpak/check-share.py`: virtiofsd has to
+  answer although it is confined. Restoring a snapshot uses today's folder,
+  never the one of the snapshot (`runtime::restore`).
+- Windows: `build-aux/flatpak/guest-tools/install.cmd` on the CD installs both
+  and switches on the service, which virtio-win leaves off.
+- With a real guest: `share` in `scripts/guest-test.sh`; always also
+  `share portal`, which is how folders from the file dialog arrive.
 
 ## Export and import
 - `hostel_core::transfer` packs, unpacks and checks `.hostel-export` files

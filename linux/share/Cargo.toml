@@ -1,0 +1,13 @@
+[package]
+name = "hostel-share"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Confines virtiofsd to the folder Hostel shares with a virtual machine"
+
+[dependencies]
+# The newest one that accepts the libc version pinned by the crate `virt`
+landlock = "0.4"

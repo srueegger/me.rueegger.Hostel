@@ -25,6 +25,7 @@
       <li>Take snapshots, even while the machine is running, and return to them at any time</li>
       <li>Share the clipboard, sound and the microphone, each with its own switch</li>
       <li>The guest follows the size of the window</li>
+      <li>Share a folder of the computer with the virtual machine</li>
       <li>Export a virtual machine into one file and import it on another computer</li>
     </ul>
     <p>

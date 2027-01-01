@@ -257,6 +257,9 @@ modules:
       # Flathub packages of GNOME Boxes and virt-manager)
       - type: patch
         path: build-aux/flatpak/libvirt-use-monitor-in-xdg-runtime-dir.patch
+      # The same for the sockets of shared folders
+      - type: patch
+        path: build-aux/flatpak/libvirt-virtiofsd-socket-in-xdg-runtime-dir.patch
     cleanup:
       - /etc/logrotate.d
       - /share/augeas
@@ -395,17 +398,56 @@ modules:
       - x86_64
     build-commands:
       - install -d cd "${FLATPAK_DEST}/share/hostel"
-      - install -m644 virtio-win-guest-tools.exe autorun.inf README.txt cd/
+      - install -m644 virtio-win-guest-tools.exe winfsp.msi install.cmd autorun.inf README.txt cd/
       - bsdtar -cf "${FLATPAK_DEST}/share/hostel/guest-tools-windows.iso" --format=iso9660
-        --options 'volume-id=HOSTEL_TOOLS' -C cd virtio-win-guest-tools.exe autorun.inf README.txt
+        --options 'volume-id=HOSTEL_TOOLS' -C cd virtio-win-guest-tools.exe winfsp.msi
+        install.cmd autorun.inf README.txt
     sources:
       - type: file
         url: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.302-1/virtio-win-guest-tools.exe
         sha256: d8ae9ea1e943384ac195e012cd36f82c3161620e5fc9529be4e42e6f420e222d
+      # Needed by the virtio-win service for shared folders. Its license allows
+      # the unchanged installer next to free software only, with the notice in
+      # README.txt and in the About dialog.
+      - type: file
+        url: https://github.com/winfsp/winfsp/releases/download/v2.2/winfsp-2.2.26323.msi
+        sha256: 36ce01f9eedbbe6842b7fb4bedc79d7d4f71983e8aceb6877b46a07b331c7e19
+        dest-filename: winfsp.msi
+      - type: file
+        path: build-aux/flatpak/guest-tools/install.cmd
       - type: file
         path: build-aux/flatpak/guest-tools/autorun.inf
       - type: file
         path: build-aux/flatpak/guest-tools/README.txt
+
+  # Shared folders (virtiofs). Started through Hostel's own hostel-share,
+  # which confines it with Landlock. Crates: scripts/sources.sh virtiofsd
+  - name: virtiofsd
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/virtiofsd/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - RUSTFLAGS="-L ${FLATPAK_DEST}/lib" cargo build --release --locked
+      - install -Dm755 target/release/virtiofsd -t ${FLATPAK_DEST}/libexec
+      - install -Dm644 LICENSE-* -t ${FLATPAK_DEST}/share/licenses/virtiofsd
+    sources:
+      - type: archive
+        archive-type: tar-gzip
+        url: https://static.crates.io/crates/virtiofsd/virtiofsd-1.15.0.crate
+        sha256: aeac41b813d490bb11941595b0ba09e49b8884dbe0d47f5df2fd891c8e0ecace
+      - build-aux/flatpak/virtiofsd-sources.json
+    modules:
+      - name: libcap-ng
+        buildsystem: autotools
+        config-opts:
+          - --without-python3
+          - --disable-static
+        sources:
+          - type: archive
+            url: https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v1.0.tar.gz
+            sha256: c6d1d1bff16023846300bf73b6b06339a1c0753a9c0557500bc3d71e7764f865
 
   - name: hostel
     buildsystem: meson
@@ -419,6 +461,8 @@ modules:
     # UEFI with Secure Boot and enrolled keys on x86_64).
     post-install:
       - ${FLATPAK_DEST}/bin/hostel --verify-firmware
+      # Shared folders: virtiofsd has to work although it is confined
+      - python3 ../build-aux/flatpak/check-share.py ${FLATPAK_DEST}/libexec/hostel-share
     sources:
       - type: dir
         path: .

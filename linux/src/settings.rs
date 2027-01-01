@@ -3,15 +3,19 @@
 
 //! The advanced settings of a (stopped) virtual machine. Changes are saved
 //! to `config.json` when the dialog closes and take effect at the next start.
+//! While the machine runs, only the shared folder can change.
 
 use adw::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 use hostel_core::config::{
-    Architecture, BootEntry, FirmwareType, LibvirtConnection, NetworkMode, Resolution, validate,
+    Architecture, BootEntry, FirmwareType, LibvirtConnection, MachineConfig, NetworkMode,
+    Resolution, validate,
 };
 
+use crate::machines::runtime::{self, ShareError};
 use crate::machines::{self, Machine};
+use crate::shared_folder;
 use crate::window::HostelWindow;
 
 const GIB: u64 = 1024 * 1024 * 1024;
@@ -42,10 +46,14 @@ fn combo_row(title: &str, items: &[String], selected: u32) -> adw::ComboRow {
         .build()
 }
 
-pub fn present(window: &HostelWindow, machine: Machine) {
+pub fn present(window: &HostelWindow, machine: Machine, running: bool) {
     let Ok(config) = machine.config.clone() else {
         return;
     };
+    if running {
+        present_running(window, machine, config);
+        return;
+    }
     let host = machines::host();
     let disk_gib = config
         .disks
@@ -232,6 +240,8 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         .build();
     integration.add(&offer_tools);
 
+    let folder = shared_folder::Form::new(&config);
+
     let page = adw::PreferencesPage::new();
     for group in [
         &general,
@@ -240,6 +250,7 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         &boot,
         &network,
         &integration,
+        &folder.group,
         &sound,
     ] {
         page.add(group);
@@ -314,6 +325,8 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         changed.integrations.microphone = microphone.is_active();
         changed.integrations.clipboard = clipboard.is_active();
 
+        folder.apply(&mut changed);
+
         if changed == config {
             return;
         }
@@ -338,5 +351,49 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         });
     });
 
+    dialog.present(Some(window));
+}
+
+fn present_running(window: &HostelWindow, machine: Machine, config: MachineConfig) {
+    let folder = shared_folder::Form::new(&config);
+    let page = adw::PreferencesPage::new();
+    page.set_description(&gettext(
+        "Switch the virtual machine off to change the other settings.",
+    ));
+    page.add(&folder.group);
+    let dialog = adw::PreferencesDialog::builder()
+        .title(gettext("Settings"))
+        .search_enabled(false)
+        .content_height(520)
+        .build();
+    dialog.add(&page);
+    let window_weak = window.downgrade();
+    dialog.connect_closed(move |_| {
+        let Some(window) = window_weak.upgrade() else {
+            return;
+        };
+        let mut changed = config.clone();
+        folder.apply(&mut changed);
+        if changed == config {
+            return;
+        }
+        let machine = machine.clone();
+        glib::spawn_future_local(async move {
+            let result = gio::spawn_blocking(move || {
+                machines::save(&machine, &changed).map_err(ShareError::Failed)?;
+                runtime::update_shared_folder(&changed)
+            })
+            .await
+            .unwrap_or_else(|_| {
+                Err(ShareError::Failed(gettext(
+                    "The operation failed unexpectedly.",
+                )))
+            });
+            window.reload_machines();
+            if let Err(error) = result {
+                window.show_share_error(&error);
+            }
+        });
+    });
     dialog.present(Some(window));
 }

@@ -43,9 +43,9 @@ pub fn available(config: &MachineConfig) -> bool {
 /// What to do in the guest; shown above its screen, so that it can be used.
 pub fn guide(how: Install) -> String {
     match how {
-        Install::Cd => gettext(
-            "In the virtual machine, open the CD “Hostel Tools” and start “virtio-win-guest-tools”.",
-        ),
+        Install::Cd => {
+            gettext("In the virtual machine, open the CD “Hostel Tools” and start “install”.")
+        }
         Install::Package(Some(command)) => fill(
             gettext("Enter in a terminal of the virtual machine, then restart it: {command}"),
             &[("command", command)],
@@ -105,7 +105,7 @@ mod tests {
         let command = "sudo apt install spice-vdagent";
         assert!(guide(Install::Package(Some(command))).contains(command));
         assert!(guide(Install::Package(None)).contains("spice-vdagent"));
-        assert!(guide(Install::Cd).contains("virtio-win-guest-tools"));
+        assert!(guide(Install::Cd).contains("install"));
     }
 
     #[test]

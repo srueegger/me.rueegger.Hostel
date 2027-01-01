@@ -1,0 +1,23 @@
+virtiofsd sockets in $XDG_RUNTIME_DIR, like the monitor socket.
+
+--- a/src/qemu/qemu_domain.c
++++ b/src/qemu/qemu_domain.c
+@@ -10782,10 +10782,17 @@
+ qemuDomainGetVHostUserFSSocketPath(qemuDomainObjPrivate *priv,
+                                    const virDomainFSDef *fs)
+ {
++    g_autofree char *basename = NULL;
++    g_autofree char *dir = NULL;
++
+     if (fs->sock)
+         return g_strdup(fs->sock);
+ 
+-    return virFileBuildPath(priv->libDir, fs->info.alias, "-fs.sock");
++    /* Next to the monitor socket (qemuProcessPrepareMonitorChr), whose folder
++     * exists by now: libDir is too long for a UNIX socket in a Flatpak. */
++    basename = g_path_get_basename(priv->libDir);
++    dir = g_build_filename(g_get_user_runtime_dir(), basename, NULL);
++    return virFileBuildPath(dir, fs->info.alias, "-fs.sock");
+ }
+ 
+ 

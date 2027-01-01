@@ -14,9 +14,12 @@ use gtk::glib;
 use hostel_core::config::{LibvirtConnection, MachineConfig};
 use hostel_core::guest_tools;
 use hostel_core::libvirt_xml::{self, Environment};
+use hostel_core::shared_folder;
 use hostel_core::system_check::libvirt::{SESSION_URI, SYSTEM_URI};
 use virt::connect::Connect;
 use virt::domain::Domain;
+
+use crate::config::LIBEXECDIR;
 
 /// What a machine is doing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -86,6 +89,7 @@ pub fn start(package: &Path) -> Result<(), String> {
     // Cleaning up changes what the disks are based on, not the disks.
     let conn = connect(config.linux.connection)?;
     let env = prepare(&config, package)?;
+    let config = without_missing_folder(config);
     conn.create_domain_xml(&libvirt_xml::domain_xml(&config, &env), 0)
         .map(|_| ())
         .map_err(|e| e.message().to_string())
@@ -124,16 +128,48 @@ pub fn restore(
 ) -> Result<(), String> {
     let conn = connect(new.linux.connection)?;
     let env = prepare(new, package)?;
+    // Today's settings decide what is shared, not those of the snapshot.
+    let new = &without_missing_folder(new.clone());
     let memory = memory.to_string_lossy();
     let saved = conn
         .save_image_xml_desc(&memory, 0)
         .map_err(|e| e.message().to_string())?;
-    conn.restore_domain_flags(
-        &memory,
-        Some(&libvirt_xml::restored_xml(&saved, old, new, &env)),
-        virt::sys::VIR_DOMAIN_SAVE_RUNNING,
-    )
-    .map_err(|e| e.message().to_string())
+    let xml = libvirt_xml::restored_xml(&saved, old, new, &env);
+    let saved_as = shared_folder::is_read_only(&xml);
+    let wanted = shared_folder::active(new);
+    let fits = saved_as == wanted.map(|folder| folder.read_only);
+    // The memory knows the device and whether it is read-only. Where today's
+    // settings differ, it gets an empty folder until the device is replaced.
+    let empty = env.spice_socket.with_extension("empty");
+    let xml = match wanted {
+        Some(folder) if fits => shared_folder::with_folder(&xml, &folder.path),
+        _ if saved_as.is_some() => {
+            std::fs::create_dir_all(&empty).map_err(|e| e.to_string())?;
+            shared_folder::with_folder(&xml, &empty.to_string_lossy())
+        }
+        _ => xml,
+    };
+    let restored = conn
+        .restore_domain_flags(&memory, Some(&xml), virt::sys::VIR_DOMAIN_SAVE_RUNNING)
+        .map_err(|e| e.message().to_string());
+    if !fits {
+        if restored.is_ok()
+            && let Err(error) = update_shared_folder(new)
+        {
+            glib::g_warning!("hostel", "Shared folder after restoring: {error:?}");
+        }
+        let _ = std::fs::remove_dir_all(&empty);
+    }
+    restored
+}
+
+/// A folder can be missing, e.g. on a USB drive that is not plugged in: no
+/// reason not to start.
+fn without_missing_folder(mut config: MachineConfig) -> MachineConfig {
+    if shared_folder::active(&config).is_some_and(|folder| !Path::new(&folder.path).is_dir()) {
+        config.integrations.shared_folders.clear();
+    }
+    config
 }
 
 /// Creates what a machine needs besides its configuration.
@@ -150,7 +186,64 @@ fn prepare(config: &MachineConfig, package: &Path) -> Result<Environment, String
         package: package.to_path_buf(),
         kvm: Path::new("/dev/kvm").exists(),
         spice_socket: socket,
+        share_helper: share_helper(config),
     })
+}
+
+/// The program that shares folders. Only the Flatpak has it, and the system's
+/// libvirt could not start it there.
+pub fn share_helper(config: &MachineConfig) -> Option<PathBuf> {
+    let helper = Path::new(LIBEXECDIR).join("hostel-share");
+    (config.linux.connection == LibvirtConnection::Session && helper.is_file()).then_some(helper)
+}
+
+/// Brings the shared folder of a running machine in line with `config`. The
+/// guest has to let go of a folder that is switched off; until then it is
+/// still shared, which is an error.
+pub fn update_shared_folder(config: &MachineConfig) -> Result<(), ShareError> {
+    let failed = |e: virt::error::Error| ShareError::Failed(e.message().to_string());
+    let conn = connect(config.linux.connection).map_err(ShareError::Failed)?;
+    let Some(domain) = domain(&conn, config) else {
+        return Ok(());
+    };
+    let description = || domain.xml_desc(0).map_err(failed);
+    let mut xml = description()?;
+    if let Some(device) = shared_folder::find_device(&xml) {
+        domain
+            .detach_device_flags(device, virt::sys::VIR_DOMAIN_AFFECT_LIVE)
+            .map_err(failed)?;
+        for _ in 0..50 {
+            xml = description()?;
+            if shared_folder::find_device(&xml).is_none() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+        if shared_folder::find_device(&xml).is_some() {
+            return Err(ShareError::NeedsRestart);
+        }
+    }
+    let (Some(folder), Some(helper)) = (shared_folder::active(config), share_helper(config)) else {
+        return Ok(());
+    };
+    if !shared_folder::can_attach(&xml) {
+        return Err(ShareError::NeedsRestart);
+    }
+    domain
+        .attach_device_flags(
+            &shared_folder::device_xml(folder, &helper),
+            virt::sys::VIR_DOMAIN_AFFECT_LIVE,
+        )
+        .map(|_| ())
+        .map_err(failed)
+}
+
+/// Why the shared folder of a running machine did not change.
+#[derive(Debug, PartialEq, Eq)]
+pub enum ShareError {
+    /// Works after switching the machine off and on.
+    NeedsRestart,
+    Failed(String),
 }
 
 /// The copy of the CD with the guest tools for machines of the system's

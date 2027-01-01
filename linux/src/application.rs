@@ -71,6 +71,10 @@ mod imp {
                     "Export the machine in a package, with its snapshots, next to it",
                 ),
                 (
+                    "test-share",
+                    "Share $HOSTEL_TEST_FOLDER with the running machine in a package (empty: nothing)",
+                ),
+                (
                     "test-import",
                     "Import an export file into the current folder",
                 ),
@@ -133,6 +137,7 @@ mod imp {
                 ("test-restore", crate::machines::guest_test::restore_newest),
                 ("test-export", crate::machines::guest_test::export),
                 ("test-import", crate::machines::guest_test::import),
+                ("test-share", crate::machines::guest_test::share),
             ] {
                 let package = options.lookup::<std::path::PathBuf>(name).ok().flatten();
                 if let Some(package) = package {
@@ -258,6 +263,13 @@ impl HostelApplication {
                 "libvirt https://libvirt.org",
                 "QEMU https://www.qemu.org",
             ],
+        );
+        // Its license asks for this notice; it is on the CD for Windows.
+        about.add_legal_section(
+            "WinFsp",
+            Some("WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos"),
+            gtk::License::Gpl30Only,
+            Some("https://github.com/winfsp/winfsp"),
         );
         about.present(self.active_window().as_ref());
         fix_untranslated_rows(about.upcast_ref());

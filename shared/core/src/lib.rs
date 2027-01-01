@@ -13,6 +13,7 @@ pub mod firmware;
 pub mod guest_tools;
 pub mod libvirt_xml;
 pub mod osinfo;
+pub mod shared_folder;
 pub mod snapshots;
 pub mod system_check;
 pub mod transfer;
