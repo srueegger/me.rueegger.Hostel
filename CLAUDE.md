@@ -192,6 +192,15 @@ builds on the Mac itself:
   in a headless GNOME Shell. Such a session needs its own `XDG_CONFIG_HOME`:
   otherwise it changes the settings of the real desktop.
 
+## Website
+- `docs/index.html` (GitHub Pages from `docs/` on `main`), in the style of the
+  Cargo and Boot Mate sites. The page is English; the script replaces the
+  texts for German browsers (formal "Sie", like the app).
+  `scripts/check-website.py` checks translations, files and install commands.
+- Pictures: `docs/screenshots/web/{en,de}/<name>-{light,dark}.webp`, 2360x1600
+  without the shadow; light and dark must show the same content, because a
+  slider compares them. Change them together with the features they show.
+
 ## Translations
 - English source, German (`linux/po/de.po`) always complete, Swiss spelling
   (ss, no ß), formal "Sie", quotes «…».

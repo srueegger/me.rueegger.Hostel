@@ -25,6 +25,9 @@ scripts/test-release.sh
 echo "== Screenshots exist"
 python3 scripts/check-screenshots.py
 
+echo "== Website is complete"
+python3 scripts/check-website.py
+
 echo "== Formatting"
 cargo fmt --all --check
 
