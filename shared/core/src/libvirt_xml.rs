@@ -377,7 +377,12 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     if config.tpm.enabled {
         let model = if arm { "tpm-tis" } else { "tpm-crb" };
         let _ = writeln!(x, "    <tpm model='{model}'>");
-        let _ = writeln!(x, "      <backend type='emulator' version='2.0'>");
+        // libvirt deletes the state of a transient domain when it stops, and
+        // with it the keys of BitLocker and Windows Hello.
+        let _ = writeln!(
+            x,
+            "      <backend type='emulator' version='2.0' persistent_state='yes'>"
+        );
         let _ = writeln!(
             x,
             "        <source type='dir' path='{}'/>",
@@ -513,6 +518,7 @@ mod tests {
         assert!(xml.contains("<model type='vga' heads='1'/>"));
         assert!(xml.contains("<clock offset='localtime'/>"));
         assert!(xml.contains("<tpm model='tpm-crb'>"));
+        assert!(xml.contains("persistent_state='yes'"));
         assert!(
             xml.contains("<source type='dir' path='/data/machines/Fedora &amp; Co.hostel/tpm'/>")
         );
