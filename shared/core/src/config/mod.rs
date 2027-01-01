@@ -17,6 +17,7 @@ use std::str::FromStr;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Map, Value};
 
+pub(crate) use io::write_atomically;
 pub use io::{CONFIG_FILE, LoadError, from_json, load, migrate, save, to_json};
 pub use validate::{ConfigError, MIN_MEMORY_MIB, validate};
 
@@ -261,6 +262,9 @@ pub struct SharedFolder {
 pub struct Integrations {
     pub clipboard: bool,
     pub auto_resize: bool,
+    /// The guest may use the microphone.
+    #[serde(default)]
+    pub microphone: bool,
     #[serde(default)]
     pub shared_folders: Vec<SharedFolder>,
     #[serde(default)]
@@ -304,6 +308,9 @@ pub struct MachineConfig {
     pub firmware: Firmware,
     pub tpm: Tpm,
     pub disks: Vec<Disk>,
+    /// The snapshot these disks are based on (`crate::snapshots`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<String>,
     #[serde(default)]
     pub media: Vec<Media>,
     pub boot_order: Vec<BootEntry>,
@@ -358,6 +365,7 @@ impl MachineConfig {
                 size_bytes: 64 * 1024 * 1024 * 1024,
                 extra: Extra::new(),
             }],
+            snapshot: None,
             media: Vec::new(),
             boot_order: vec![BootEntry::Disk("system".to_string())],
             network: Network {
@@ -373,6 +381,7 @@ impl MachineConfig {
             integrations: Integrations {
                 clipboard: true,
                 auto_resize: true,
+                microphone: false,
                 shared_folders: Vec::new(),
                 usb_redirection: false,
                 extra: Extra::new(),

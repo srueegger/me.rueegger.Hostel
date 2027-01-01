@@ -27,6 +27,7 @@ pub enum Action {
     Pause,
     Resume,
     Settings,
+    Snapshots,
     Delete,
 }
 
@@ -72,6 +73,7 @@ impl MachinePage {
         let menu = gio::Menu::new();
         let section = gio::Menu::new();
         section.append(Some(&gettext("_Settings")), Some("machine.settings"));
+        section.append(Some(&gettext("S_napshots")), Some("machine.snapshots"));
         menu.append_section(None, &section);
         let section = gio::Menu::new();
         section.append(Some(&gettext("_Force Off")), Some("machine.force-off"));
@@ -144,6 +146,7 @@ impl MachinePage {
         };
         for (name, action) in [
             ("settings", Action::Settings),
+            ("snapshots", Action::Snapshots),
             ("force-off", Action::ForceOff),
             ("delete", Action::Delete),
         ] {
@@ -252,6 +255,13 @@ impl MachinePage {
             .and_downcast::<gio::SimpleAction>()
         {
             action.set_enabled(running);
+        }
+        if let Some(action) = self
+            .actions
+            .lookup_action("snapshots")
+            .and_downcast::<gio::SimpleAction>()
+        {
+            action.set_enabled(usable);
         }
         // Settings and deleting need a stopped machine.
         for name in ["settings", "delete"] {

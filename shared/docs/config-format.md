@@ -43,6 +43,7 @@ das Format (D13).
   "display": { "resolution": "auto" },
   "integrations": {
     "clipboard": true,
+    "microphone": false,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false
@@ -93,7 +94,11 @@ Fedora 45.hostel/
 ├── disks/system.qcow2
 ├── nvram.fd            (UEFI-Variablen)
 ├── tpm/                (swtpm-Zustand)
-└── snapshots/          (externe Snapshots inkl. Arbeitsspeicher, D17)
+└── snapshots/<id>/     (D17, siehe «Snapshots»)
+    ├── snapshot.json
+    ├── memory.save     (Arbeitsspeicher, nur bei laufender VM)
+    ├── nvram.fd
+    └── tpm/
 ```
 
 Standard ist `<Hostel-Datenordner>/machines/<Name>.hostel/` (der Name beim
@@ -105,6 +110,27 @@ Anlegen; ein späteres Umbenennen ändert nur `name` in der Konfiguration):
 Im Assistenten lässt sich ein anderer Ordner wählen (z. B. eine externe
 SSD). Im Flatpak geschieht das über den Dateiauswahl-Dialog, der den Ordner
 dauerhaft für Hostel freigibt.
+
+## Snapshots
+
+Ein Snapshot friert die bisherigen Disk-Dateien ein; die VM schreibt danach
+in neue qcow2-Dateien, die darauf aufbauen (`disks/system-<Kürzel>.qcow2`,
+Verweis nur über den Dateinamen, damit das Paket verschiebbar bleibt).
+
+- `snapshot.json` (`hostel-snapshot`, Version 1) enthält Name, Zeitpunkt,
+  ob der Arbeitsspeicher dabei ist, und die ganze Konfiguration von damals.
+- `snapshot` in `config.json` (und in der Konfiguration eines Snapshots)
+  nennt den Snapshot, auf dem der Zustand aufbaut. So entsteht ein Baum.
+- **Zurücksetzen** legt neue Disk-Dateien auf den eingefrorenen an, holt
+  `nvram.fd`, `tpm/` und die Einstellungen zurück (der Name der VM bleibt)
+  und lädt den Arbeitsspeicher, falls vorhanden.
+- **Löschen** führt die eingefrorene Datei mit ihrem Nachfolger zusammen.
+  Bauen noch mehrere Zustände darauf auf oder läuft die VM, bleibt der
+  Snapshot verborgen (`"deleted": true`), bis das geht: nach der nächsten
+  Änderung oder vor dem nächsten Start. Derselbe Vermerk deckt einen
+  Absturz während der Aufnahme ab.
+- Regeln und Reihenfolge: `hostel_core::snapshots` und
+  `linux/src/machines/snapshots.rs`.
 
 ## Bibliothek
 

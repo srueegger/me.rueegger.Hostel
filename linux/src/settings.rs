@@ -8,7 +8,7 @@ use adw::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 use hostel_core::config::{
-    BootEntry, FirmwareType, LibvirtConnection, NetworkMode, Resolution, validate,
+    Architecture, BootEntry, FirmwareType, LibvirtConnection, NetworkMode, Resolution, validate,
 };
 
 use crate::machines::{self, Machine};
@@ -206,6 +206,16 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         .title(gettext("Shared Clipboard"))
         .active(config.integrations.clipboard)
         .build();
+    let microphone = adw::SwitchRow::builder()
+        .title(gettext("Microphone"))
+        .subtitle(gettext("The guest can record sound"))
+        .active(config.integrations.microphone)
+        .build();
+    let sound = adw::PreferencesGroup::builder()
+        .title(gettext("Sound"))
+        .visible(config.architecture == Architecture::X86_64)
+        .build();
+    sound.add(&microphone);
     let integration = adw::PreferencesGroup::builder()
         .title(gettext("Display and Integration"))
         .description(gettext(
@@ -216,7 +226,15 @@ pub fn present(window: &HostelWindow, machine: Machine) {
     integration.add(&clipboard);
 
     let page = adw::PreferencesPage::new();
-    for group in [&general, &system, &firmware, &boot, &network, &integration] {
+    for group in [
+        &general,
+        &system,
+        &firmware,
+        &boot,
+        &network,
+        &integration,
+        &sound,
+    ] {
         page.add(group);
     }
     let dialog = adw::PreferencesDialog::builder()
@@ -285,6 +303,7 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         };
         changed.integrations.auto_resize = auto_resize.is_active();
         changed.display.resolution = Resolution::Auto;
+        changed.integrations.microphone = microphone.is_active();
         changed.integrations.clipboard = clipboard.is_active();
 
         if changed == config {

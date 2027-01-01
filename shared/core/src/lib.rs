@@ -12,4 +12,5 @@ pub mod defaults;
 pub mod firmware;
 pub mod libvirt_xml;
 pub mod osinfo;
+pub mod snapshots;
 pub mod system_check;

@@ -91,6 +91,12 @@ builds on the Mac itself:
   stores nothing outside the `.hostel` package.
 - `linux/src/machines/`: library, packages (qemu-img), runtime (libvirt).
   UI: `machine_list.rs`, `machine_page.rs`, `new_machine.rs`, `settings.rs`.
+- Snapshots (`hostel_core::snapshots` decides, `linux/src/machines/snapshots.rs`
+  carries out): Hostel keeps them itself, libvirt only saves the memory
+  (`NO_METADATA`). Keep the order of the steps crash-safe; a disk file is
+  only merged or removed when at most one state is based on it. Starting a
+  machine reads `config.json` again, because cleaning up changes it. With a
+  real guest: `snapshot` and `restore` in `scripts/guest-test.sh`.
 - OS detection: osinfo-db (`/app/share/osinfo` in the Flatpak) plus
   Hostel's own entries in `shared/core/src/osinfo/supplement.rs` (Linux
   Mint, newer Ubuntu, generic Linux; `load_osinfo` merges both). Real images

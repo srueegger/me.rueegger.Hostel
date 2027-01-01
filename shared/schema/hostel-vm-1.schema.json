@@ -156,6 +156,10 @@
         }
       }
     },
+    "snapshot": {
+      "type": "string",
+      "minLength": 1
+    },
     "media": {
       "type": "array",
       "items": {
@@ -248,6 +252,9 @@
           "type": "boolean"
         },
         "auto_resize": {
+          "type": "boolean"
+        },
+        "microphone": {
           "type": "boolean"
         },
         "usb_redirection": {

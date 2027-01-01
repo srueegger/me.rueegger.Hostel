@@ -5,6 +5,8 @@
 #   wait <seconds>        let the guest work
 #   shot <name>           write <folder>/<name>.ppm
 #   key <KEY_…> [KEY_…]   press keys together (virsh send-key names)
+#   snapshot              take a snapshot like the snapshots dialog
+#   restore               go back to the newest snapshot
 #   virsh <arguments>     any virsh command, {} stands for the domain
 # The machine is switched off at the end of the input; its disk stays in
 # <folder>.
@@ -35,6 +37,8 @@ exec scripts/private-session.sh bash -c '
                 shot) v screenshot "$d" "$rest.ppm" > /dev/null && echo "shot $rest" ;;
                 key) v send-key "$d" $rest > /dev/null ;;
                 virsh) v ${rest//\{\}/$d} ;;
+                snapshot) hostel --test-snapshot "$(ls -d "$PWD"/*.hostel | head -n 1)" ;;
+                restore) hostel --test-restore "$(ls -d "$PWD"/*.hostel | head -n 1)" ;;
                 "" | \#*) ;;
                 *) echo "Unknown command: $command" >&2 ;;
             esac

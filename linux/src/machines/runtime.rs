@@ -56,12 +56,86 @@ pub fn spice_socket(config: &MachineConfig) -> PathBuf {
         .join(format!("{short}.spice"))
 }
 
-/// Starts a machine.
-pub fn start(config: &MachineConfig, package: &Path) -> Result<(), String> {
+/// What one machine is doing. Fails when libvirt cannot be asked: nobody may
+/// touch the disks then.
+pub fn state(config: &MachineConfig) -> Result<State, String> {
     let conn = connect(config.linux.connection)?;
-    if domain(&conn, config).is_some_and(|d| d.is_active().unwrap_or(false)) {
+    let Some(domain) = domain(&conn, config) else {
+        return Ok(State::Stopped);
+    };
+    if !domain.is_active().map_err(|e| e.message().to_string())? {
+        return Ok(State::Stopped);
+    }
+    let (state, _) = domain.state().map_err(|e| e.message().to_string())?;
+    Ok(if state.is(virt::domain::DomainState::Paused) {
+        State::Paused
+    } else {
+        State::Running
+    })
+}
+
+/// Starts a machine with the configuration in its package.
+pub fn start(package: &Path) -> Result<(), String> {
+    let config = hostel_core::config::load(package).map_err(|e| e.to_string())?;
+    if state(&config)? != State::Stopped {
         return Ok(());
     }
+    super::snapshots::clean_up(package)?;
+    // Cleaning up changes what the disks are based on, not the disks.
+    let conn = connect(config.linux.connection)?;
+    let env = prepare(&config, package)?;
+    conn.create_domain_xml(&libvirt_xml::domain_xml(&config, &env), 0)
+        .map(|_| ())
+        .map_err(|e| e.message().to_string())
+}
+
+/// Saves the memory of a running machine to `memory` and lets it continue on
+/// the disk files of `next`.
+pub fn snapshot(
+    config: &MachineConfig,
+    next: &MachineConfig,
+    package: &Path,
+    memory: &Path,
+) -> Result<(), String> {
+    let conn = connect(config.linux.connection)?;
+    let domain = domain(&conn, config).ok_or("The machine is not running")?;
+    // Hostel keeps the snapshots itself: libvirt forgets transient machines.
+    let flags = virt::sys::VIR_DOMAIN_SNAPSHOT_CREATE_NO_METADATA
+        | virt::sys::VIR_DOMAIN_SNAPSHOT_CREATE_REUSE_EXT
+        | virt::sys::VIR_DOMAIN_SNAPSHOT_CREATE_ATOMIC;
+    domain
+        .create_snapshot_xml(
+            &libvirt_xml::snapshot_xml(config, next, package, memory),
+            flags,
+        )
+        .map(|_| ())
+        .map_err(|e| e.message().to_string())
+}
+
+/// Continues a machine from saved memory. `old` is the configuration at that
+/// time, `new` the one with the disk files to continue on.
+pub fn restore(
+    old: &MachineConfig,
+    new: &MachineConfig,
+    package: &Path,
+    memory: &Path,
+) -> Result<(), String> {
+    let conn = connect(new.linux.connection)?;
+    let env = prepare(new, package)?;
+    let memory = memory.to_string_lossy();
+    let saved = conn
+        .save_image_xml_desc(&memory, 0)
+        .map_err(|e| e.message().to_string())?;
+    conn.restore_domain_flags(
+        &memory,
+        Some(&libvirt_xml::restored_xml(&saved, old, new, &env)),
+        virt::sys::VIR_DOMAIN_SAVE_RUNNING,
+    )
+    .map_err(|e| e.message().to_string())
+}
+
+/// Creates what a machine needs besides its configuration.
+fn prepare(config: &MachineConfig, package: &Path) -> Result<Environment, String> {
     let socket = spice_socket(config);
     if let Some(dir) = socket.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
@@ -70,14 +144,11 @@ pub fn start(config: &MachineConfig, package: &Path) -> Result<(), String> {
     if config.tpm.enabled {
         std::fs::create_dir_all(package.join("tpm")).map_err(|e| e.to_string())?;
     }
-    let env = Environment {
+    Ok(Environment {
         package: package.to_path_buf(),
         kvm: Path::new("/dev/kvm").exists(),
         spice_socket: socket,
-    };
-    conn.create_domain_xml(&libvirt_xml::domain_xml(config, &env), 0)
-        .map(|_| ())
-        .map_err(|e| e.message().to_string())
+    })
 }
 
 /// Asks the guest to shut down (ACPI power button).

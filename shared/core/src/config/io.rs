@@ -87,14 +87,19 @@ pub fn load(package: &Path) -> Result<MachineConfig, LoadError> {
 /// one in one step, so a crash never leaves half a file behind.
 pub fn save(package: &Path, config: &MachineConfig) -> std::io::Result<()> {
     fs::create_dir_all(package)?;
-    let target = package.join(CONFIG_FILE);
-    let temporary = package.join(format!(".{CONFIG_FILE}.tmp"));
+    write_atomically(&package.join(CONFIG_FILE), to_json(config).as_bytes())
+}
+
+/// Replaces `target` as a whole: a crash leaves the old or the new content.
+pub(crate) fn write_atomically(target: &Path, content: &[u8]) -> std::io::Result<()> {
+    let name = target.file_name().unwrap_or_default().to_string_lossy();
+    let temporary = target.with_file_name(format!(".{name}.tmp"));
     {
         let mut file = fs::File::create(&temporary)?;
-        file.write_all(to_json(config).as_bytes())?;
+        file.write_all(content)?;
         file.sync_all()?;
     }
-    fs::rename(&temporary, &target)
+    fs::rename(&temporary, target)
 }
 
 #[cfg(test)]

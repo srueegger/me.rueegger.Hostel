@@ -56,6 +56,26 @@ mod imp {
                 "Create and start a machine for an ISO with the suggested settings, in the current folder",
                 Some("ISO"),
             );
+            // Developer options (scripts/guest-test.sh), not translated either
+            for (name, description) in [
+                (
+                    "test-snapshot",
+                    "Take a snapshot of the machine in a package",
+                ),
+                (
+                    "test-restore",
+                    "Restore the newest snapshot of the machine in a package",
+                ),
+            ] {
+                obj.add_main_option(
+                    name,
+                    glib::Char::from(0),
+                    glib::OptionFlags::NONE,
+                    glib::OptionArg::Filename,
+                    description,
+                    Some("PACKAGE"),
+                );
+            }
             // Developer option (Phase 3), not translated on purpose
             obj.add_main_option(
                 "prototype-vm",
@@ -91,6 +111,19 @@ mod imp {
             {
                 let code = crate::machines::guest_test::run(&iso);
                 return std::ops::ControlFlow::Break(glib::ExitCode::from(code));
+            }
+            for (name, run) in [
+                (
+                    "test-snapshot",
+                    crate::machines::guest_test::take_snapshot as fn(&std::path::Path) -> u8,
+                ),
+                ("test-restore", crate::machines::guest_test::restore_newest),
+            ] {
+                let package = options.lookup::<std::path::PathBuf>(name).ok().flatten();
+                if let Some(package) = package {
+                    let code = run(&package);
+                    return std::ops::ControlFlow::Break(glib::ExitCode::from(code));
+                }
             }
             if let Some(iso) = options
                 .lookup::<std::path::PathBuf>("prototype-vm")

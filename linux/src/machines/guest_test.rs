@@ -12,7 +12,7 @@ use std::path::Path;
 use hostel_core::config::{MachineConfig, validate};
 use hostel_core::libvirt_xml::domain_name;
 
-use super::runtime;
+use super::{runtime, snapshots};
 
 /// The configuration the assistant suggests for `image`.
 fn suggested(image: &Path) -> MachineConfig {
@@ -39,7 +39,7 @@ fn create_and_start(image: &Path, folder: &Path) -> Result<MachineConfig, String
     }
     // A library of its own, next to the package
     let package = super::create_in(&config, folder, &folder.join("library"))?;
-    runtime::start(&config, &package)?;
+    runtime::start(&package)?;
     Ok(config)
 }
 
@@ -71,6 +71,32 @@ pub fn run(image: &Path) -> u8 {
             1
         }
     }
+}
+
+fn report(result: Result<String, String>) -> u8 {
+    match result {
+        Ok(text) => {
+            println!("{text}");
+            0
+        }
+        Err(message) => {
+            eprintln!("{message}");
+            1
+        }
+    }
+}
+
+/// `--test-snapshot`: like the button in the snapshots dialog.
+pub fn take_snapshot(package: &Path) -> u8 {
+    report(snapshots::take(package, "Test").map(|()| "snapshot taken".into()))
+}
+
+/// `--test-restore`
+pub fn restore_newest(package: &Path) -> u8 {
+    report(snapshots::list(package).and_then(|all| {
+        let newest = all.last().ok_or("There is no snapshot")?;
+        snapshots::restore(package, &newest.id).map(|restored| format!("restored: {restored:?}"))
+    }))
 }
 
 #[cfg(test)]

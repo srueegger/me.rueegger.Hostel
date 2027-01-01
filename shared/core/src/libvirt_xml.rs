@@ -70,6 +70,93 @@ fn boot_index(config: &MachineConfig, entry: &BootEntry) -> Option<usize> {
         .map(|i| i + 1)
 }
 
+/// Disks: virtio where the guest has drivers, SATA for Windows (x86).
+fn disk_bus(config: &MachineConfig) -> (&'static str, &'static str) {
+    if windows(config) && config.architecture != Architecture::Aarch64 {
+        ("sata", "sd")
+    } else {
+        ("virtio", "vd")
+    }
+}
+
+/// The XML for a snapshot of the running machine `config`: its memory goes
+/// to `memory`, the machine continues on the (existing) disk files of `next`.
+pub fn snapshot_xml(
+    config: &MachineConfig,
+    next: &MachineConfig,
+    package: &Path,
+    memory: &Path,
+) -> String {
+    let (_, prefix) = disk_bus(config);
+    let mut x = String::from("<domainsnapshot>\n");
+    let _ = writeln!(
+        x,
+        "  <memory snapshot='external' file='{}'/>",
+        path_text(memory)
+    );
+    let _ = writeln!(x, "  <disks>");
+    for (index, disk) in next.disks.iter().enumerate() {
+        let _ = writeln!(
+            x,
+            "    <disk name='{}' snapshot='external'><driver type='qcow2'/><source file='{}'/></disk>",
+            device_name(prefix, index),
+            path_text(&package.join(&disk.file))
+        );
+    }
+    let _ = writeln!(x, "  </disks>");
+    x.push_str("</domainsnapshot>\n");
+    x
+}
+
+fn unescape(text: &str) -> String {
+    text.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .replace("&#39;", "'")
+        .replace("&amp;", "&")
+}
+
+/// The value of the first `name=` attribute after `start`, as written.
+fn attribute<'a>(xml: &'a str, start: &str, name: &str) -> Option<&'a str> {
+    let rest = &xml[xml.find(start)?..];
+    let rest = &rest[rest.find(&format!(" {name}="))? + name.len() + 2..];
+    let quote = rest.chars().next()?;
+    rest[1..].split(quote).next()
+}
+
+/// The XML saved with a snapshot's memory, adapted to where the machine
+/// continues: new disk files (`old` → `new`), the package if it was moved,
+/// the SPICE socket. Everything else must stay: the memory fits only
+/// the same virtual hardware.
+pub fn restored_xml(
+    saved: &str,
+    old: &MachineConfig,
+    new: &MachineConfig,
+    env: &Environment,
+) -> String {
+    let mut xml = saved.to_string();
+    if let Some(package) = attribute(saved, "<hostel:machine", "package") {
+        let package = format!("{}/", escape(&unescape(package)));
+        xml = xml.replace(&package, &format!("{}/", path_text(&env.package)));
+    }
+    for disk in &old.disks {
+        if let Some(next) = new.disks.iter().find(|d| d.id == disk.id) {
+            xml = xml.replace(
+                &format!("'{}'", path_text(&env.package.join(&disk.file))),
+                &format!("'{}'", path_text(&env.package.join(&next.file))),
+            );
+        }
+    }
+    if let Some(socket) = attribute(&xml, "<listen type='socket'", "socket").map(String::from) {
+        xml = xml.replace(
+            &format!("socket='{socket}'"),
+            &format!("socket='{}'", path_text(&env.spice_socket)),
+        );
+    }
+    xml
+}
+
 /// The domain XML for `config`.
 pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     let windows = windows(config);
@@ -150,12 +237,7 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
 
     let _ = writeln!(x, "  <devices>");
 
-    // Disks: virtio where the guest has drivers, SATA for Windows (x86).
-    let (disk_bus, disk_prefix) = if windows && !arm {
-        ("sata", "sd")
-    } else {
-        ("virtio", "vd")
-    };
+    let (disk_bus, disk_prefix) = disk_bus(config);
     for (index, disk) in config.disks.iter().enumerate() {
         let format = match disk.format {
             DiskFormat::Qcow2 => "qcow2",
@@ -265,10 +347,15 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     );
 
     if !arm {
-        // Playback only: the guest gets no access to the microphone.
+        // The guest gets the microphone only when the user allows it.
+        let codec = if config.integrations.microphone {
+            "duplex"
+        } else {
+            "output"
+        };
         let _ = writeln!(
             x,
-            "    <sound model='ich9'><codec type='output'/><audio id='1'/></sound>"
+            "    <sound model='ich9'><codec type='{codec}'/><audio id='1'/></sound>"
         );
         let _ = writeln!(x, "    <audio id='1' type='spice'/>");
     }
@@ -445,12 +532,53 @@ mod tests {
     }
 
     #[test]
+    fn snapshot_of_a_running_machine() {
+        let config = linux();
+        let next = crate::snapshots::on_new_disks(&config, "s", "1");
+        let xml = snapshot_xml(
+            &config,
+            &next,
+            Path::new("/v/A & B.hostel"),
+            Path::new("/m"),
+        );
+        assert_well_formed(&xml);
+        assert!(xml.contains("<memory snapshot='external' file='/m'/>"));
+        assert!(xml.contains("<disk name='vda' snapshot='external'>"));
+        assert!(xml.contains("/v/A &amp; B.hostel/disks/system-1.qcow2"));
+    }
+
+    #[test]
+    fn restoring_adapts_only_the_paths() {
+        let old = linux();
+        let new = crate::snapshots::on_new_disks(&old, "s", "1");
+        let mut before = env();
+        before.package = "/old/It's.hostel".into();
+        before.spice_socket = "/run/user/1/x.spice".into();
+        let mut after = env();
+        after.package = "/new/It's.hostel".into();
+        // libvirt writes metadata with double quotes
+        let saved = domain_xml(&old, &before).replace(
+            "package='/old/It&apos;s.hostel'",
+            "package=\"/old/It's.hostel\"",
+        );
+        let xml = restored_xml(&saved, &old, &new, &after);
+        assert_well_formed(&xml);
+        assert!(!xml.contains("/old/It&apos;s.hostel/") && !xml.contains("/run/user/1/"));
+        assert!(xml.contains("'/new/It&apos;s.hostel/disks/system-1.qcow2'"));
+        assert!(xml.contains("/new/It&apos;s.hostel/nvram.fd"));
+        assert!(xml.contains(&format!("socket='{}'", after.spice_socket.display())));
+        assert_eq!(xml.lines().count(), saved.lines().count());
+    }
+
+    #[test]
     fn clipboard_and_sound() {
         let mut config = linux();
         let xml = domain_xml(&config, &env());
         assert!(!xml.contains("<clipboard"));
         assert!(xml.contains("<sound model='ich9'><codec type='output'/><audio id='1'/></sound>"));
         assert!(xml.contains("<audio id='1' type='spice'/>"));
+        config.integrations.microphone = true;
+        assert!(domain_xml(&config, &env()).contains("<codec type='duplex'/>"));
         // Switched off, the SPICE server refuses it; the agent stays for the
         // resolution
         config.integrations.clipboard = false;

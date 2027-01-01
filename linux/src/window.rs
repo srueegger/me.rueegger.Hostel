@@ -301,6 +301,10 @@ impl HostelWindow {
                 crate::settings::present(self, machine);
                 return;
             }
+            Action::Snapshots => {
+                crate::snapshots::present(self, machine);
+                return;
+            }
             Action::Delete => {
                 self.confirm_delete(machine);
                 return;
@@ -317,12 +321,12 @@ impl HostelWindow {
             self,
             async move {
                 let result = gio::spawn_blocking(move || match action {
-                    Action::Start => runtime::start(&config, &package),
+                    Action::Start => runtime::start(&package),
                     Action::Shutdown => runtime::shutdown(&config),
                     Action::ForceOff => runtime::force_off(&config),
                     Action::Pause => runtime::pause(&config),
                     Action::Resume => runtime::resume(&config),
-                    Action::Settings | Action::Delete => Ok(()),
+                    Action::Settings | Action::Snapshots | Action::Delete => Ok(()),
                 })
                 .await
                 .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
@@ -344,7 +348,7 @@ impl HostelWindow {
             Action::ForceOff => fill(gettext("Could Not Switch Off “{name}”"), &[("name", name)]),
             Action::Pause => fill(gettext("Could Not Pause “{name}”"), &[("name", name)]),
             Action::Resume => fill(gettext("Could Not Resume “{name}”"), &[("name", name)]),
-            Action::Settings | Action::Delete => name.to_string(),
+            Action::Settings | Action::Snapshots | Action::Delete => name.to_string(),
         };
         let body = format!(
             "{}\n\n{}",

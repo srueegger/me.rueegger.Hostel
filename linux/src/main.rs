@@ -12,6 +12,7 @@ mod machine_page;
 mod machines;
 mod new_machine;
 mod settings;
+mod snapshots;
 mod system_check;
 #[cfg(test)]
 mod test_support;

@@ -50,6 +50,7 @@
   },
   "integrations": {
     "clipboard": true,
+    "microphone": true,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false

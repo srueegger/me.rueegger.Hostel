@@ -39,10 +39,10 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Netzwerk NAT/User-Mode | 🟢 | ✅ `VZNATNetworkDeviceAttachment` |
 | Netzwerk Bridge | 🟢 ⚑ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |
 | Anzeige und Auflösung | ✅ | ✅ |
-| Ton | 🟢 Wiedergabe über SPICE (x86_64); kein Mikrofon im Gast | ✅ `VZVirtioSoundDeviceConfiguration` |
+| Ton | 🟢 Wiedergabe über SPICE (x86_64); Mikrofon pro VM einschaltbar (Standard: aus) | ✅ `VZVirtioSoundDeviceConfiguration` |
 | Bootreihenfolge | 🟢 Datenträger zuerst (leer: Installationsabbild) / Installationsabbild zuerst | ❌ nicht konfigurierbar |
 | Starten, Stoppen, Pausieren | 🟢 | ✅ |
-| Snapshots | ✅ libvirt-Snapshots (qcow2) | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
+| Snapshots | 🟢 extern (qcow2), bei laufender VM mit Arbeitsspeicher; nur mit Hostels eigenem libvirt-Dienst | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
 | Eingebettete Anzeige | 🟢 eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)) | ✅ `VZVirtualMachineView` |
 
 ## Gast einrichten (Funktionen auf Knopfdruck)

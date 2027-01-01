@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:40+0100\n"
+"POT-Creation-Date: 2027-01-01 11:47+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -134,7 +134,7 @@ msgstr "Virtuelle Maschine _erstellen"
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:405
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:409
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -152,57 +152,60 @@ msgstr "Systemcheck ausgeben und beenden"
 
 #. Translators: Replace "translator-credits" with your name/username,
 #. and optionally an email or URL.
-#: linux/src/application.rs:170
+#: linux/src/application.rs:220
 msgid "translator-credits"
 msgstr "Samuel Rüegger"
 
-#: linux/src/application.rs:179
+#: linux/src/application.rs:229
 msgid "Built On"
 msgstr "Basiert auf"
 
 #. Translators: The row in the About dialog that shows the release notes;
 #. the underscore marks the keyboard shortcut.
-#: linux/src/application.rs:202
+#: linux/src/application.rs:252
 msgid "What’s _New"
 msgstr "_Neuigkeiten"
 
-#: linux/src/window.rs:342
+#: linux/src/window.rs:346
+#, rust-format
 msgid "Could Not Start “{name}”"
 msgstr "«{name}» konnte nicht gestartet werden"
 
-#: linux/src/window.rs:343
+#: linux/src/window.rs:347
 #, rust-format
 msgid "Could Not Shut Down “{name}”"
 msgstr "«{name}» konnte nicht heruntergefahren werden"
 
-#: linux/src/window.rs:344
+#: linux/src/window.rs:348
 #, rust-format
 msgid "Could Not Switch Off “{name}”"
 msgstr "«{name}» konnte nicht ausgeschaltet werden"
 
-#: linux/src/window.rs:345
+#: linux/src/window.rs:349
+#, rust-format
 msgid "Could Not Pause “{name}”"
 msgstr "«{name}» konnte nicht pausiert werden"
 
-#: linux/src/window.rs:346
+#: linux/src/window.rs:350
+#, rust-format
 msgid "Could Not Resume “{name}”"
 msgstr "«{name}» konnte nicht fortgesetzt werden"
 
-#: linux/src/window.rs:352
+#: linux/src/window.rs:356 linux/src/snapshots.rs:417
 #, rust-format
 msgid "Details: {details}"
 msgstr "Details: {details}"
 
-#: linux/src/window.rs:355
+#: linux/src/window.rs:359 linux/src/snapshots.rs:429
 msgid "_Close"
 msgstr "_Schliessen"
 
-#: linux/src/window.rs:362
+#: linux/src/window.rs:366 linux/src/snapshots.rs:358
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "«{name}» löschen?"
 
-#: linux/src/window.rs:366
+#: linux/src/window.rs:370
 msgid ""
 "The virtual machine and its disks are moved to the trash. You can restore "
 "them from there."
@@ -210,28 +213,30 @@ msgstr ""
 "Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
 "verschoben. Von dort können Sie sie wiederherstellen."
 
-#: linux/src/window.rs:370
+#: linux/src/window.rs:374 linux/src/snapshots.rs:297
+#: linux/src/snapshots.rs:332 linux/src/snapshots.rs:366
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: linux/src/window.rs:371
+#: linux/src/window.rs:375 linux/src/snapshots.rs:367
 msgid "_Delete"
 msgstr "_Löschen"
 
-#: linux/src/window.rs:388 linux/src/new_machine.rs:405
-#: linux/src/settings.rs:306
+#: linux/src/window.rs:392 linux/src/new_machine.rs:405
+#: linux/src/settings.rs:325 linux/src/snapshots.rs:208
+#: linux/src/snapshots.rs:403
 msgid "The operation failed unexpectedly."
 msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
 
-#: linux/src/window.rs:406
+#: linux/src/window.rs:410
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:407
+#: linux/src/window.rs:411
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:408
+#: linux/src/window.rs:412
 msgid "Quit"
 msgstr "Beenden"
 
@@ -261,18 +266,25 @@ msgstr ""
 msgid ""
 "No suitable UEFI firmware was found for these settings. Switch off Secure "
 "Boot in the settings, or report this as a bug."
-msgstr "Für diese Einstellungen wurde keine passende UEFI-Firmware gefunden. Schalten Sie Secure Boot in den Einstellungen aus, oder melden Sie dies als Fehler."
+msgstr ""
+"Für diese Einstellungen wurde keine passende UEFI-Firmware gefunden. "
+"Schalten Sie Secure Boot in den Einstellungen aus, oder melden Sie dies als "
+"Fehler."
 
 #: linux/src/machine_list.rs:41
 msgid ""
 "Hardware acceleration (KVM) is not available. The system check shows what to "
 "do."
-msgstr "Die Hardwarebeschleunigung (KVM) ist nicht verfügbar. Der Systemcheck zeigt, was zu tun ist."
+msgstr ""
+"Die Hardwarebeschleunigung (KVM) ist nicht verfügbar. Der Systemcheck zeigt, "
+"was zu tun ist."
 
 #: linux/src/machine_list.rs:43
 msgid ""
 "A file of the virtual machine is missing, for example the installation image."
-msgstr "Eine Datei der virtuellen Maschine fehlt, zum Beispiel das Installationsabbild."
+msgstr ""
+"Eine Datei der virtuellen Maschine fehlt, zum Beispiel das "
+"Installationsabbild."
 
 #: linux/src/machine_list.rs:45
 msgid "Hostel is not allowed to access a file of the virtual machine."
@@ -335,52 +347,56 @@ msgstr "Ein Netzwerk mit Brücke benötigt den Namen der Brücke."
 msgid "The network address (MAC) is invalid."
 msgstr "Die Netzwerkadresse (MAC) ist ungültig."
 
-#: linux/src/machine_page.rs:33
+#: linux/src/machine_page.rs:36
 msgid "Running"
 msgstr "Läuft"
 
-#: linux/src/machine_page.rs:34
+#: linux/src/machine_page.rs:37
 msgid "Paused"
 msgstr "Pausiert"
 
-#: linux/src/machine_page.rs:35
+#: linux/src/machine_page.rs:38
 msgid "Stopped"
 msgstr "Ausgeschaltet"
 
-#: linux/src/machine_page.rs:36 linux/src/system_check/texts.rs:290
+#: linux/src/machine_page.rs:39 linux/src/system_check/texts.rs:290
 #: linux/src/system_check/texts.rs:347
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
-#: linux/src/machine_page.rs:63
+#: linux/src/machine_page.rs:66
 msgid "Shut Down"
 msgstr "Herunterfahren"
 
-#: linux/src/machine_page.rs:67 linux/src/machine_page.rs:245
+#: linux/src/machine_page.rs:70 linux/src/machine_page.rs:250
 msgid "Pause"
 msgstr "Pausieren"
 
-#: linux/src/machine_page.rs:72
+#: linux/src/machine_page.rs:75
 msgid "_Settings"
 msgstr "_Einstellungen"
 
-#: linux/src/machine_page.rs:75
+#: linux/src/machine_page.rs:76
+msgid "S_napshots"
+msgstr "S_napshots"
+
+#: linux/src/machine_page.rs:79
 msgid "_Force Off"
 msgstr "Sofort _ausschalten"
 
-#: linux/src/machine_page.rs:76
+#: linux/src/machine_page.rs:80
 msgid "_Delete…"
 msgstr "_Löschen …"
 
-#: linux/src/machine_page.rs:80
+#: linux/src/machine_page.rs:84
 msgid "Machine Menu"
 msgstr "Menü der Maschine"
 
-#: linux/src/machine_page.rs:88
+#: linux/src/machine_page.rs:92
 msgid "_Start"
 msgstr "_Starten"
 
-#: linux/src/machine_page.rs:216
+#: linux/src/machine_page.rs:221
 msgid ""
 "This virtual machine was made for another processor architecture and cannot "
 "run on this computer."
@@ -388,7 +404,7 @@ msgstr ""
 "Diese virtuelle Maschine wurde für eine andere Prozessorarchitektur erstellt "
 "und kann auf diesem Computer nicht laufen."
 
-#: linux/src/machine_page.rs:241
+#: linux/src/machine_page.rs:246
 msgid "Resume"
 msgstr "Fortsetzen"
 
@@ -410,6 +426,7 @@ msgstr ""
 
 #. Page 2: the settings
 #: linux/src/new_machine.rs:99 linux/src/settings.rs:58
+#: linux/src/snapshots.rs:280
 msgid "Name"
 msgstr "Name"
 
@@ -473,7 +490,7 @@ msgstr "Speicher"
 msgid "_Create"
 msgstr "_Erstellen"
 
-#: linux/src/new_machine.rs:178 linux/src/settings.rs:223
+#: linux/src/new_machine.rs:178 linux/src/settings.rs:241
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -577,12 +594,162 @@ msgid "Shared Clipboard"
 msgstr "Gemeinsame Zwischenablage"
 
 #: linux/src/settings.rs:210
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: linux/src/settings.rs:211
+msgid "The guest can record sound"
+msgstr "Der Gast kann Ton aufnehmen"
+
+#: linux/src/settings.rs:215
+msgid "Sound"
+msgstr "Ton"
+
+#: linux/src/settings.rs:220
 msgid "Display and Integration"
 msgstr "Anzeige und Integration"
 
-#: linux/src/settings.rs:212
+#: linux/src/settings.rs:222
 msgid "Both need the SPICE agent (spice-vdagent) in the guest"
 msgstr "Beides benötigt den SPICE-Agenten (spice-vdagent) im Gast"
+
+#: linux/src/snapshots.rs:33
+msgid "While running"
+msgstr "Im laufenden Betrieb"
+
+#: linux/src/snapshots.rs:35
+msgid "Switched off"
+msgstr "Ausgeschaltet"
+
+#: linux/src/snapshots.rs:45
+#, rust-format
+msgid "Snapshot {number}"
+msgstr "Snapshot {number}"
+
+#: linux/src/snapshots.rs:79 linux/src/snapshots.rs:290
+msgid "Take Snapshot"
+msgstr "Snapshot aufnehmen"
+
+#: linux/src/snapshots.rs:101 linux/src/snapshots.rs:298
+msgid "_Take Snapshot"
+msgstr "Snapshot _aufnehmen"
+
+#: linux/src/snapshots.rs:109
+msgid "No Snapshots"
+msgstr "Keine Snapshots"
+
+#: linux/src/snapshots.rs:111
+msgid ""
+"A snapshot keeps the virtual machine as it is now, even while it is running. "
+"You can return to it at any time, for example after a failed update."
+msgstr ""
+"Ein Snapshot hält die virtuelle Maschine fest, wie sie jetzt ist, auch "
+"während sie läuft. Sie können jederzeit dorthin zurückkehren, zum Beispiel "
+"nach einem missglückten Update."
+
+#: linux/src/snapshots.rs:119
+msgid "Snapshots Not Available"
+msgstr "Snapshots nicht verfügbar"
+
+#: linux/src/snapshots.rs:121
+msgid ""
+"This virtual machine runs with the system service. Set “Run With” to Hostel "
+"in its settings to use snapshots."
+msgstr ""
+"Diese virtuelle Maschine läuft mit dem Systemdienst. Stellen Sie in ihren "
+"Einstellungen «Ausführen mit» auf Hostel, um Snapshots zu verwenden."
+
+#: linux/src/snapshots.rs:156
+msgid "Snapshots"
+msgstr "Snapshots"
+
+#: linux/src/snapshots.rs:214
+msgid "Could Not Read the Snapshots"
+msgstr "Snapshots konnten nicht gelesen werden"
+
+#: linux/src/snapshots.rs:245
+msgid "The virtual machine continues from this snapshot"
+msgstr "Die virtuelle Maschine baut auf diesem Snapshot auf"
+
+#: linux/src/snapshots.rs:259
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: linux/src/snapshots.rs:260
+msgid "Delete"
+msgstr "Löschen"
+
+#: linux/src/snapshots.rs:292
+msgid ""
+"A running virtual machine pauses for a moment while its memory is saved."
+msgstr ""
+"Eine laufende virtuelle Maschine hält kurz an, während ihr Arbeitsspeicher "
+"gesichert wird."
+
+#: linux/src/snapshots.rs:313
+msgid "Taking snapshot…"
+msgstr "Snapshot wird aufgenommen …"
+
+#: linux/src/snapshots.rs:314
+msgid "Could Not Take the Snapshot"
+msgstr "Snapshot konnte nicht aufgenommen werden"
+
+#: linux/src/snapshots.rs:324
+#, rust-format
+msgid "Restore “{name}”?"
+msgstr "«{name}» wiederherstellen?"
+
+#: linux/src/snapshots.rs:328
+msgid ""
+"The virtual machine returns to this snapshot, including its settings. "
+"Everything that changed since the last snapshot is lost. Take a snapshot "
+"first to keep it."
+msgstr ""
+"Die virtuelle Maschine kehrt zu diesem Snapshot zurück, samt ihren "
+"Einstellungen. Alles, was sich seit dem letzten Snapshot geändert hat, geht "
+"verloren. Nehmen Sie zuerst einen Snapshot auf, um es zu behalten."
+
+#: linux/src/snapshots.rs:333
+msgid "_Restore"
+msgstr "_Wiederherstellen"
+
+#: linux/src/snapshots.rs:342
+msgid "Restoring snapshot…"
+msgstr "Snapshot wird wiederhergestellt …"
+
+#: linux/src/snapshots.rs:343
+msgid "Could Not Restore the Snapshot"
+msgstr "Snapshot konnte nicht wiederhergestellt werden"
+
+#: linux/src/snapshots.rs:362
+msgid ""
+"You can no longer return to this snapshot. The virtual machine and the other "
+"snapshots stay as they are."
+msgstr ""
+"Sie können danach nicht mehr zu diesem Snapshot zurückkehren. Die virtuelle "
+"Maschine und die anderen Snapshots bleiben, wie sie sind."
+
+#: linux/src/snapshots.rs:376
+msgid "Deleting snapshot…"
+msgstr "Snapshot wird gelöscht …"
+
+#: linux/src/snapshots.rs:377
+msgid "Could Not Delete the Snapshot"
+msgstr "Snapshot konnte nicht gelöscht werden"
+
+#: linux/src/snapshots.rs:409
+msgid "Restored Without the Running State"
+msgstr "Ohne laufenden Zustand wiederhergestellt"
+
+#: linux/src/snapshots.rs:411
+#, rust-format
+msgid ""
+"The disks are restored, but the saved memory could not be loaded. Start the "
+"virtual machine anew. Details: {details}"
+msgstr ""
+"Die Datenträger sind wiederhergestellt, aber der gesicherte Arbeitsspeicher "
+"liess sich nicht laden. Starten Sie die virtuelle Maschine neu. Details: "
+"{details}"
 
 #: linux/src/system_check/mod.rs:200
 msgid "Run this command in a terminal:"

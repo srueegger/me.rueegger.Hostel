@@ -61,8 +61,9 @@ Hostel (GTK 4)                         Flatpak-Sandbox
   umgewandelt. Die Maus-Auswahl (PRIMARY) wird nicht geteilt. Ausgeschaltet
   sperrt auch der SPICE-Server (`<clipboard copypaste='no'/>`).
 - **Ton:** `spice::Audio` spielt den Ton des Gasts über GStreamer ab,
-  solange die Anzeige verbunden ist. Das Soundgerät hat nur einen Ausgang
-  (`<codec type='output'/>`), der Gast bekommt also kein Mikrofon.
+  solange die Anzeige verbunden ist. Ohne `integrations.microphone`
+  hat das Soundgerät nur einen Ausgang (`<codec type='output'/>`), der Gast
+  bekommt also kein Mikrofon.
 - **Mauszeiger:** Die Form kommt aus dem Cursor-Kanal und wird zum
   `gdk::Cursor` des Widgets.
 

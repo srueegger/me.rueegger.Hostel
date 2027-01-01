@@ -30,6 +30,7 @@
   "display": { "resolution": "auto" },
   "integrations": {
     "clipboard": true,
+    "microphone": false,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false

@@ -13,7 +13,8 @@ status=0
 for lang in $(cat linux/po/LINGUAS); do
     merged="$(mktemp)"
     msgmerge --quiet --no-fuzzy-matching "linux/po/$lang.po" linux/po/hostel.pot -o "$merged"
-    stats="$(msgfmt --check --statistics -o /dev/null "$merged" 2>&1)"
+    # In English: the check below reads the words.
+    stats="$(LC_ALL=C msgfmt --check --statistics -o /dev/null "$merged" 2>&1)"
     echo "$lang: $stats"
     if echo "$stats" | grep -Eq 'untranslated|fuzzy'; then
         echo "  $lang.po is missing translations (run: meson compile -C $BUILD_DIR hostel-update-po)" >&2
