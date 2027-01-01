@@ -10,18 +10,34 @@ Hostel is a native app on two platforms:
 - **macOS (Apple Silicon):** Swift and SwiftUI, with Apple's Virtualization
   framework (planned)
 
+![Fedora running in Hostel](docs/screenshots/en/fedora.png)
+
 > **Status: early preview (51.alpha).** The Linux app creates, configures
-> and runs virtual machines; snapshots, export and guest integration follow. See [docs/PLAN.md](docs/PLAN.md)
-> and the [feature matrix](shared/FEATURES.md).
+> and runs virtual machines. Export, shared folders and USB devices follow.
+> See [docs/PLAN.md](docs/PLAN.md) and the
+> [feature matrix](shared/FEATURES.md).
 
 ## Features
 
-- **System check** — Shows whether this computer can run virtual machines:
-  processor virtualization, KVM, conflicting VirtualBox modules, the virtual
-  machine service (libvirt), sandbox permissions, free disk space, and the
-  advanced features device passthrough (IOMMU) and nested virtualization.
-  Every problem comes with an explanation and, where possible, a command to
-  copy that fixes it.
+- **New machines in a few clicks:** choose an installation image, Hostel
+  recognises the system and suggests suitable settings, for Windows 11 with
+  Secure Boot and TPM 2.0.
+- **Snapshots:** keep a machine as it is now, even while it is running, and
+  return to it at any time.
+- **Shared clipboard, sound and microphone:** each can be switched on and off
+  per machine. Hostel offers to install the guest tools when a system needs
+  them.
+- **Sharp display:** the guest follows the size of the window, also with
+  fractional scaling.
+- **All the settings that matter:** processor cores, memory, disk size,
+  firmware, Secure Boot, TPM and networking.
+- **System check:** shows whether this computer can run virtual machines and
+  how to fix what is missing.
+
+| | |
+|---|---|
+| ![Windows 11 with the offer to install the guest tools](docs/screenshots/en/guest-tools.png) | ![Snapshots of a virtual machine](docs/screenshots/en/snapshots.png) |
+| ![Settings of a virtual machine](docs/screenshots/en/settings.png) | ![List of virtual machines](docs/screenshots/en/machines.png) |
 
 ## Installation
 

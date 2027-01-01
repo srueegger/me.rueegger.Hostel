@@ -126,6 +126,24 @@ builds on the Mac itself:
 - Always use `gdk::Surface::scale()` (fractional) for device pixels, never
   `Widget::scale_factor()` (rounded up).
 
+## Guest tools
+- `hostel_core::guest_tools` decides how a guest gets the SPICE agent and when
+  Hostel offers it (an installed system runs for a minute without the agent;
+  installers and live systems are recognised by how much they read from their
+  image). Popup and guide: `linux/src/guest_tools.rs`, `machine_page.rs`. The
+  guide is a banner, not a dialog: the user needs the guest meanwhile.
+- Windows gets a CD (USB, so it can be added while running) made by the
+  module `guest-tools-windows` of the Flatpak from the unchanged virtio-win
+  installer; the debug build has none. With a real guest: `tools` in
+  `scripts/guest-test.sh`.
+
+## Product screenshots
+- `docs/screenshots/{en,de}/`, used by the README and, through the raw GitHub
+  address of `main`, by the metainfo (`scripts/check-screenshots.py` checks
+  both). Window 1180x800 at scale 2 with its shadow, taken with test machines
+  in a headless GNOME Shell. Such a session needs its own `XDG_CONFIG_HOME`:
+  otherwise it changes the settings of the real desktop.
+
 ## Translations
 - English source, German (`linux/po/de.po`) always complete, Swiss spelling
   (ss, no ß), formal "Sie", quotes «…».

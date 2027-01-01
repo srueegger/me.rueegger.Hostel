@@ -18,6 +18,14 @@
       cores, memory, disks, firmware, Secure Boot, TPM, networking and
       display.
     </p>
+    <p>Features:</p>
+    <ul>
+      <li>Create a virtual machine from an installation image; Hostel recognises the system and suggests suitable settings</li>
+      <li>Run Windows 11 with Secure Boot and TPM 2.0</li>
+      <li>Take snapshots, even while the machine is running, and return to them at any time</li>
+      <li>Share the clipboard, sound and the microphone, each with its own switch</li>
+      <li>The guest follows the size of the window</li>
+    </ul>
     <p>
       A system check tells you whether your computer is ready for virtual
       machines and, if it is not, exactly what to do about it.
@@ -29,6 +37,34 @@
   <url type="homepage">https://github.com/srueegger/me.rueegger.Hostel</url>
   <url type="bugtracker">https://github.com/srueegger/me.rueegger.Hostel/issues</url>
   <url type="vcs-browser">https://github.com/srueegger/me.rueegger.Hostel</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Fedora running in Hostel</caption>
+      <image type="source" width="2460" height="1700">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/en/fedora.png</image>
+      <image type="source" width="2460" height="1700" xml:lang="de">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/de/fedora.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Windows 11 with the offer to install the guest tools</caption>
+      <image type="source" width="2460" height="1700">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/en/guest-tools.png</image>
+      <image type="source" width="2460" height="1700" xml:lang="de">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/de/guest-tools.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Snapshots of a virtual machine</caption>
+      <image type="source" width="2460" height="1700">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/en/snapshots.png</image>
+      <image type="source" width="2460" height="1700" xml:lang="de">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/de/snapshots.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Settings of a virtual machine</caption>
+      <image type="source" width="2460" height="1700">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/en/settings.png</image>
+      <image type="source" width="2460" height="1700" xml:lang="de">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/de/settings.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>List of virtual machines</caption>
+      <image type="source" width="2460" height="1700">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/en/machines.png</image>
+      <image type="source" width="2460" height="1700" xml:lang="de">https://raw.githubusercontent.com/srueegger/me.rueegger.Hostel/main/docs/screenshots/de/machines.png</image>
+    </screenshot>
+  </screenshots>
 
   <branding>
     <color type="primary" scheme_preference="light">#f9d38c</color>

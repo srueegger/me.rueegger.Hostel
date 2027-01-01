@@ -21,6 +21,9 @@ echo "== Version is the same everywhere"
 scripts/check-version.sh
 scripts/test-release.sh
 
+echo "== Screenshots exist"
+python3 scripts/check-screenshots.py
+
 echo "== Formatting"
 cargo fmt --all --check
 
