@@ -10,10 +10,13 @@ Hostel is a native app on two platforms:
 - **macOS (Apple Silicon):** Swift and SwiftUI, with Apple's Virtualization
   framework (planned)
 
+Website with more screenshots, in English and German:
+[srueegger.github.io/me.rueegger.Hostel](https://srueegger.github.io/me.rueegger.Hostel/).
+
 ![Fedora running in Hostel](docs/screenshots/en/fedora.png)
 
-> **Status: early preview (51.alpha).** The Linux app creates, configures
-> and runs virtual machines. It can also use the USB devices of the computer.
+> **Status: beta (51.beta).** The Linux app is complete for version 51.0 and
+> is being tested. Please [report problems](https://github.com/srueegger/me.rueegger.Hostel/issues).
 > See [docs/PLAN.md](docs/PLAN.md) and the
 > [feature matrix](shared/FEATURES.md).
 
@@ -31,6 +34,9 @@ Hostel is a native app on two platforms:
   fractional scaling.
 - **Shared folder:** the guest uses a folder of your computer like a disk of its
   own, on request read-only. It can be switched on and off while it runs.
+- **USB devices:** hand a device of your computer to the guest with a switch.
+  The system asks you every time. Needs Flatpak 1.16; most devices have to be
+  unlocked once with a command that Hostel shows.
 - **Export and import:** a whole machine in one file, to keep it or to move it
   to another computer. Files from others are checked before the import.
 - **All the settings that matter:** processor cores, memory, disk size,

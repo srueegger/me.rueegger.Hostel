@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: hostel 51.alpha\n"
+"Project-Id-Version: hostel 51.beta\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 18:22+0100\n"
+"POT-Creation-Date: 2027-01-01 19:36+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -79,10 +79,12 @@ msgid "Share a folder of the computer with the virtual machine"
 msgstr "Einen Ordner des Computers mit der virtuellen Maschine teilen"
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:29
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:87
 msgid "Use USB devices of the computer in the virtual machine"
 msgstr "USB-Geräte des Computers in der virtuellen Maschine verwenden"
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:30
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:89
 msgid ""
 "Export a virtual machine into one file and import it on another computer"
 msgstr ""
@@ -118,10 +120,35 @@ msgid "List of virtual machines"
 msgstr "Liste der virtuellen Maschinen"
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
+msgid ""
+"Hostel now creates and runs virtual machines. New since the first preview:"
+msgstr "Hostel erstellt jetzt virtuelle Maschinen und führt sie aus. Neu seit der ersten Vorschau:"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
+msgid ""
+"Create virtual machines from an installation image, for Linux and for "
+"Windows 11 with Secure Boot and TPM 2.0"
+msgstr "Virtuelle Maschinen aus einem Installationsabbild erstellen, für Linux und für Windows 11 mit Secure Boot und TPM 2.0"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:85
+msgid "Take snapshots, even while the machine is running, and return to them"
+msgstr "Snapshots aufnehmen, auch im laufenden Betrieb, und zu ihnen zurückkehren"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:86
+msgid ""
+"Share the clipboard, sound, the microphone and a folder with the virtual "
+"machine"
+msgstr "Zwischenablage, Ton, Mikrofon und einen Ordner mit der virtuellen Maschine teilen"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:88
+msgid "Install the guest tools when Hostel offers them"
+msgstr "Die Gast-Tools installieren, wenn Hostel sie anbietet"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:95
 msgid "First preview: the system check."
 msgstr "Erste Vorschau: der Systemcheck."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:97
 msgid ""
 "Checks processor virtualization, KVM, VirtualBox modules, the virtual "
 "machine service, sandbox permissions and free disk space"
@@ -129,14 +156,14 @@ msgstr ""
 "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für "
 "virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:85
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:98
 msgid ""
 "Shows advanced features: device passthrough (IOMMU) and nested virtualization"
 msgstr ""
 "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte "
 "Virtualisierung"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:86
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:99
 msgid "Explains every problem and offers a command to fix it"
 msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
 
@@ -273,7 +300,10 @@ msgid ""
 "A device that is switched on belongs to the virtual machine until you switch "
 "it off, the machine stops or you quit Hostel. Eject drives in the virtual "
 "machine before you switch them off."
-msgstr "Ein eingeschaltetes Gerät gehört der virtuellen Maschine, bis Sie es ausschalten, die Maschine anhält oder Sie Hostel beenden. Werfen Sie Laufwerke in der virtuellen Maschine aus, bevor Sie sie ausschalten."
+msgstr ""
+"Ein eingeschaltetes Gerät gehört der virtuellen Maschine, bis Sie es "
+"ausschalten, die Maschine anhält oder Sie Hostel beenden. Werfen Sie "
+"Laufwerke in der virtuellen Maschine aus, bevor Sie sie ausschalten."
 
 #: linux/src/usb/dialog.rs:201
 msgid "No devices found"

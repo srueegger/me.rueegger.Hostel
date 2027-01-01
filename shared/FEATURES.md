@@ -3,7 +3,7 @@
 Welche Option auf welcher Plattform wie umgesetzt wird. Diese Datei wird bei jeder
 Änderung an Funktionen mitgepflegt.
 
-Stand: 2027-01-01 (51.alpha: Systemcheck, Anzeige und VM-Verwaltung unter Linux umgesetzt; ⚑ = auf echter Hardware noch nicht geprüft)
+Stand: 2027-01-01 (51.beta: Funktionen für 51.0 unter Linux umgesetzt; ⚑ = auf echter Hardware noch nicht geprüft)
 
 Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkung · ❌ technisch nicht verfügbar · ❓ noch zu prüfen
 

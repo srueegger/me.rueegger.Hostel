@@ -77,6 +77,19 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="51.beta" date="2027-01-01" type="development">
+      <description>
+        <p>Hostel now creates and runs virtual machines. New since the first preview:</p>
+        <ul>
+          <li>Create virtual machines from an installation image, for Linux and for Windows 11 with Secure Boot and TPM 2.0</li>
+          <li>Take snapshots, even while the machine is running, and return to them</li>
+          <li>Share the clipboard, sound, the microphone and a folder with the virtual machine</li>
+          <li>Use USB devices of the computer in the virtual machine</li>
+          <li>Install the guest tools when Hostel offers them</li>
+          <li>Export a virtual machine into one file and import it on another computer</li>
+        </ul>
+      </description>
+    </release>
     <release version="51.alpha" date="2026-12-17" type="development">
       <description>
         <p>First preview: the system check.</p>

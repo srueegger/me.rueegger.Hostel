@@ -24,6 +24,12 @@ def check(path, pattern, expected):
         errors.append(f"{path}: found {found!r}, expected {expected!r}")
 
 check("Cargo.toml", r'^version = "([^"]+)"', cargo_version(version))
+with open("Cargo.lock", encoding="utf-8") as f:
+    # Packages without a source are those of this repository.
+    own = re.findall(r'name = "([^"]+)"\nversion = "([^"]+)"\n(?!source)', f.read())
+for name, found in own:
+    if found != cargo_version(version):
+        errors.append(f"Cargo.lock: {name} {found!r}, expected {cargo_version(version)!r}")
 check("linux/data/me.rueegger.Hostel.metainfo.xml.in", r'<release version="([^"]+)"', version)
 check("linux/po/de.po", r"Project-Id-Version: hostel ([^\\\n]+)", version)
 check("macos/project.yml", r'^\s*MARKETING_VERSION: "([^"]+)"', version)

@@ -70,17 +70,14 @@ semver = cargo_version(version)
 replace_once("Cargo.toml", r'^version = "[^"]+"', f'version = "{semver}"')
 
 # Keep the workspace packages in Cargo.lock in step, so 'cargo test --locked'
-# in CI does not fail on a stale lock file.
-lock = read("Cargo.lock")
-for package in ("hostel", "hostel-core", "hostel-ffi"):
-    lock, count = re.subn(
-        rf'(\[\[package\]\]\nname = "{package}"\nversion = ")[^"]+(")',
-        rf"\g<1>{semver}\g<2>",
-        lock,
-        count=1,
-    )
-    if count != 1 and package != "hostel-ffi":
-        sys.exit(f"Error: {package} package not found in Cargo.lock")
+# in CI does not fail on a stale lock file. Only they have no source.
+lock, count = re.subn(
+    r'(\[\[package\]\]\nname = "[^"]+"\nversion = ")[^"]+("\n)(?!source)',
+    rf"\g<1>{semver}\g<2>",
+    read("Cargo.lock"),
+)
+if count == 0:
+    sys.exit("Error: no workspace package found in Cargo.lock")
 write("Cargo.lock", lock)
 
 for lang in read("linux/po/LINGUAS").split():
