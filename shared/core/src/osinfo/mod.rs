@@ -280,11 +280,12 @@ impl Database {
     }
 
     /// Like [`Database::detect`], but an image that is not in the database
-    /// and says it is Linux (`LINUX` system id) is recognised as generic
+    /// but looks like Linux ([`IsoIdentity::looks_like_linux`]) is generic
     /// Linux, so it still gets Linux defaults (needs [`Database::with_supplement`]).
     pub fn recognise(&self, identity: &IsoIdentity, host: Architecture) -> Option<Detection<'_>> {
         self.detect(identity, host).or_else(|| {
-            (identity.system_id.eq_ignore_ascii_case("LINUX"))
+            identity
+                .looks_like_linux()
                 .then(|| self.generic_linux())
                 .flatten()
                 .map(|os| Detection {
@@ -410,7 +411,7 @@ mod tests {
             system_id: "LINUX".into(),
             volume_id: volume.into(),
             publisher_id: publisher.into(),
-            application_id: String::new(),
+            ..Default::default()
         }
     }
 

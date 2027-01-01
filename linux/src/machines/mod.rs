@@ -6,6 +6,7 @@
 //! Everything here blocks (file system, libvirt, qemu-img): call it through
 //! `gio::spawn_blocking`.
 
+pub mod guest_test;
 pub mod runtime;
 
 use std::path::{Path, PathBuf};
@@ -43,10 +44,12 @@ pub fn osinfo_dir() -> Option<PathBuf> {
         .find(|dir| dir.join("os").is_dir())
 }
 
+/// All known operating systems: osinfo-db and Hostel's own entries.
 pub fn load_osinfo() -> Database {
     osinfo_dir()
         .map(|dir| Database::load(&dir))
         .unwrap_or_default()
+        .with_supplement()
 }
 
 /// The QEMU firmware descriptors libvirt reads.
@@ -369,6 +372,13 @@ mod tests {
             now.contains('T') && (now.ends_with('Z') || now.contains('+')),
             "{now}"
         );
+    }
+
+    #[test]
+    fn the_app_knows_hostels_own_systems() {
+        let db = load_osinfo();
+        assert!(db.get("https://linuxmint.com/linuxmint/unknown").is_some());
+        assert!(db.generic_linux().is_some());
     }
 
     #[test]

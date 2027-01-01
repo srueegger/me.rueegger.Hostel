@@ -3,7 +3,7 @@
 Welche Option auf welcher Plattform wie umgesetzt wird. Diese Datei wird bei jeder
 Änderung an Funktionen mitgepflegt.
 
-Stand: 2026-12-17 (51.alpha: Systemcheck, Anzeige und VM-Verwaltung unter Linux umgesetzt; ⚑ = auf echter Hardware noch nicht geprüft)
+Stand: 2027-01-01 (51.alpha: Systemcheck, Anzeige und VM-Verwaltung unter Linux umgesetzt; ⚑ = auf echter Hardware noch nicht geprüft)
 
 Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkung · ❌ technisch nicht verfügbar · ❓ noch zu prüfen
 
@@ -28,18 +28,18 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Funktion | Linux (libvirt/QEMU) | macOS (Virtualization.framework) |
 |---|---|---|
 | Assistent mit ISO-Auswahl | 🟢 | ✅ |
-| OS-Erkennung | 🟢 osinfo-db über `hostel-core`, dazu eigene Einträge (Linux Mint) und allgemeines Linux | ✅ osinfo-db über `hostel-core` (UniFFI) |
+| OS-Erkennung | 🟢 osinfo-db über `hostel-core`, dazu eigene Einträge (Linux Mint, neuere Ubuntu) und allgemeines Linux | ✅ osinfo-db über `hostel-core` (UniFFI) |
 | CPU-Kerne, RAM | 🟢 | ✅ |
 | Diskgrösse | 🟢 (nur vergrössern) | ✅ |
 | Diskformat | 🟢 qcow2 (D16) | ⚠️ nur Raw (sparse); ASIF ❓ |
 | Firmware UEFI | 🟢 edk2 aus QEMU | ✅ `VZEFIBootLoader` |
 | Firmware BIOS | 🟢 SeaBIOS | ❌ |
-| Secure Boot | 🟢 ⚑ Fedoras edk2 mit Microsoft-Schlüsseln; Build prüft die Firmware (`--verify-firmware`) | ❌ |
+| Secure Boot | 🟢 ⚑ (Windows-11-Setup startet, Installation noch offen) Fedoras edk2 mit Microsoft-Schlüsseln; Build prüft die Firmware (`--verify-firmware`) | ❌ |
 | TPM | 🟢 ⚑ swtpm, Zustand im VM-Paket | ❌ |
 | Netzwerk NAT/User-Mode | 🟢 | ✅ `VZNATNetworkDeviceAttachment` |
 | Netzwerk Bridge | 🟢 ⚑ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |
 | Anzeige und Auflösung | ✅ | ✅ |
-| Bootreihenfolge | 🟢 Installationsabbild zuerst / Datenträger zuerst | ❌ nicht konfigurierbar |
+| Bootreihenfolge | 🟢 Datenträger zuerst (leer: Installationsabbild) / Installationsabbild zuerst | ❌ nicht konfigurierbar |
 | Starten, Stoppen, Pausieren | 🟢 | ✅ |
 | Snapshots | ✅ libvirt-Snapshots (qcow2) | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
 | Eingebettete Anzeige | 🟢 eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)) | ✅ `VZVirtualMachineView` |

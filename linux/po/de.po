@@ -521,8 +521,8 @@ msgid "Start From Installation Image"
 msgstr "Vom Installationsabbild starten"
 
 #: linux/src/settings.rs:137
-msgid "Otherwise the virtual machine starts from its disk"
-msgstr "Sonst startet die virtuelle Maschine von ihrem Datenträger"
+msgid "Otherwise the image is only used while the disk is empty"
+msgstr "Sonst wird das Abbild nur verwendet, solange der Datenträger leer ist"
 
 #: linux/src/settings.rs:146
 msgid "Remove Installation Image"

@@ -3,7 +3,8 @@
 
 //! Operating systems that osinfo-db does not know (yet), in osinfo-db's
 //! format, written for Hostel. They derive from the system they are based
-//! on, so they inherit its recommended resources.
+//! on, so they inherit its recommended resources. An entry without a release
+//! date covers versions newer than the list: a dated entry wins over it.
 //!
 //! Plus the generic fallback: an unknown image with the system id `LINUX`
 //! is still a Linux system and gets Linux defaults.
@@ -43,6 +44,45 @@ const SUPPLEMENT: &str = r#"<?xml version="1.0"?>
       <recommended><n-cpus>2</n-cpus><ram>4294967296</ram><storage>107374182400</storage></recommended>
     </resources>
   </os>
+  <os id="http://ubuntu.com/ubuntu/26.04">
+    <name>Ubuntu 26.04 LTS</name>
+    <version>26.04</version>
+    <family>linux</family>
+    <release-date>2026-04-23</release-date>
+    <media arch="x86_64" live="true">
+      <iso><volume-id>^Ubuntu(-Server)? 26\.04(\.\d+)? LTS amd64$</volume-id></iso>
+    </media>
+    <media arch="aarch64" live="true">
+      <iso><volume-id>^Ubuntu(-Server)? 26\.04(\.\d+)? LTS arm64$</volume-id></iso>
+    </media>
+    <resources arch="all">
+      <recommended><n-cpus>2</n-cpus><ram>4294967296</ram><storage>26843545600</storage></recommended>
+    </resources>
+  </os>
+  <os id="https://rueegger.me/hostel/os/ubuntu">
+    <name>Ubuntu</name>
+    <family>linux</family>
+    <media arch="x86_64" live="true">
+      <iso><volume-id>^Ubuntu(-Server)? \d\d\.\d\d(\.\d+)?( LTS)? amd64$</volume-id></iso>
+    </media>
+    <media arch="aarch64" live="true">
+      <iso><volume-id>^Ubuntu(-Server)? \d\d\.\d\d(\.\d+)?( LTS)? arm64$</volume-id></iso>
+    </media>
+    <resources arch="all">
+      <recommended><n-cpus>2</n-cpus><ram>4294967296</ram><storage>26843545600</storage></recommended>
+    </resources>
+  </os>
+  <os id="https://linuxmint.com/linuxmint/unknown">
+    <name>Linux Mint</name>
+    <family>linux</family>
+    <media arch="x86_64" live="true">
+      <iso><volume-id>^Linux Mint \d+(\.\d+)? .*64-bit$</volume-id></iso>
+    </media>
+    <resources arch="all">
+      <minimum><n-cpus>1</n-cpus><ram>2147483648</ram><storage>21474836480</storage></minimum>
+      <recommended><n-cpus>2</n-cpus><ram>4294967296</ram><storage>107374182400</storage></recommended>
+    </resources>
+  </os>
   <os id="https://rueegger.me/hostel/os/linux">
     <name>Linux</name>
     <family>linux</family>
@@ -58,11 +98,16 @@ pub fn entries() -> Vec<OsEntry> {
 }
 
 impl Database {
-    /// Adds Hostel's own entries. osinfo-db wins where both know a system.
+    /// Adds Hostel's own entries. Where both know a system, osinfo-db's entry
+    /// stays and only gets Hostel's media rules in addition (osinfo-db's rule
+    /// for Ubuntu 26.04 misses the "LTS" of the released images).
     pub fn with_supplement(self) -> Database {
         let mut entries = self.entries;
-        for entry in entries_not_in(&entries) {
-            entries.push(entry);
+        for own in self::entries() {
+            match entries.iter_mut().find(|e| e.id == own.id) {
+                Some(known) => known.media.extend(own.media),
+                None => entries.push(own),
+            }
         }
         Database::from_entries(entries)
     }
@@ -71,13 +116,6 @@ impl Database {
     pub fn generic_linux(&self) -> Option<&OsEntry> {
         self.get(GENERIC_LINUX)
     }
-}
-
-fn entries_not_in(existing: &[OsEntry]) -> Vec<OsEntry> {
-    entries()
-        .into_iter()
-        .filter(|entry| !existing.iter().any(|e| e.id == entry.id))
-        .collect()
 }
 
 #[cfg(test)]
@@ -96,7 +134,7 @@ mod tests {
 
     #[test]
     fn supplement_parses() {
-        assert_eq!(entries().len(), 3);
+        assert_eq!(entries().len(), 6);
     }
 
     #[test]
@@ -115,10 +153,41 @@ mod tests {
                 "Linux Mint 21.3 MATE 64-bit",
                 "https://linuxmint.com/linuxmint/21",
             ),
+            // Newer than the list: still Linux Mint, without a version
+            (
+                "Linux Mint 27 Cinnamon 64-bit",
+                "https://linuxmint.com/linuxmint/unknown",
+            ),
+            (
+                "Linux Mint 28.1 Xfce 64-bit",
+                "https://linuxmint.com/linuxmint/unknown",
+            ),
         ] {
             let found = db.detect(&identity(volume), Architecture::X86_64).unwrap();
             assert_eq!(found.os.id, id, "{volume}");
         }
+    }
+
+    #[test]
+    fn extends_the_media_rules_of_known_systems() {
+        let known = parse_os_file(
+            r#"<libosinfo><os id="http://ubuntu.com/ubuntu/26.04">
+                <name>From osinfo-db</name><family>linux</family>
+                <release-date>2026-04-23</release-date>
+                <media arch="x86_64"><iso><volume-id>^Ubuntu 26.04 amd64$</volume-id></iso></media>
+            </os></libosinfo>"#,
+        )
+        .unwrap();
+        let db = Database::from_entries(known).with_supplement();
+        for volume in ["Ubuntu 26.04 amd64", "Ubuntu 26.04.1 LTS amd64"] {
+            let found = db.detect(&identity(volume), Architecture::X86_64).unwrap();
+            assert_eq!(found.os.name, "From osinfo-db", "{volume}");
+        }
+        // Newer than both lists
+        let found = db
+            .detect(&identity("Ubuntu 28.04 LTS amd64"), Architecture::X86_64)
+            .unwrap();
+        assert_eq!(found.os.name, "Ubuntu");
     }
 
     #[test]

@@ -363,11 +363,11 @@ mod tests {
     fn boot_order_follows_the_configuration() {
         let xml = domain_xml(&linux(), &env());
         let cdrom = xml.find("device='cdrom'").unwrap();
-        let cdrom_boot = xml[cdrom..].find("<boot order='1'/>").unwrap();
+        let cdrom_boot = xml[cdrom..].find("<boot order='2'/>").unwrap();
         assert!(cdrom_boot < xml[cdrom..].find("</disk>").unwrap());
         let disk = xml.find("device='disk'").unwrap();
         assert!(
-            xml[disk..].find("<boot order='2'/>").unwrap() < xml[disk..].find("</disk>").unwrap()
+            xml[disk..].find("<boot order='1'/>").unwrap() < xml[disk..].find("</disk>").unwrap()
         );
     }
 

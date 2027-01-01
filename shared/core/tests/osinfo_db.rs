@@ -30,6 +30,7 @@ fn identity(system: &str, volume: &str, publisher: &str, application: &str) -> I
         volume_id: volume.into(),
         publisher_id: publisher.into(),
         application_id: application.into(),
+        ..Default::default()
     }
 }
 
@@ -110,6 +111,14 @@ fn common_systems_get_working_defaults() {
         (
             identity("LINUX", "Linux Mint 22.1 Cinnamon 64-bit", "", ""),
             "https://linuxmint.com/linuxmint/22",
+        ),
+        (
+            identity("LINUX", "Linux Mint 27 Cinnamon 64-bit", "", ""),
+            "https://linuxmint.com/linuxmint/unknown",
+        ),
+        (
+            identity("LINUX", "Ubuntu 26.04.1 LTS amd64", "", ""),
+            "http://ubuntu.com/ubuntu/26.04",
         ),
         (
             identity(

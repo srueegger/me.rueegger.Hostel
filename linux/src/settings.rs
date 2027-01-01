@@ -134,7 +134,7 @@ pub fn present(window: &HostelWindow, machine: Machine) {
     let media_first = adw::SwitchRow::builder()
         .title(gettext("Start From Installation Image"))
         .subtitle(gettext(
-            "Otherwise the virtual machine starts from its disk",
+            "Otherwise the image is only used while the disk is empty",
         ))
         .active(matches!(
             config.boot_order.first(),

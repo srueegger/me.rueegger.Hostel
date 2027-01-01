@@ -23,15 +23,15 @@ use crate::window::HostelWindow;
 const GIB: u64 = 1024 * 1024 * 1024;
 
 /// What the image analysis found.
-struct Analysis {
-    os_id: Option<String>,
-    os_name: Option<String>,
-    architecture: Architecture,
-    defaults: Defaults,
+pub struct Analysis {
+    pub os_id: Option<String>,
+    pub os_name: Option<String>,
+    pub architecture: Architecture,
+    pub defaults: Defaults,
 }
 
 /// Recognises the operating system of `image` (blocking).
-fn analyse(image: PathBuf) -> Analysis {
+pub fn analyse(image: PathBuf) -> Analysis {
     let db = machines::load_osinfo();
     let host = machines::host();
     let identity = iso::read_identity(&image);

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Boots an installation image in the installed Flatpak (branch "devel"), with
+# exactly the settings the assistant suggests, in a session of its own. Reads
+# one command per line from stdin:
+#   wait <seconds>        let the guest work
+#   shot <name>           write <folder>/<name>.ppm
+#   key <KEY_…> [KEY_…]   press keys together (virsh send-key names)
+#   virsh <arguments>     any virsh command, {} stands for the domain
+# The machine is switched off at the end of the input; its disk stays in
+# <folder>.
+# Usage: printf 'wait 60\nshot boot\n' | scripts/guest-test.sh <iso> <folder>
+set -euo pipefail
+# Before common.sh, which changes to the repository
+ISO="$(realpath -e "${1:?Usage: $0 <iso> <folder>}")"
+mkdir -p "${2:?Usage: $0 <iso> <folder>}"
+FOLDER="$(realpath "$2")"
+source "$(dirname "$0")/common.sh"
+
+exec scripts/private-session.sh flatpak run --user --branch=devel \
+    --filesystem="$ISO:ro" --filesystem="$FOLDER" --cwd="$FOLDER" --command=bash \
+    me.rueegger.Hostel -c '
+        out="$(hostel --test-guest "$1")" || exit 1
+        echo "$out"
+        d="${out##*domain=}"
+        v() { virsh -q -c qemu:///session "$@"; }
+        trap "v destroy $d > /dev/null 2>&1" EXIT
+        while read -r command rest; do
+            case "$command" in
+                wait) sleep "$rest" ;;
+                shot) v screenshot "$d" "$rest.ppm" > /dev/null && echo "shot $rest" ;;
+                key) v send-key "$d" $rest > /dev/null ;;
+                virsh) v ${rest//\{\}/$d} ;;
+                "" | \#*) ;;
+                *) echo "Unknown command: $command" >&2 ;;
+            esac
+        done
+    ' hostel "$ISO"

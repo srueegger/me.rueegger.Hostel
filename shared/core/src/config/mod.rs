@@ -387,7 +387,9 @@ impl MachineConfig {
         }
     }
 
-    /// Adds an installation medium and boots from it first.
+    /// Adds an installation medium, started while the disk has no system yet:
+    /// the firmware skips an empty disk. After the installation the machine
+    /// starts from its disk without any change.
     pub fn add_installer(&mut self, file: &str) {
         let id = "installer".to_string();
         self.media.retain(|m| m.id != id);
@@ -398,7 +400,7 @@ impl MachineConfig {
         });
         self.boot_order
             .retain(|entry| *entry != BootEntry::Media(id.clone()));
-        self.boot_order.insert(0, BootEntry::Media(id));
+        self.boot_order.push(BootEntry::Media(id));
     }
 }
 
@@ -454,7 +456,7 @@ mod tests {
     }
 
     #[test]
-    fn new_machine_boots_installer_first() {
+    fn new_machine_boots_the_disk_then_the_installer() {
         let mut config = MachineConfig::new(
             "id",
             "Test",
@@ -466,8 +468,8 @@ mod tests {
         assert_eq!(
             config.boot_order,
             vec![
-                BootEntry::Media("installer".into()),
-                BootEntry::Disk("system".into())
+                BootEntry::Disk("system".into()),
+                BootEntry::Media("installer".into())
             ]
         );
         // Adding it again does not duplicate it

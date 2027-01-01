@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Samuel Rüegger
+
+//! `hostel --test-guest <iso>`: creates and starts a machine for an
+//! installation image exactly as the assistant suggests it, without a window
+//! and without adding it to the library. `scripts/guest-test.sh` uses it to
+//! check real guests with the Flatpak. Output is for scripts and developers,
+//! not translated on purpose.
+
+use std::path::Path;
+
+use hostel_core::config::{MachineConfig, validate};
+use hostel_core::libvirt_xml::domain_name;
+
+use super::runtime;
+
+/// The configuration the assistant suggests for `image`.
+fn suggested(image: &Path) -> MachineConfig {
+    let analysis = crate::new_machine::analyse(image.to_path_buf());
+    let db = super::load_osinfo();
+    let os = analysis.os_id.as_deref().and_then(|id| db.get(id));
+    let mut config = MachineConfig::new(
+        &super::new_id(),
+        analysis.os_name.as_deref().unwrap_or("Test"),
+        &super::now(),
+        analysis.architecture,
+        &super::new_mac(),
+    );
+    config.apply_defaults(os, &analysis.defaults);
+    config.add_installer(&image.to_string_lossy());
+    config
+}
+
+fn create_and_start(image: &Path, folder: &Path) -> Result<MachineConfig, String> {
+    let image = image.canonicalize().map_err(|e| e.to_string())?;
+    let config = suggested(&image);
+    if let Some(error) = validate(&config).first() {
+        return Err(format!("{error:?}"));
+    }
+    // A library of its own, next to the package
+    let package = super::create_in(&config, folder, &folder.join("library"))?;
+    runtime::start(&config, &package)?;
+    Ok(config)
+}
+
+/// Returns the exit code; prints the libvirt domain as `domain=<name>`.
+pub fn run(image: &Path) -> u8 {
+    let folder = match std::env::current_dir() {
+        Ok(folder) => folder,
+        Err(error) => {
+            eprintln!("{error}");
+            return 1;
+        }
+    };
+    match create_and_start(image, &folder) {
+        Ok(config) => {
+            println!("os={}", config.os.as_ref().map_or("-", |os| os.id.as_str()));
+            println!(
+                "cores={} memory_mib={} firmware={:?} secure_boot={} tpm={}",
+                config.cpu.cores,
+                config.memory.mib,
+                config.firmware.kind,
+                config.firmware.secure_boot,
+                config.tpm.enabled
+            );
+            println!("domain={}", domain_name(&config));
+            0
+        }
+        Err(message) => {
+            eprintln!("{message}");
+            1
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use hostel_core::config::BootEntry;
+
+    use super::*;
+
+    #[test]
+    fn suggests_a_valid_machine_that_boots_the_image() {
+        let image = std::env::temp_dir().join(format!("hostel-guest-{}.iso", std::process::id()));
+        std::fs::write(&image, b"not an image").unwrap();
+        let config = suggested(&image);
+        std::fs::remove_file(&image).unwrap();
+        assert!(validate(&config).is_empty());
+        assert_eq!(config.media.len(), 1);
+        // The empty disk first: after the installation it starts by itself
+        assert_eq!(
+            config.boot_order,
+            [
+                BootEntry::Disk("system".into()),
+                BootEntry::Media("installer".into())
+            ]
+        );
+    }
+}

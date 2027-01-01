@@ -16,6 +16,7 @@ scripts/run.sh               # start the debug build on the desktop
 scripts/run.sh --screenshot 6 de_CH.UTF-8   # under Xvfb, writes screenshots/run.png
 scripts/sources.sh           # regenerate cargo-sources.json after every Cargo.lock change
 scripts/flatpak.sh           # build and install the Flatpak (user, branch "devel")
+printf 'wait 60\nshot boot\n' | scripts/guest-test.sh <iso> <folder>   # boot a guest headless, screenshot
 ```
 
 - Packages: the apt list of the `test` job in `.github/workflows/flatpak.yml`
@@ -92,7 +93,9 @@ builds on the Mac itself:
   UI: `machine_list.rs`, `machine_page.rs`, `new_machine.rs`, `settings.rs`.
 - OS detection: osinfo-db (`/app/share/osinfo` in the Flatpak) plus
   Hostel's own entries in `shared/core/src/osinfo/supplement.rs` (Linux
-  Mint, generic Linux). Guests from many distributions are covered by
+  Mint, newer Ubuntu, generic Linux; `load_osinfo` merges both). Real images
+  leave the system id empty: Linux is also recognised by its root folders.
+  Guests from many distributions are covered by
   `shared/core/tests/osinfo_db.rs`.
 - UEFI firmware: libvirt picks it by features; `hostel_core::firmware`
   applies the same rules. Secure Boot needs enrolled keys (Fedora's edk2

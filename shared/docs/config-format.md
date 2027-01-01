@@ -73,6 +73,9 @@ das Format (D13).
 - **Validierung** im Kern, mit Fehlern als Codes (die Frontends übersetzen):
   z. B. `cores` ≥ 1, `memory` ≥ 256 MiB, eindeutige `id`s, `boot_order`
   verweist nur auf vorhandene Einträge, Secure Boot nur mit UEFI.
+- **Startreihenfolge:** Der Assistent trägt den Datenträger vor dem
+  Installationsabbild ein. Die Firmware überspringt einen leeren Datenträger;
+  nach der Installation startet so direkt das installierte System.
 - Ein **JSON Schema** (`shared/schema/hostel-vm-1.schema.json`) und
   **Beispieldateien** (`shared/schema/examples/`) liegen im Repo; beide
   Plattformen testen gegen dieselben Beispiele.

@@ -47,6 +47,15 @@ mod imp {
                 "Check that every UEFI firmware Hostel needs is installed, then exit",
                 None,
             );
+            // Developer option (scripts/guest-test.sh), not translated on purpose
+            obj.add_main_option(
+                "test-guest",
+                glib::Char::from(0),
+                glib::OptionFlags::NONE,
+                glib::OptionArg::Filename,
+                "Create and start a machine for an ISO with the suggested settings, in the current folder",
+                Some("ISO"),
+            );
             // Developer option (Phase 3), not translated on purpose
             obj.add_main_option(
                 "prototype-vm",
@@ -73,6 +82,14 @@ mod imp {
             }
             if options.contains("verify-firmware") {
                 let code = crate::machines::verify_firmware();
+                return std::ops::ControlFlow::Break(glib::ExitCode::from(code));
+            }
+            if let Some(iso) = options
+                .lookup::<std::path::PathBuf>("test-guest")
+                .ok()
+                .flatten()
+            {
+                let code = crate::machines::guest_test::run(&iso);
                 return std::ops::ControlFlow::Break(glib::ExitCode::from(code));
             }
             if let Some(iso) = options
