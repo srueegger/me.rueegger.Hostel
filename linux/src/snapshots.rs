@@ -50,6 +50,41 @@ fn suggested_name(snapshots: &[Snapshot]) -> String {
         .unwrap_or_default()
 }
 
+/// Asks for the name of a new snapshot; typing replaces the suggestion.
+fn name_dialog(suggested: &str) -> (adw::AlertDialog, adw::EntryRow) {
+    let name = adw::EntryRow::builder()
+        .title(gettext("Name"))
+        .text(suggested)
+        .activates_default(true)
+        .build();
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .build();
+    list.add_css_class("boxed-list");
+    list.append(&name);
+    let dialog = adw::AlertDialog::new(
+        Some(&gettext("Take Snapshot")),
+        Some(&gettext(
+            "A running virtual machine pauses for a moment while its memory is saved.",
+        )),
+    );
+    dialog.set_extra_child(Some(&list));
+    dialog.add_responses(&[
+        ("cancel", &gettext("_Cancel")),
+        ("take", &gettext("_Take Snapshot")),
+    ]);
+    dialog.set_response_appearance("take", adw::ResponseAppearance::Suggested);
+    dialog.set_default_response(Some("take"));
+    dialog.set_close_response("cancel");
+    name.connect_changed(glib::clone!(
+        #[weak]
+        dialog,
+        move |name| dialog.set_response_enabled("take", !name.text().trim().is_empty())
+    ));
+    dialog.set_focus(Some(&name));
+    (dialog, name)
+}
+
 pub struct SnapshotsDialog {
     dialog: adw::Dialog,
     window: glib::WeakRef<HostelWindow>,
@@ -276,35 +311,7 @@ impl SnapshotsDialog {
     }
 
     fn ask_name(self: &Rc<Self>) {
-        let name = adw::EntryRow::builder()
-            .title(gettext("Name"))
-            .text(suggested_name(&self.snapshots.borrow()))
-            .activates_default(true)
-            .build();
-        let list = gtk::ListBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .build();
-        list.add_css_class("boxed-list");
-        list.append(&name);
-        let dialog = adw::AlertDialog::new(
-            Some(&gettext("Take Snapshot")),
-            Some(&gettext(
-                "A running virtual machine pauses for a moment while its memory is saved.",
-            )),
-        );
-        dialog.set_extra_child(Some(&list));
-        dialog.add_responses(&[
-            ("cancel", &gettext("_Cancel")),
-            ("take", &gettext("_Take Snapshot")),
-        ]);
-        dialog.set_response_appearance("take", adw::ResponseAppearance::Suggested);
-        dialog.set_default_response(Some("take"));
-        dialog.set_close_response("cancel");
-        name.connect_changed(glib::clone!(
-            #[weak]
-            dialog,
-            move |name| dialog.set_response_enabled("take", !name.text().trim().is_empty())
-        ));
+        let (dialog, name) = name_dialog(&suggested_name(&self.snapshots.borrow()));
         let this = self.clone();
         dialog.connect_response(Some("take"), move |_, _| {
             let name = name.text().trim().to_string();
@@ -487,6 +494,18 @@ mod tests {
             assert_eq!(row(1).title(), "<First>");
             assert_ne!(row(0).subtitle(), row(1).subtitle());
             assert!(dialog.list.row_at_index(2).is_none());
+        });
+    }
+
+    #[test]
+    fn a_snapshot_needs_a_name() {
+        crate::test_support::run_ui_test(|| {
+            let (dialog, name) = name_dialog("Snapshot 1");
+            let focus = dialog.focus().expect("the name has the focus");
+            assert!(focus == name || focus.is_ancestor(&name));
+            assert!(dialog.is_response_enabled("take"));
+            name.set_text("  ");
+            assert!(!dialog.is_response_enabled("take"));
         });
     }
 
