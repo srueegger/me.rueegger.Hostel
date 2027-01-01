@@ -140,7 +140,9 @@ builds on the Mac itself:
 - Manifest `me.rueegger.Hostel.yml` (GNOME 51). Bundles QEMU 11 (x86_64 and
   aarch64 targets, SPICE, slirp), edk2 (own build for x86_64), libvirt (with
   the monitor-socket patch in `build-aux/flatpak/`) and spice-client-glib
-  without its GTK 3 widget. Permissions: `kvm`, `dri`, network, pulseaudio,
+  without its GTK 3 widget. QEMU is patched to open images from document
+  portals that cannot query locks (Ubuntu 26.10); the build checks it
+  (`check-portal-locking.sh`). Permissions: `kvm`, `dri`, network, pulseaudio,
   `/run/libvirt`;
   never `--device=all` or `--filesystem=host` (Flathub later).
 - All sources pinned with sha256, the build is offline (`cargo-sources.json`).

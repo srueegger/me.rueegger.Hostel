@@ -1,0 +1,23 @@
+From: Samuel Rüegger
+Subject: [PATCH] util/osdep: accept file systems that cannot query locks
+
+The XDG document portal (FUSE) of some distributions answers F_OFD_GETLK
+with EIO, although reading and locking work. QEMU then refuses to open the
+image: Failed to get "consistent read" lock: Input/output error.
+Treat this like a file nobody has locked.
+
+---
+--- a/util/osdep.c
++++ b/util/osdep.c
+@@ -272,7 +272,10 @@
+     };
+     qemu_probe_lock_ops();
+     ret = fcntl(fd, fcntl_op_getlk, &fl);
+-    if (ret == -1) {
++    if (ret == -1 && errno == EIO) {
++        /* The file system cannot tell, e.g. the XDG document portal (FUSE) */
++        return 0;
++    } else if (ret == -1) {
+         return -errno;
+     } else {
+         return fl.l_type == F_UNLCK ? 0 : -EAGAIN;

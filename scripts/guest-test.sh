@@ -16,9 +16,14 @@ mkdir -p "${2:?Usage: $0 <iso> <folder>}"
 FOLDER="$(realpath "$2")"
 source "$(dirname "$0")/common.sh"
 
-exec scripts/private-session.sh flatpak run --user --branch=devel \
-    --filesystem="$ISO:ro" --filesystem="$FOLDER" --cwd="$FOLDER" --command=bash \
-    me.rueegger.Hostel -c '
+# The image comes from the document portal, as if chosen in the file dialog.
+# shellcheck disable=SC2016
+exec scripts/private-session.sh bash -c '
+    document="$(flatpak document-export --app=me.rueegger.Hostel \
+        --allow-read --allow-write "$1")"
+    exec flatpak run --user --branch=devel --filesystem="$2" --cwd="$2" --command=bash \
+        me.rueegger.Hostel -c "$3" hostel "/run/user/$(id -u)/doc/${document#*/doc/}"
+' guest-test "$ISO" "$FOLDER" '
         out="$(hostel --test-guest "$1")" || exit 1
         echo "$out"
         d="${out##*domain=}"
@@ -34,4 +39,4 @@ exec scripts/private-session.sh flatpak run --user --branch=devel \
                 *) echo "Unknown command: $command" >&2 ;;
             esac
         done
-    ' hostel "$ISO"
+'

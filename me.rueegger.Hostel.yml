@@ -86,6 +86,14 @@ modules:
           type: anitya
           project-id: 13607
           url-template: https://download.qemu.org/qemu-$version.tar.xz
+      # Images chosen in the file dialog come from the document portal, which
+      # cannot answer lock queries on some distributions (Ubuntu 26.10).
+      - type: patch
+        path: build-aux/flatpak/qemu-accept-failing-lock-query.patch
+      - type: file
+        path: build-aux/flatpak/check-portal-locking.sh
+    post-install:
+      - bash ./check-portal-locking.sh "${FLATPAK_DEST}/bin/qemu-img"
     cleanup:
       - /share/applications
       - /share/icons
