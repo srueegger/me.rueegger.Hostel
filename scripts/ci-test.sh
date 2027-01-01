@@ -53,6 +53,17 @@ if [ -d /usr/share/qemu/firmware ]; then
     HOSTEL_FIRMWARE_DIR=/usr/share/qemu/firmware cargo test -q -p hostel-core --test firmware_dir --locked
 fi
 
+echo "== Boot logo is a BMP the firmware can show"
+python3 - build-aux/flatpak/firmware/boot-logo.bmp <<'EOF'
+import struct, sys
+data = open(sys.argv[1], "rb").read()
+magic, size = struct.unpack_from("<2sI", data)
+width, height, _, depth, compression = struct.unpack_from("<iiHHI", data, 18)
+assert magic == b"BM" and size == len(data), "not a complete BMP"
+assert depth in (1, 4, 8, 24) and compression == 0, "edk2 reads uncompressed BMPs only"
+assert 0 < width <= 640 and 0 < height <= 400, "too large for small guest screens"
+EOF
+
 echo "== Core stays toolkit-independent"
 if cargo tree -p hostel-core -e normal --locked | grep -E -i '\b(glib|gio|gtk4?|libadwaita|gettext-rs|virt|uniffi)\b'; then
     echo "hostel-core depends on a toolkit, libvirt or UniFFI" >&2

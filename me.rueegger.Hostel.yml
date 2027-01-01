@@ -165,28 +165,6 @@ modules:
         cleanup:
           - '*'
 
-  # UEFI firmware with Secure Boot and Microsoft's keys enrolled (x86_64):
-  # QEMU's own Secure Boot firmware has no keys, so Secure Boot would not be
-  # on (Windows 11, signed Linux bootloaders). Fedora's edk2 build, unpacked
-  # from its package; hostel --verify-firmware checks it below.
-  - name: edk2-ovmf
-    only-arches:
-      - x86_64
-    buildsystem: simple
-    build-commands:
-      - bsdtar -xf edk2-ovmf.rpm
-      - install -Dm644 -t ${FLATPAK_DEST}/share/edk2/ovmf usr/share/edk2/ovmf/OVMF_CODE.secboot.fd
-        usr/share/edk2/ovmf/OVMF_VARS.secboot.fd
-      - mkdir -p ${FLATPAK_DEST}/share/qemu/firmware
-      - sed 's|/usr/share/edk2/|/app/share/edk2/|g' usr/share/qemu/firmware/31-edk2-ovmf-2m-raw-x64-sb-enrolled.json
-        > ${FLATPAK_DEST}/share/qemu/firmware/30-edk2-ovmf-x86_64-secure-enrolled.json
-      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/edk2-ovmf usr/share/licenses/edk2-ovmf/*
-    sources:
-      - type: file
-        url: https://kojipkgs.fedoraproject.org/packages/edk2/20261117/3.fc45/noarch/edk2-ovmf-20261117-3.fc45.noarch.rpm
-        sha256: 2587f55a163a28fdfd1ea41a5426738001a3b32d4491d2356b9c0185af1d6d2c
-        dest-filename: edk2-ovmf.rpm
-
   # TPM 2.0 emulator for the virtual machines (Windows 11 needs it)
   - name: swtpm
     buildsystem: autotools
@@ -311,6 +289,83 @@ modules:
           - type: shell
             commands:
               - autoreconf -ifv
+        cleanup:
+          - '*'
+
+  # UEFI firmware of x86_64 guests: edk2, built with Hostel's boot logo
+  # (build-aux/flatpak/firmware). The variable store with Microsoft's Secure
+  # Boot keys, which Windows 11 needs, comes from Fedora's package: same
+  # layout, and Fedora keeps the keys and the revocation list up to date.
+  # The sources of edk2's submodules must match the commits of its tag.
+  - name: edk2-ovmf
+    only-arches:
+      - x86_64
+    buildsystem: simple
+    build-commands:
+      - cp boot-logo.bmp MdeModulePkg/Logo/Logo.bmp
+      - mkdir -p ${FLATPAK_DEST}/share/edk2/ovmf
+      - ./build.sh ${FLATPAK_DEST}/share/edk2/ovmf
+      - bsdtar -xf edk2-ovmf.rpm
+      - install -Dm644 -t ${FLATPAK_DEST}/share/edk2/ovmf usr/share/edk2/ovmf/OVMF_VARS.secboot.fd
+      - install -Dm644 -t ${FLATPAK_DEST}/share/qemu/firmware 30-hostel-x86_64-secure.json
+        40-hostel-x86_64.json
+      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/edk2-ovmf usr/share/licenses/edk2-ovmf/*
+    sources:
+      - type: archive
+        url: https://github.com/tianocore/edk2/archive/refs/tags/edk2-stable202611.tar.gz
+        sha256: 3c1eb08dcd7e466cbd36776a40f588bcf9167ee99d77058a7125aebe03ed6d14
+      - type: archive
+        url: https://github.com/openssl/openssl/archive/8cf17aaeb4599f8af87fefd810b5b5fee90fe69e.tar.gz
+        sha256: 03154360ff8808ac38da7530cd69d211e105683e077e9835e48161493c3d0050
+        dest: CryptoPkg/Library/OpensslLib/openssl
+      - type: archive
+        url: https://github.com/google/brotli/archive/db24a98aed38a16de78cc05ca15cdd8dc2a0d92d.tar.gz
+        sha256: 113b9685dfc14dd2f3360d077283266eec2fbdfb0fe3e5600f11be151da0d68e
+        dest: MdeModulePkg/Library/BrotliCustomDecompressLib/brotli
+      - type: archive
+        url: https://github.com/google/brotli/archive/db24a98aed38a16de78cc05ca15cdd8dc2a0d92d.tar.gz
+        sha256: 113b9685dfc14dd2f3360d077283266eec2fbdfb0fe3e5600f11be151da0d68e
+        dest: BaseTools/Source/C/BrotliCompress/brotli
+      - type: archive
+        url: https://github.com/MIPI-Alliance/public-mipi-sys-t/archive/370b5944c046bab043dd8b133727b2135af7747a.tar.gz
+        sha256: 9fda3b9a78343ab2be6f06ce6396536e7e065abac29b47c8eb2e42cbb4c4f00b
+        dest: MdePkg/Library/MipiSysTLib/mipisyst
+      - type: archive
+        url: https://github.com/devicetree-org/pylibfdt/archive/f48b96548e2d8baef79ae2d5a2a2f8de3382260f.tar.gz
+        sha256: 6db3a73c6ef75464b6eaa9bcf45af9c38a404fa2110e970ed2640a2564be2afc
+        dest: MdePkg/Library/BaseFdtLib/libfdt
+      # From Fedora's edk2 package: room for the whole revocation list (without
+      # it Secure Boot rejects everything), older Linux bootloaders, checks
+      # of Secure Boot key lists
+      - type: patch
+        paths:
+          - build-aux/flatpak/firmware/patches/0010-OvmfPkg-set-PcdVariableStoreSize-PcdMaxVolatileVaria.patch
+          - build-aux/flatpak/firmware/patches/0012-OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch
+          - build-aux/flatpak/firmware/patches/0013-OvmfPkg-PlatformDxe-register-page-fault-handler-for-.patch
+          - build-aux/flatpak/firmware/patches/0014-OvmfPkg-PlatformDxe-add-check-for-1g-page-support.patch
+          - build-aux/flatpak/firmware/patches/0016-OvmfPkg-PlatformDxe-proper-addr-masking.patch
+          - build-aux/flatpak/firmware/patches/0024-SecurityPkg-AuthVariableLib-add-CheckSignatureListFo.patch
+          - build-aux/flatpak/firmware/patches/0025-SecurityPkg-AuthVariableLib-move-SigList-SignatureSi.patch
+          - build-aux/flatpak/firmware/patches/0026-SecurityPkg-AuthVariableLib-verify-signature-count-f.patch
+      - type: file
+        url: https://kojipkgs.fedoraproject.org/packages/edk2/20261117/3.fc45/noarch/edk2-ovmf-20261117-3.fc45.noarch.rpm
+        sha256: 2587f55a163a28fdfd1ea41a5426738001a3b32d4491d2356b9c0185af1d6d2c
+        dest-filename: edk2-ovmf.rpm
+      - type: dir
+        path: build-aux/flatpak/firmware
+    modules:
+      # Build tool only (iasl, compiles the ACPI tables)
+      - name: acpica
+        only-arches:
+          - x86_64
+        buildsystem: simple
+        build-commands:
+          - make -C generate/unix -j${FLATPAK_BUILDER_N_JOBS} iasl NOWERROR=TRUE
+          - install -Dm755 -t ${FLATPAK_DEST}/bin generate/unix/bin/iasl
+        sources:
+          - type: archive
+            url: https://github.com/acpica/acpica/archive/refs/tags/20261217.tar.gz
+            sha256: 6c448eb13612a3bceba017021f2da88fea0de1323a072f91295b4f339ed30e5a
         cleanup:
           - '*'
 

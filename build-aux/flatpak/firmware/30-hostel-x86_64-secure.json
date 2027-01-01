@@ -1,0 +1,21 @@
+{
+    "description": "Hostel UEFI for x86_64, Secure Boot on, Microsoft keys enrolled",
+    "interface-types": ["uefi"],
+    "mapping": {
+        "device": "flash",
+        "mode": "split",
+        "executable": {
+            "filename": "/app/share/edk2/ovmf/OVMF_CODE.secboot.fd",
+            "format": "raw"
+        },
+        "nvram-template": {
+            "filename": "/app/share/edk2/ovmf/OVMF_VARS.secboot.fd",
+            "format": "raw"
+        }
+    },
+    "targets": [
+        { "architecture": "x86_64", "machines": ["pc-q35-*"] }
+    ],
+    "features": ["acpi-s3", "enrolled-keys", "requires-smm", "secure-boot"],
+    "tags": []
+}

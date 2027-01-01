@@ -1,0 +1,58 @@
+From c7ff7e43780012c6bfaeb53dabcb16d1f99ffa35 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Mon, 23 Nov 2026 08:14:45 +0100
+Subject: [PATCH 26/27] SecurityPkg/AuthVariableLib: verify signature count for
+ x509 certificates
+
+Add SigListCount variable to make the code a bit more readable.
+Verify SigListCount is one for x509 cerificates.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ SecurityPkg/Library/AuthVariableLib/AuthService.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/SecurityPkg/Library/AuthVariableLib/AuthService.c b/SecurityPkg/Library/AuthVariableLib/AuthService.c
+index 741669912043..1f795700547d 100644
+--- a/SecurityPkg/Library/AuthVariableLib/AuthService.c
++++ b/SecurityPkg/Library/AuthVariableLib/AuthService.c
+@@ -557,6 +557,7 @@ CheckSignatureListFormat (
+   UINTN               SigDataSize;
+   UINT32              Index;
+   UINT32              SigCount;
++  UINT32              SigListCount;
+   BOOLEAN             IsPk;
+   EFI_SIGNATURE_DATA  *CertData;
+   UINTN               CertLen;
+@@ -605,6 +606,8 @@ CheckSignatureListFormat (
+       return EFI_INVALID_PARAMETER;
+     }
+ 
++    SigListCount = (SigList->SignatureListSize - sizeof (EFI_SIGNATURE_LIST) - SigList->SignatureHeaderSize) / SigList->SignatureSize;
++
+     for (Index = 0; Index < (sizeof (mSupportSigItem) / sizeof (EFI_SIGNATURE_ITEM)); Index++ ) {
+       if (CompareGuid (&SigList->SignatureType, &mSupportSigItem[Index].SigType)) {
+         //
+@@ -635,6 +638,10 @@ CheckSignatureListFormat (
+     }
+ 
+     if (CompareGuid (&SigList->SignatureType, &gEfiCertX509Guid)) {
++      if (SigListCount != 1) {
++        return EFI_INVALID_PARAMETER;
++      }
++
+       //
+       // Try to retrieve the RSA public key from the X.509 certificate.
+       // If this operation fails, it's not a valid certificate.
+@@ -647,7 +654,7 @@ CheckSignatureListFormat (
+       }
+     }
+ 
+-    SigCount += (SigList->SignatureListSize - sizeof (EFI_SIGNATURE_LIST) - SigList->SignatureHeaderSize) / SigList->SignatureSize;
++    SigCount += SigListCount;
+ 
+     SigDataSize -= SigList->SignatureListSize;
+     SigList      = (EFI_SIGNATURE_LIST *)((UINT8 *)SigList + SigList->SignatureListSize);
+-- 
+2.56.1
+

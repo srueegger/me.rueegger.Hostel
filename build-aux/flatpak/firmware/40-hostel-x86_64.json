@@ -1,0 +1,21 @@
+{
+    "description": "Hostel UEFI for x86_64",
+    "interface-types": ["uefi"],
+    "mapping": {
+        "device": "flash",
+        "mode": "split",
+        "executable": {
+            "filename": "/app/share/edk2/ovmf/OVMF_CODE_4M.fd",
+            "format": "raw"
+        },
+        "nvram-template": {
+            "filename": "/app/share/edk2/ovmf/OVMF_VARS_4M.fd",
+            "format": "raw"
+        }
+    },
+    "targets": [
+        { "architecture": "x86_64", "machines": ["pc-i440fx-*", "pc-q35-*"] }
+    ],
+    "features": ["acpi-s3"],
+    "tags": []
+}

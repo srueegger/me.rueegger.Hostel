@@ -98,8 +98,14 @@ builds on the Mac itself:
   Guests from many distributions are covered by
   `shared/core/tests/osinfo_db.rs`.
 - UEFI firmware: libvirt picks it by features; `hostel_core::firmware`
-  applies the same rules. Secure Boot needs enrolled keys (Fedora's edk2
-  in the manifest). `hostel --verify-firmware` runs as post-install of the
+  applies the same rules. x86_64 uses Hostel's own edk2 build with
+  Hostel's boot logo (`build-aux/flatpak/firmware/`; logo: edit
+  `boot-logo.svg`, run `scripts/boot-logo.sh`). The patches and the variable
+  store with the Secure Boot keys come from Fedora's edk2. Never change the
+  firmware sizes: `nvram.fd` of existing machines would no longer fit. After
+  a firmware change boot Windows 11 and a Linux with `scripts/guest-test.sh`:
+  the build cannot tell whether Secure Boot accepts signatures. Arm guests
+  use QEMU's edk2 (TianoCore logo). `hostel --verify-firmware` runs as post-install of the
   Flatpak build and fails it when a firmware is missing.
 
 ## Display
@@ -129,7 +135,7 @@ builds on the Mac itself:
 
 ## Flatpak
 - Manifest `me.rueegger.Hostel.yml` (GNOME 51). Bundles QEMU 11 (x86_64 and
-  aarch64 targets, SPICE, slirp, edk2 from the QEMU tarball), libvirt (with
+  aarch64 targets, SPICE, slirp), edk2 (own build for x86_64), libvirt (with
   the monitor-socket patch in `build-aux/flatpak/`) and spice-client-glib
   without its GTK 3 widget. Permissions: `kvm`, `dri`, network, pulseaudio,
   `/run/libvirt`;

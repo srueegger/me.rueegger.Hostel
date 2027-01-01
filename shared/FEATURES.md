@@ -32,9 +32,9 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | CPU-Kerne, RAM | 🟢 | ✅ |
 | Diskgrösse | 🟢 (nur vergrössern) | ✅ |
 | Diskformat | 🟢 qcow2 (D16) | ⚠️ nur Raw (sparse); ASIF ❓ |
-| Firmware UEFI | 🟢 edk2 aus QEMU | ✅ `VZEFIBootLoader` |
+| Firmware UEFI | 🟢 eigener edk2-Build mit Hostel-Logo (x86_64), edk2 aus QEMU (ARM) | ✅ `VZEFIBootLoader` |
 | Firmware BIOS | 🟢 SeaBIOS | ❌ |
-| Secure Boot | 🟢 ⚑ (Windows-11-Setup startet, Installation noch offen) Fedoras edk2 mit Microsoft-Schlüsseln; Build prüft die Firmware (`--verify-firmware`) | ❌ |
+| Secure Boot | 🟢 ⚑ (Windows-11-Setup startet, Installation noch offen) eigener edk2-Build, Microsoft-Schlüssel aus Fedoras Paket; Build prüft die Firmware (`--verify-firmware`) | ❌ |
 | TPM | 🟢 ⚑ swtpm, Zustand im VM-Paket | ❌ |
 | Netzwerk NAT/User-Mode | 🟢 | ✅ `VZNATNetworkDeviceAttachment` |
 | Netzwerk Bridge | 🟢 ⚑ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |

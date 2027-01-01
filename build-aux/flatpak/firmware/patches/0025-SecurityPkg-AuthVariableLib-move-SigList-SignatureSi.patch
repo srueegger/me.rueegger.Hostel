@@ -1,0 +1,44 @@
+From 83f123e554966eb222a0ae6a8553a4be3ab147f9 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Mon, 23 Nov 2026 08:07:14 +0100
+Subject: [PATCH 25/26] SecurityPkg/AuthVariableLib: move
+ SigList->SignatureSize check
+
+Move the check for SigList->SignatureSize next to the other checks,
+specifically run this check before using SigList->SignatureSize for
+certificate validation.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ SecurityPkg/Library/AuthVariableLib/AuthService.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/SecurityPkg/Library/AuthVariableLib/AuthService.c b/SecurityPkg/Library/AuthVariableLib/AuthService.c
+index 205cc3c11026..741669912043 100644
+--- a/SecurityPkg/Library/AuthVariableLib/AuthService.c
++++ b/SecurityPkg/Library/AuthVariableLib/AuthService.c
+@@ -601,6 +601,10 @@ CheckSignatureListFormat (
+       return EFI_INVALID_PARAMETER;
+     }
+ 
++    if ((SigList->SignatureListSize - sizeof (EFI_SIGNATURE_LIST) - SigList->SignatureHeaderSize) % SigList->SignatureSize != 0) {
++      return EFI_INVALID_PARAMETER;
++    }
++
+     for (Index = 0; Index < (sizeof (mSupportSigItem) / sizeof (EFI_SIGNATURE_ITEM)); Index++ ) {
+       if (CompareGuid (&SigList->SignatureType, &mSupportSigItem[Index].SigType)) {
+         //
+@@ -643,10 +647,6 @@ CheckSignatureListFormat (
+       }
+     }
+ 
+-    if ((SigList->SignatureListSize - sizeof (EFI_SIGNATURE_LIST) - SigList->SignatureHeaderSize) % SigList->SignatureSize != 0) {
+-      return EFI_INVALID_PARAMETER;
+-    }
+-
+     SigCount += (SigList->SignatureListSize - sizeof (EFI_SIGNATURE_LIST) - SigList->SignatureHeaderSize) / SigList->SignatureSize;
+ 
+     SigDataSize -= SigList->SignatureListSize;
+-- 
+2.56.1
+
