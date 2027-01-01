@@ -39,6 +39,7 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Netzwerk NAT/User-Mode | 🟢 | ✅ `VZNATNetworkDeviceAttachment` |
 | Netzwerk Bridge | 🟢 ⚑ nur über `qemu:///system` des Hosts | ⚠️ braucht Entitlement `com.apple.vm.networking` (Apple-Antrag) |
 | Anzeige und Auflösung | ✅ | ✅ |
+| Ton | 🟢 Wiedergabe über SPICE (x86_64); kein Mikrofon im Gast | ✅ `VZVirtioSoundDeviceConfiguration` |
 | Bootreihenfolge | 🟢 Datenträger zuerst (leer: Installationsabbild) / Installationsabbild zuerst | ❌ nicht konfigurierbar |
 | Starten, Stoppen, Pausieren | 🟢 | ✅ |
 | Snapshots | ✅ libvirt-Snapshots (qcow2) | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
@@ -48,7 +49,7 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 
 | Integration | Linux | macOS | Im Gast nötig |
 |---|---|---|---|
-| Gemeinsame Zwischenablage | ✅ SPICE-Agent-Kanal | ✅ `VZSpiceAgentPortAttachment` (macOS 13+, Linux-Gäste) | `spice-vdagent` |
+| Gemeinsame Zwischenablage | 🟢 SPICE-Agent: Text und Bilder in beide Richtungen, nur solange die VM den Fokus hat; pro VM abschaltbar | ✅ `VZSpiceAgentPortAttachment` (macOS 13+, Linux-Gäste) | `spice-vdagent` |
 | Geteilte Ordner | ⚠️ virtiofs (im Flatpak-Session-Modus ❓) | ✅ `VZVirtioFileSystemDeviceConfiguration` | Mount-Befehl bzw. Treiber |
-| Auflösung automatisch anpassen | 🟢 im Prototyp: SPICE-Agent, in Gerätepixeln (fraktionale Skalierung) | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
+| Auflösung automatisch anpassen | 🟢 SPICE-Agent, in Gerätepixeln (fraktionale Skalierung); pro VM abschaltbar | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
 | USB-Weiterleitung | ⚠️ SPICE usbredir, braucht `--device=usb` | ❌ | – |

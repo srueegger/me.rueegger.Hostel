@@ -21,6 +21,8 @@ virt = "0.5.0"
 
 # SPICE protocol client (without spice-gtk's GTK 3 widget)
 spice-client-glib = { version = "0.8.0", features = ["v0_42"] }
+# Hands clipboard data of the guest to waiting pastes (glib uses it too)
+futures-channel = "0.3.34"
 
 [build-dependencies]
 glib-build-tools = "0.22.8"

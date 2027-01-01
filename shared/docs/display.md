@@ -53,6 +53,16 @@ Hostel (GTK 4)                         Flatpak-Sandbox
   Einstellung «natürliches Scrollen» des Gasts entscheidet.
 - **Auflösung:** 300 ms nach der letzten Grössenänderung fordert Hostel die
   Fenstergrösse in **Gerätepixeln** an (`gdk::Surface::scale()`, fraktional).
+- **Zwischenablage** (`display/clipboard.rs`): Text und Bilder (an den Gast
+  als PNG). Beide Seiten kündigen nur an, was sie haben; die Daten fliessen
+  erst beim Einfügen. Der Gast nimmt nur teil, solange die Anzeige den Fokus
+  hat: Eine VM im Hintergrund sieht weder, was auf dem Desktop kopiert wird,
+  noch kann sie es ersetzen. Zeilenenden werden für Windows-Gäste
+  umgewandelt. Die Maus-Auswahl (PRIMARY) wird nicht geteilt. Ausgeschaltet
+  sperrt auch der SPICE-Server (`<clipboard copypaste='no'/>`).
+- **Ton:** `spice::Audio` spielt den Ton des Gasts über GStreamer ab,
+  solange die Anzeige verbunden ist. Das Soundgerät hat nur einen Ausgang
+  (`<codec type='output'/>`), der Gast bekommt also kein Mikrofon.
 - **Mauszeiger:** Die Form kommt aus dem Cursor-Kanal und wird zum
   `gdk::Cursor` des Widgets.
 
@@ -76,7 +86,6 @@ den Hostel braucht; rdw bietet darüber hinaus:
 - GL-Scanout und dmabuf (ohne Kopie des Bildes): sinnvoll für 3D-Beschleunigung
   (virgl), für Hostel ab Phase 6 oder später
 - Mehrere Monitore pro Kanal
-- Zwischenablage (Hostel: Phase 6, «Gast einrichten»)
 
 Diese Teile können bei Bedarf als Vorlage dienen; die Lizenz (MIT) passt zu
 MPL-2.0.
@@ -87,7 +96,8 @@ MPL-2.0.
 |---|---|---|
 | Relativer Mausmodus ohne Zeiger-Fang | GTK 4 bietet unter Wayland keine API zum Einfangen des Zeigers. Betrifft nur Gäste ohne USB-Tablet und ohne Agent (z. B. sehr alte Systeme). Hostel legt immer ein USB-Tablet an. | dokumentiert, keine Lösung in GTK 4 |
 | Ganzes Bild wird bei jeder Änderung kopiert | Im Leerlauf ohne Belang (0 % CPU), bei Videos im Gast spürbar | später: `gdk::MemoryTextureBuilder` mit `update-region`, oder dmabuf über GL-Scanout |
-| Zwischenablage, USB-Weiterleitung, Audio | noch nicht verbunden (Audio im Prototyp aus) | Phase 6 |
+| USB-Weiterleitung | noch nicht verbunden | Phase 6 |
+| Dateien in der Zwischenablage | nur Text und Bilder | geteilte Ordner |
 | Nur ein Monitor | | später |
 
 ## Nebenbefunde

@@ -49,7 +49,7 @@
     "resolution": "auto"
   },
   "integrations": {
-    "clipboard": true,
+    "clipboard": false,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false

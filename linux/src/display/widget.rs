@@ -9,6 +9,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
+use std::rc::Rc;
 use std::sync::OnceLock;
 use std::time::Duration;
 
@@ -19,6 +20,7 @@ use gtk::{gdk, glib, graphene, gsk};
 use spice_client_glib as spice;
 use spice_client_glib::prelude::*;
 
+use super::clipboard::SharedClipboard;
 use super::geometry::{Placement, requested_resolution};
 use super::keymap;
 
@@ -88,6 +90,9 @@ mod imp {
         pub resize_source: RefCell<Option<glib::SourceId>>,
         pub requested: Cell<Option<(i32, i32)>>,
         pub shortcuts_inhibited: Cell<bool>,
+        pub clipboard: RefCell<Option<Rc<SharedClipboard>>>,
+        pub clipboard_disabled: Cell<bool>,
+        pub auto_resize_disabled: Cell<bool>,
     }
 
     #[glib::object_subclass]
@@ -176,7 +181,6 @@ impl HostelDisplay {
         self.disconnect();
         let session = spice::Session::new();
         session.set_unix_path(Some(path));
-        session.set_enable_audio(false);
         session.connect_channel_new(glib::clone!(
             #[weak(rename_to = display)]
             self,
@@ -187,6 +191,10 @@ impl HostelDisplay {
             self,
             move |_| display.emit_by_name::<()>("disconnected", &[])
         ));
+        // Plays the guest's sound; the session keeps the object.
+        if spice::Audio::get(&session, None).is_none() {
+            glib::g_warning!("hostel", "No sound: the audio output is not available");
+        }
         session.connect();
         self.imp().session.replace(Some(session));
     }
@@ -195,6 +203,9 @@ impl HostelDisplay {
         let imp = self.imp();
         if let Some(session) = imp.session.take() {
             session.disconnect();
+        }
+        if let Some(clipboard) = imp.clipboard.take() {
+            clipboard.close();
         }
         imp.main.take();
         imp.inputs.take();
@@ -205,6 +216,18 @@ impl HostelDisplay {
             source.remove();
         }
         self.queue_draw();
+    }
+
+    /// Whether the guest shares the desktop's clipboard (default: yes).
+    /// Applies to the next connection.
+    pub fn set_clipboard_shared(&self, shared: bool) {
+        self.imp().clipboard_disabled.set(!shared);
+    }
+
+    /// Whether the guest's resolution follows the widget size (default: yes).
+    /// Applies to the next connection.
+    pub fn set_auto_resize(&self, auto_resize: bool) {
+        self.imp().auto_resize_disabled.set(!auto_resize);
     }
 
     pub fn connect_disconnected<F: Fn(&Self) + 'static>(&self, f: F) -> glib::SignalHandlerId {
@@ -237,6 +260,9 @@ impl HostelDisplay {
                     display.schedule_resolution_update();
                 }
             ));
+            if !imp.clipboard_disabled.get() {
+                self.share_clipboard(main);
+            }
             imp.main.replace(Some(main.clone()));
         } else if let Some(dpy) = channel.downcast_ref::<spice::DisplayChannel>() {
             // One screen for now; more monitors follow with the settings.
@@ -284,6 +310,53 @@ impl HostelDisplay {
             ));
             ChannelExt::connect(cursor);
             imp.cursor_channel.replace(Some(cursor.clone()));
+        }
+    }
+
+    fn share_clipboard(&self, main: &spice::MainChannel) {
+        let shared = SharedClipboard::new(main.clone(), self.clipboard(), self.has_focus());
+        main.connect_main_agent_update(glib::clone!(
+            #[weak]
+            shared,
+            move |_| shared.agent_changed()
+        ));
+        main.connect_agent_connected_notify(glib::clone!(
+            #[weak]
+            shared,
+            move |_| shared.agent_changed()
+        ));
+        main.connect_main_clipboard_selection_grab(glib::clone!(
+            #[weak]
+            shared,
+            move |_, selection, types| shared.guest_grab(selection, types)
+        ));
+        main.connect_main_clipboard_selection_release(glib::clone!(
+            #[weak]
+            shared,
+            move |_, selection| shared.guest_release(selection)
+        ));
+        main.connect_main_clipboard_selection_request(glib::clone!(
+            #[weak]
+            shared,
+            #[upgrade_or]
+            false,
+            move |_, selection, kind| {
+                shared.guest_request(selection, kind);
+                true
+            }
+        ));
+        main.connect_main_clipboard_selection(glib::clone!(
+            #[weak]
+            shared,
+            move |_, selection, kind, data| shared.guest_data(selection, kind, data)
+        ));
+        self.imp().clipboard.replace(Some(shared));
+    }
+
+    fn set_clipboard_focus(&self, focused: bool) {
+        let clipboard = self.imp().clipboard.borrow().clone();
+        if let Some(clipboard) = clipboard {
+            clipboard.set_focused(focused);
         }
     }
 
@@ -385,7 +458,7 @@ impl HostelDisplay {
         let Some(main) = imp.main.borrow().clone() else {
             return;
         };
-        if !main.is_agent_connected() {
+        if imp.auto_resize_disabled.get() || !main.is_agent_connected() {
             return;
         }
         let Some(resolution) =
@@ -426,7 +499,10 @@ impl HostelDisplay {
         focus.connect_enter(glib::clone!(
             #[weak(rename_to = display)]
             self,
-            move |_| display.set_shortcuts_inhibited(true)
+            move |_| {
+                display.set_shortcuts_inhibited(true);
+                display.set_clipboard_focus(true);
+            }
         ));
         focus.connect_leave(glib::clone!(
             #[weak(rename_to = display)]
@@ -434,6 +510,7 @@ impl HostelDisplay {
             move |_| {
                 display.release_all_keys();
                 display.set_shortcuts_inhibited(false);
+                display.set_clipboard_focus(false);
             }
         ));
         self.add_controller(focus);

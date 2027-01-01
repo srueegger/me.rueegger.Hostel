@@ -465,6 +465,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 name = "hostel"
 version = "51.0.0-alpha"
 dependencies = [
+ "futures-channel",
  "gettext-rs",
  "glib-build-tools",
  "gtk4",

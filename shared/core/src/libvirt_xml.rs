@@ -243,6 +243,10 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
         path_text(&env.spice_socket)
     );
     let _ = writeln!(x, "      <image compression='off'/>");
+    if !config.integrations.clipboard {
+        // The guest's agent also serves the resolution: refuse its clipboard.
+        let _ = writeln!(x, "      <clipboard copypaste='no'/>");
+    }
     let _ = writeln!(x, "    </graphics>");
     // virtio-gpu follows the window size through the SPICE agent; Windows
     // installs without virtio drivers and gets a standard VGA.
@@ -261,7 +265,11 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     );
 
     if !arm {
-        let _ = writeln!(x, "    <sound model='ich9'><audio id='1'/></sound>");
+        // Playback only: the guest gets no access to the microphone.
+        let _ = writeln!(
+            x,
+            "    <sound model='ich9'><codec type='output'/><audio id='1'/></sound>"
+        );
         let _ = writeln!(x, "    <audio id='1' type='spice'/>");
     }
 
@@ -434,6 +442,24 @@ mod tests {
         );
         config.network.mode = NetworkMode::None;
         assert!(!domain_xml(&config, &env()).contains("<interface"));
+    }
+
+    #[test]
+    fn clipboard_and_sound() {
+        let mut config = linux();
+        let xml = domain_xml(&config, &env());
+        assert!(!xml.contains("<clipboard"));
+        assert!(xml.contains("<sound model='ich9'><codec type='output'/><audio id='1'/></sound>"));
+        assert!(xml.contains("<audio id='1' type='spice'/>"));
+        // Switched off, the SPICE server refuses it; the agent stays for the
+        // resolution
+        config.integrations.clipboard = false;
+        let xml = domain_xml(&config, &env());
+        assert_well_formed(&xml);
+        assert!(xml.contains("<clipboard copypaste='no'/>"));
+        assert!(xml.contains("com.redhat.spice.0"));
+        config.integrations.auto_resize = false;
+        assert!(!domain_xml(&config, &env()).contains("com.redhat.spice.0"));
     }
 
     #[test]

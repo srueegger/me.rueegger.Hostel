@@ -46,6 +46,8 @@ fn main() -> glib::ExitCode {
     gio::resources_register_include!("hostel.gresource").expect("Failed to register resources");
 
     let args: Vec<String> = std::env::args().collect();
+    // Shown in the desktop's volume settings
+    gtk::glib::set_application_name("Hostel");
     HostelApplication::for_args(&args).run()
 }
 

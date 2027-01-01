@@ -12,6 +12,8 @@ use adw::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
+use hostel_core::config::Resolution;
+
 use crate::display::HostelDisplay;
 use crate::machines::Machine;
 use crate::machines::runtime::{self, State};
@@ -282,6 +284,12 @@ impl MachinePage {
             if let Ok(config) = config {
                 let socket = runtime::spice_socket(&config);
                 if socket.exists() {
+                    self.display
+                        .set_clipboard_shared(config.integrations.clipboard);
+                    self.display.set_auto_resize(
+                        config.integrations.auto_resize
+                            && config.display.resolution == Resolution::Auto,
+                    );
                     self.display.connect_unix(&socket.to_string_lossy());
                     self.connected.set(true);
                     self.display.grab_focus();

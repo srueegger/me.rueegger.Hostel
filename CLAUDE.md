@@ -112,6 +112,9 @@ builds on the Mac itself:
 - `linux/src/display/`: Hostel's own GTK 4 SPICE widget (`HostelDisplay`),
   keymap (GDK keycode → PC scan code), geometry. Results, design and known
   gaps: [shared/docs/display.md](shared/docs/display.md).
+- Clipboard (`display/clipboard.rs`): only the focused guest takes part. Its
+  tests use a `gdk::Clipboard` of their own, never the one of the display:
+  late X11 events of one test would disturb the next.
 - Developer option `hostel --prototype-vm <iso>` (own instance, untranslated
   on purpose) boots an ISO in a temporary `qemu:///session` domain.
 - Always use `gdk::Surface::scale()` (fractional) for device pixels, never

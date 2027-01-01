@@ -68,6 +68,8 @@ pub fn domain_xml(iso: &Path, spice_socket: &Path, kvm: bool) -> String {
     </graphics>
     <video><model type='virtio' heads='1'/></video>
     <channel type='spicevmc'><target type='virtio' name='com.redhat.spice.0'/></channel>
+    <sound model='ich9'><codec type='output'/><audio id='1'/></sound>
+    <audio id='1' type='spice'/>
   </devices>
 </domain>",
         iso = xml_escape(&iso.display().to_string()),
