@@ -158,6 +158,21 @@ builds on the Mac itself:
 - With a real guest: `share` in `scripts/guest-test.sh`; always also
   `share portal`, which is how folders from the file dialog arrive.
 
+## USB devices
+- `hostel_core::usb` (sysfs: which devices are offered, disks, udev rule),
+  `linux/src/usb/`: `portal.rs` (USB portal, UDisks), `mod.rs` (SPICE usbredir),
+  `dialog.rs`. Only in the Flatpak. Devices always come from the portal as open
+  files, never by path; spice-gtk is patched so that libusb does not search.
+- Keep the check for mounted drives before handing one over: taking a mounted
+  drive away from the computer loses data.
+- xdg-desktop-portal 1.21 crashes when two USB calls overlap: keep them one
+  at a time (`portal::usb`) and create no portal session.
+- No snapshot of a running machine that has a USB device: the restored guest
+  would go on with a device that is gone. A page whose machine has one stays
+  alive when the user leaves it (`parked_pages`).
+- Most devices are root-only until the user sets up the rule `usb::RULE`. It
+  must sort before `73-seat-late.rules`.
+
 ## Export and import
 - `hostel_core::transfer` packs, unpacks and checks `.hostel-export` files
   (format: config-format.md); `linux/src/machines/transfer.rs` flattens disks
@@ -200,7 +215,7 @@ builds on the Mac itself:
   without its GTK 3 widget. QEMU is patched to open images from document
   portals that cannot query locks (Ubuntu 26.10); the build checks it
   (`check-portal-locking.sh`). Permissions: `kvm`, `dri`, network, pulseaudio,
-  `/run/libvirt`;
+  `/run/libvirt`, `--usb=all` (portal), UDisks on the system bus;
   never `--device=all` or `--filesystem=host` (Flathub later).
 - All sources pinned with sha256, the build is offline (`cargo-sources.json`).
 - **No blanket `cargo update`**; update crates one by one and run

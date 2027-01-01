@@ -17,3 +17,4 @@ pub mod shared_folder;
 pub mod snapshots;
 pub mod system_check;
 pub mod transfer;
+pub mod usb;

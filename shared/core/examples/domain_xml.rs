@@ -21,6 +21,7 @@ fn main() {
         kvm: true,
         spice_socket: PathBuf::from("/run/user/1000/hostel/example.spice"),
         share_helper: Some(PathBuf::from("/app/libexec/hostel-share")),
+        usb_devices: true,
     };
     print!("{}", domain_xml(&config, &env));
 }

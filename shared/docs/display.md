@@ -98,7 +98,7 @@ MPL-2.0.
 | Windows: Auflösung folgt dem Fenster nicht | Windows läuft mit der VGA-Karte, die der Agent nicht umstellen kann. Nötig wäre eine andere Grafikkarte, sobald die Gast-Tools (mit Treiber) installiert sind. |
 | Relativer Mausmodus ohne Zeiger-Fang | GTK 4 bietet unter Wayland keine API zum Einfangen des Zeigers. Betrifft nur Gäste ohne USB-Tablet und ohne Agent (z. B. sehr alte Systeme). Hostel legt immer ein USB-Tablet an. | dokumentiert, keine Lösung in GTK 4 |
 | Ganzes Bild wird bei jeder Änderung kopiert | Im Leerlauf ohne Belang (0 % CPU), bei Videos im Gast spürbar | später: `gdk::MemoryTextureBuilder` mit `update-region`, oder dmabuf über GL-Scanout |
-| USB-Weiterleitung | noch nicht verbunden | Phase 6 |
+| USB-Weiterleitung | Verbunden (`linux/src/usb/`): Das Portal öffnet das Gerät, `spice-client-glib` erhält die offene Datei. Endet die Verbindung, gehört das Gerät wieder dem Computer. | erledigt |
 | Dateien in der Zwischenablage | nur Text und Bilder | geteilte Ordner |
 | Nur ein Monitor | | später |
 

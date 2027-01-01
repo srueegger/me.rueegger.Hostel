@@ -1,0 +1,16 @@
+A Flatpak has no /dev/bus/usb: the devices come from the USB portal as open
+files (allocate_device_for_file_descriptor). Without this option libusb does
+not even start there. Upstream does the same on Android.
+
+--- a/src/usb-backend.c
++++ b/src/usb-backend.c
+@@ -441,9 +441,7 @@
+     SpiceUsbBackend *be;
+     SPICE_DEBUG("%s >>", __FUNCTION__);
+     be = g_new0(SpiceUsbBackend, 1);
+-#ifdef __ANDROID__
+     libusb_set_option(NULL, LIBUSB_OPTION_NO_DEVICE_DISCOVERY);
+-#endif
+     rc = libusb_init(&be->libusb_context);
+     if (rc < 0) {
+         const char *desc = libusb_strerror(rc);

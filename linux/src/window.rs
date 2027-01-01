@@ -42,6 +42,9 @@ mod imp {
         pub states: RefCell<HashMap<String, State>>,
         /// The open machine page, if any.
         pub page: RefCell<Option<Rc<MachinePage>>>,
+        /// Pages the user left while their machine uses USB devices: these
+        /// depend on the connection of the page.
+        pub parked_pages: RefCell<Vec<Rc<MachinePage>>>,
     }
 
     #[glib::object_subclass]
@@ -97,7 +100,11 @@ mod imp {
                 obj,
                 move |_, page| {
                     if page.tag().as_deref() == Some("machine") {
-                        obj.imp().page.take();
+                        let page = obj.imp().page.take();
+                        obj.imp()
+                            .parked_pages
+                            .borrow_mut()
+                            .extend(page.filter(|page| page.uses_usb()));
                     }
                 }
             ));
@@ -254,7 +261,9 @@ impl HostelWindow {
         imp.machines_stack
             .set_visible_child_name(if machines.is_empty() { "empty" } else { "list" });
 
-        if let Some(page) = imp.page.borrow().as_ref() {
+        imp.parked_pages.borrow_mut().retain(|page| page.uses_usb());
+        let (page, parked) = (imp.page.borrow(), imp.parked_pages.borrow());
+        for page in page.iter().chain(parked.iter()) {
             let id = page.id();
             if let Some(machine) = machines.iter().find(|m| m.id == id) {
                 page.set_machine(machine.clone());
@@ -271,11 +280,18 @@ impl HostelWindow {
         if imp.navigation_view.find_page("machine").is_some() {
             imp.navigation_view.pop_to_tag("machines");
         }
+        let parked = {
+            let mut pages = imp.parked_pages.borrow_mut();
+            let index = pages.iter().position(|page| page.id() == id);
+            index.map(|index| pages.remove(index))
+        };
         let window = self.downgrade();
-        let page = MachinePage::new(machine, move |id, action| {
-            if let Some(window) = window.upgrade() {
-                window.machine_action(id, action);
-            }
+        let page = parked.unwrap_or_else(|| {
+            MachinePage::new(machine, move |id, action| {
+                if let Some(window) = window.upgrade() {
+                    window.machine_action(id, action);
+                }
+            })
         });
         let state = imp
             .states
@@ -286,6 +302,15 @@ impl HostelWindow {
         page.set_state(Some(state));
         imp.navigation_view.push(&page.page);
         imp.page.replace(Some(page));
+    }
+
+    /// Whether the machine has a USB device of this computer.
+    pub fn uses_usb(&self, id: &str) -> bool {
+        let imp = self.imp();
+        let (page, parked) = (imp.page.borrow(), imp.parked_pages.borrow());
+        page.iter()
+            .chain(parked.iter())
+            .any(|page| page.id() == id && page.uses_usb())
     }
 
     /// The names of all machines, to suggest a new one.

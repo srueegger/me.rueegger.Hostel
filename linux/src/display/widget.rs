@@ -186,11 +186,6 @@ impl HostelDisplay {
             self,
             move |_, channel| display.setup_channel(channel)
         ));
-        session.connect_disconnected(glib::clone!(
-            #[weak(rename_to = display)]
-            self,
-            move |_| display.emit_by_name::<()>("disconnected", &[])
-        ));
         // Plays the guest's sound; the session keeps the object.
         if spice::Audio::get(&session, None).is_none() {
             glib::g_warning!("hostel", "No sound: the audio output is not available");
@@ -199,15 +194,27 @@ impl HostelDisplay {
         self.imp().session.replace(Some(session));
     }
 
+    /// Hands USB devices to the guest; fails without a connection.
+    pub fn usb_manager(&self) -> Result<spice::UsbDeviceManager, glib::Error> {
+        match &*self.imp().session.borrow() {
+            Some(session) => spice::UsbDeviceManager::get(session),
+            None => Err(glib::Error::new(
+                gtk::gio::IOErrorEnum::NotConnected,
+                "not connected",
+            )),
+        }
+    }
+
     pub fn disconnect(&self) {
         let imp = self.imp();
+        // Without it, `watch_connection` knows that the end was intended.
+        imp.main.take();
         if let Some(session) = imp.session.take() {
             session.disconnect();
         }
         if let Some(clipboard) = imp.clipboard.take() {
             clipboard.close();
         }
-        imp.main.take();
         imp.inputs.take();
         imp.display.take();
         imp.cursor_channel.take();
@@ -244,6 +251,33 @@ impl HostelDisplay {
         })
     }
 
+    /// Reports the end of the connection. The session's own "disconnected"
+    /// waits until every channel object is gone, which may never happen
+    /// while one of them had a USB device.
+    fn watch_connection(&self, main: &spice::MainChannel) {
+        main.connect_channel_event(glib::clone!(
+            #[weak(rename_to = display)]
+            self,
+            move |main, event| {
+                use spice::ChannelEvent;
+                if matches!(
+                    event,
+                    ChannelEvent::None | ChannelEvent::Opened | ChannelEvent::Switching
+                ) || display.imp().main.borrow().as_ref() != Some(main)
+                {
+                    return;
+                }
+                display.imp().main.take();
+                // Not from within the channel's own signal
+                glib::idle_add_local_once(glib::clone!(
+                    #[weak]
+                    display,
+                    move || display.emit_by_name::<()>("disconnected", &[])
+                ));
+            }
+        ));
+    }
+
     fn setup_channel(&self, channel: &spice::Channel) {
         let imp = self.imp();
         if let Some(main) = channel.downcast_ref::<spice::MainChannel>() {
@@ -270,6 +304,7 @@ impl HostelDisplay {
                 self.share_clipboard(main);
             }
             imp.main.replace(Some(main.clone()));
+            self.watch_connection(main);
         } else if let Some(dpy) = channel.downcast_ref::<spice::DisplayChannel>() {
             // One screen for now; more monitors follow with the settings.
             if dpy.channel_id() != 0 {

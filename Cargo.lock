@@ -509,6 +509,7 @@ name = "hostel"
 version = "51.0.0-alpha"
 dependencies = [
  "futures-channel",
+ "futures-util",
  "gettext-rs",
  "glib-build-tools",
  "gtk4",

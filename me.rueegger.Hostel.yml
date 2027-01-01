@@ -17,6 +17,10 @@ finish-args:
   - --device=dri
   # Hardware acceleration for virtual machines
   - --device=kvm
+  # USB devices the user switches on for a machine; the portal asks every time
+  - --usb=all
+  # Tells whether this computer uses a USB drive, and unmounts it
+  - --system-talk-name=org.freedesktop.UDisks2
   # Guest networking (user-mode networking runs inside the sandbox)
   - --share=network
   # Guest sound
@@ -50,6 +54,23 @@ modules:
           stable-only: true
           url-template: https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v$version/spice-protocol-v$version.tar.gz
 
+  # Passes USB devices to virtual machines (QEMU and the SPICE client)
+  - name: usbredir
+    buildsystem: meson
+    config-opts:
+      - -Dtools=disabled
+      - -Dtests=disabled
+      - -Dfuzzing=disabled
+    sources:
+      - type: archive
+        url: https://www.spice-space.org/download/usbredir/usbredir-0.15.0.tar.xz
+        sha256: 6dc2a380277688a068191245dac2ab7063a552999d8ac3ad8e841c10ff050961
+        x-checker-data:
+          type: anitya
+          project-id: 16012
+          stable-only: true
+          url-template: https://www.spice-space.org/download/usbredir/usbredir-$version.tar.xz
+
   # QEMU runs the virtual machines (KVM, SPICE display, user-mode networking).
   # Its release tarball brings the UEFI firmware (edk2).
   - name: qemu
@@ -59,6 +80,7 @@ modules:
       - --enable-spice
       - --enable-spice-protocol
       - --enable-slirp
+      - --enable-usb-redir
       - --enable-fdt=system
       - --enable-attr
       - --enable-iconv
@@ -147,7 +169,7 @@ modules:
     config-opts:
       - -Dgtk=disabled
       - -Dwebdav=disabled
-      - -Dusbredir=disabled
+      - -Dusbredir=enabled
       - -Dsmartcard=disabled
       - -Dpolkit=disabled
       - -Dintrospection=disabled
@@ -162,6 +184,8 @@ modules:
           project-id: 11576
           stable-only: true
           url-template: https://www.spice-space.org/download/gtk/spice-gtk-$version.tar.xz
+      - type: patch
+        path: build-aux/flatpak/spice-gtk-usb-devices-from-portal.patch
     modules:
       # Build tool only (code generator)
       - name: python-pyparsing

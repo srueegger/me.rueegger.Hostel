@@ -5,6 +5,7 @@ linux/data/me.rueegger.Hostel.gschema.xml
 linux/data/ui/window.ui
 linux/data/ui/system_check_page.ui
 linux/src/application.rs
+linux/src/usb/dialog.rs
 linux/src/window.rs
 linux/src/machine_list.rs
 linux/src/machine_page.rs

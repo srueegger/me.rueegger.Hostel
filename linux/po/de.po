@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 15:12+0100\n"
+"POT-Creation-Date: 2027-01-01 18:22+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -79,13 +79,17 @@ msgid "Share a folder of the computer with the virtual machine"
 msgstr "Einen Ordner des Computers mit der virtuellen Maschine teilen"
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:29
+msgid "Use USB devices of the computer in the virtual machine"
+msgstr "USB-Geräte des Computers in der virtuellen Maschine verwenden"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:30
 msgid ""
 "Export a virtual machine into one file and import it on another computer"
 msgstr ""
 "Virtuelle Maschine in eine Datei exportieren und auf einem anderen Computer "
 "importieren"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:31
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:32
 msgid ""
 "A system check tells you whether your computer is ready for virtual machines "
 "and, if it is not, exactly what to do about it."
@@ -93,31 +97,31 @@ msgstr ""
 "Ein Systemcheck zeigt, ob Ihr Computer für virtuelle Maschinen bereit ist, "
 "und wenn nicht, was genau zu tun ist."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:45
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:46
 msgid "Fedora running in Hostel"
 msgstr "Fedora läuft in Hostel"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:50
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:51
 msgid "Windows 11 with the offer to install the guest tools"
 msgstr "Windows 11 mit dem Angebot, die Gast-Tools zu installieren"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:55
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:56
 msgid "Snapshots of a virtual machine"
 msgstr "Snapshots einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:60
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:61
 msgid "Settings of a virtual machine"
 msgstr "Einstellungen einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:65
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:66
 msgid "List of virtual machines"
 msgstr "Liste der virtuellen Maschinen"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:81
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
 msgid "First preview: the system check."
 msgstr "Erste Vorschau: der Systemcheck."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
 msgid ""
 "Checks processor virtualization, KVM, VirtualBox modules, the virtual "
 "machine service, sandbox permissions and free disk space"
@@ -125,14 +129,14 @@ msgstr ""
 "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für "
 "virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:85
 msgid ""
 "Shows advanced features: device passthrough (IOMMU) and nested virtualization"
 msgstr ""
 "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte "
 "Virtualisierung"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:85
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:86
 msgid "Explains every problem and offers a command to fix it"
 msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
 
@@ -205,7 +209,7 @@ msgstr "Virtuelle Maschine _erstellen"
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:530
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:555
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -237,47 +241,195 @@ msgstr "Basiert auf"
 msgid "What’s _New"
 msgstr "_Neuigkeiten"
 
-#: linux/src/window.rs:443
+#: linux/src/usb/dialog.rs:35
+msgid "Unknown Device"
+msgstr "Unbekanntes Gerät"
+
+#: linux/src/usb/dialog.rs:87
+msgid "USB Devices"
+msgstr "USB-Geräte"
+
+#: linux/src/usb/dialog.rs:159
+msgid "Not Supported by This System"
+msgstr "Von diesem System nicht unterstützt"
+
+#: linux/src/usb/dialog.rs:161
+msgid ""
+"USB devices need Flatpak 1.16 and a current version of xdg-desktop-portal."
+msgstr ""
+"USB-Geräte brauchen Flatpak 1.16 und eine aktuelle Version von xdg-desktop-"
+"portal."
+
+#: linux/src/usb/dialog.rs:186
+msgid "Connected Devices"
+msgstr "Angeschlossene Geräte"
+
+#: linux/src/usb/dialog.rs:187
+msgid "Built Into This Computer"
+msgstr "In diesem Computer eingebaut"
+
+#: linux/src/usb/dialog.rs:197
+msgid ""
+"A device that is switched on belongs to the virtual machine until you switch "
+"it off, the machine stops or you quit Hostel. Eject drives in the virtual "
+"machine before you switch them off."
+msgstr "Ein eingeschaltetes Gerät gehört der virtuellen Maschine, bis Sie es ausschalten, die Maschine anhält oder Sie Hostel beenden. Werfen Sie Laufwerke in der virtuellen Maschine aus, bevor Sie sie ausschalten."
+
+#: linux/src/usb/dialog.rs:201
+msgid "No devices found"
+msgstr "Keine Geräte gefunden"
+
+#: linux/src/usb/dialog.rs:234
+msgid "Locked by the system"
+msgstr "Vom System gesperrt"
+
+#: linux/src/usb/dialog.rs:311
 #, rust-format
-msgid "Could Not Start “{name}”"
-msgstr "«{name}» konnte nicht gestartet werden"
+msgid "This Computer Uses “{device}”"
+msgstr "Dieser Computer verwendet «{device}»"
 
-#: linux/src/window.rs:444
+#: linux/src/usb/dialog.rs:313
+msgid ""
+"Hostel unmounts the drive before the virtual machine gets it. Close open "
+"files on it first."
+msgstr ""
+"Hostel hängt das Laufwerk aus, bevor die virtuelle Maschine es erhält. "
+"Schliessen Sie zuerst geöffnete Dateien darauf."
+
+#: linux/src/usb/dialog.rs:315
+msgid "_Unmount and Use"
+msgstr "_Aushängen und verwenden"
+
+#: linux/src/usb/dialog.rs:319
 #, rust-format
-msgid "Could Not Shut Down “{name}”"
-msgstr "«{name}» konnte nicht heruntergefahren werden"
+msgid "Is “{device}” Unmounted?"
+msgstr "Ist «{device}» ausgehängt?"
 
-#: linux/src/window.rs:445
+#: linux/src/usb/dialog.rs:321
+msgid ""
+"Hostel cannot tell whether this computer uses the drive. If it does, data "
+"can be lost. Unmount it in the file manager first."
+msgstr ""
+"Hostel kann nicht erkennen, ob dieser Computer das Laufwerk verwendet. Falls "
+"ja, können Daten verloren gehen. Hängen Sie es zuerst in der Dateiverwaltung "
+"aus."
+
+#: linux/src/usb/dialog.rs:323
+msgid "_Use"
+msgstr "_Verwenden"
+
+#: linux/src/usb/dialog.rs:330 linux/src/window.rs:520
+#: linux/src/snapshots.rs:73 linux/src/snapshots.rs:351
+#: linux/src/snapshots.rs:385 linux/src/transfer.rs:94
+#: linux/src/transfer.rs:181
+msgid "_Cancel"
+msgstr "_Abbrechen"
+
+#: linux/src/usb/dialog.rs:337
 #, rust-format
-msgid "Could Not Switch Off “{name}”"
-msgstr "«{name}» konnte nicht ausgeschaltet werden"
+msgid "“{device}” Cannot Be Used in the Virtual Machine"
+msgstr "«{device}» kann in der virtuellen Maschine nicht verwendet werden"
 
-#: linux/src/window.rs:446
+#: linux/src/usb/dialog.rs:342 linux/src/window.rs:486 linux/src/window.rs:505
+#: linux/src/snapshots.rs:448 linux/src/transfer.rs:51
+msgid "_Close"
+msgstr "_Schliessen"
+
+#: linux/src/usb/dialog.rs:350
+msgid ""
+"This computer uses the drive, for example as an encrypted or a system drive. "
+"Lock or eject it first."
+msgstr ""
+"Dieser Computer verwendet das Laufwerk, zum Beispiel als verschlüsseltes "
+"Laufwerk oder als Systemlaufwerk. Sperren Sie es oder werfen Sie es zuerst "
+"aus."
+
+#: linux/src/usb/dialog.rs:353
+msgid ""
+"Switch the virtual machine off and start it again. It was started before it "
+"could use USB devices."
+msgstr ""
+"Schalten Sie die virtuelle Maschine aus und starten Sie sie neu. Sie wurde "
+"gestartet, bevor sie USB-Geräte verwenden konnte."
+
+#: linux/src/usb/dialog.rs:356
 #, rust-format
-msgid "Could Not Pause “{name}”"
-msgstr "«{name}» konnte nicht pausiert werden"
+msgid "A virtual machine can use {number} USB devices at the same time."
+msgstr ""
+"Eine virtuelle Maschine kann {number} USB-Geräte gleichzeitig verwenden."
 
-#: linux/src/window.rs:447
-#, rust-format
-msgid "Could Not Resume “{name}”"
-msgstr "«{name}» konnte nicht fortgesetzt werden"
-
-#: linux/src/window.rs:448
-msgid "Could Not Insert the CD With the Guest Tools"
-msgstr "CD mit den Gast-Tools konnte nicht eingelegt werden"
-
-#: linux/src/window.rs:458 linux/src/window.rs:472 linux/src/snapshots.rs:424
-#: linux/src/transfer.rs:42
+#: linux/src/usb/dialog.rs:359 linux/src/window.rs:483 linux/src/window.rs:497
+#: linux/src/snapshots.rs:436 linux/src/transfer.rs:42
 #, rust-format
 msgid "Details: {details}"
 msgstr "Details: {details}"
 
-#: linux/src/window.rs:461 linux/src/window.rs:480 linux/src/snapshots.rs:436
-#: linux/src/transfer.rs:51
-msgid "_Close"
-msgstr "_Schliessen"
+#: linux/src/usb/dialog.rs:366
+msgid "Unlock USB Devices"
+msgstr "USB-Geräte freigeben"
+
+#: linux/src/usb/dialog.rs:368
+msgid ""
+"Linux reserves most USB devices for the administrator. Enter this command "
+"once in a terminal of this computer to unlock them."
+msgstr ""
+"Linux behält die meisten USB-Geräte der Systemverwaltung vor. Geben Sie "
+"diesen Befehl einmal in einem Terminal dieses Computers ein, um sie "
+"freizugeben."
+
+#: linux/src/usb/dialog.rs:372
+msgid "All Your Apps Get Access"
+msgstr "Alle Ihre Programme erhalten Zugriff"
+
+#: linux/src/usb/dialog.rs:374
+msgid ""
+"The command adds a system rule. Afterwards, every app you run outside a "
+"sandbox can use USB devices directly, not only Hostel. Keyboards and mice "
+"stay protected."
+msgstr ""
+"Der Befehl legt eine Systemregel an. Danach kann jedes Programm, das Sie "
+"ausserhalb einer Sandbox ausführen, USB-Geräte direkt verwenden, nicht nur "
+"Hostel. Tastaturen und Mäuse bleiben geschützt."
+
+#: linux/src/usb/dialog.rs:379 linux/src/usb/dialog.rs:388
+#: linux/src/shared_folder.rs:201
+msgid "_Copy Command"
+msgstr "Befehl _kopieren"
+
+#: linux/src/usb/dialog.rs:385 linux/src/shared_folder.rs:208
+msgid "Copied"
+msgstr "Kopiert"
+
+#: linux/src/window.rs:468
+#, rust-format
+msgid "Could Not Start “{name}”"
+msgstr "«{name}» konnte nicht gestartet werden"
 
 #: linux/src/window.rs:469
+#, rust-format
+msgid "Could Not Shut Down “{name}”"
+msgstr "«{name}» konnte nicht heruntergefahren werden"
+
+#: linux/src/window.rs:470
+#, rust-format
+msgid "Could Not Switch Off “{name}”"
+msgstr "«{name}» konnte nicht ausgeschaltet werden"
+
+#: linux/src/window.rs:471
+#, rust-format
+msgid "Could Not Pause “{name}”"
+msgstr "«{name}» konnte nicht pausiert werden"
+
+#: linux/src/window.rs:472
+#, rust-format
+msgid "Could Not Resume “{name}”"
+msgstr "«{name}» konnte nicht fortgesetzt werden"
+
+#: linux/src/window.rs:473
+msgid "Could Not Insert the CD With the Guest Tools"
+msgstr "CD mit den Gast-Tools konnte nicht eingelegt werden"
+
+#: linux/src/window.rs:494
 msgid ""
 "The change takes effect when you switch the virtual machine off and start it "
 "again. Until then, a folder that was shared stays shared."
@@ -285,16 +437,16 @@ msgstr ""
 "Die Änderung wirkt, sobald Sie die virtuelle Maschine ausschalten und neu "
 "starten. Bis dahin bleibt ein bereits geteilter Ordner geteilt."
 
-#: linux/src/window.rs:477
+#: linux/src/window.rs:502
 msgid "The Shared Folder Could Not Be Changed Now"
 msgstr "Der geteilte Ordner lässt sich gerade nicht ändern"
 
-#: linux/src/window.rs:487 linux/src/snapshots.rs:365
+#: linux/src/window.rs:512 linux/src/snapshots.rs:377
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "«{name}» löschen?"
 
-#: linux/src/window.rs:491
+#: linux/src/window.rs:516
 msgid ""
 "The virtual machine and its disks are moved to the trash. You can restore "
 "them from there."
@@ -302,36 +454,30 @@ msgstr ""
 "Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
 "verschoben. Von dort können Sie sie wiederherstellen."
 
-#: linux/src/window.rs:495 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
-#: linux/src/snapshots.rs:373 linux/src/transfer.rs:94
-#: linux/src/transfer.rs:181
-msgid "_Cancel"
-msgstr "_Abbrechen"
-
-#: linux/src/window.rs:496 linux/src/snapshots.rs:374
+#: linux/src/window.rs:521 linux/src/snapshots.rs:386
 msgid "_Delete"
 msgstr "_Löschen"
 
-#: linux/src/window.rs:513 linux/src/new_machine.rs:405
-#: linux/src/settings.rs:346 linux/src/settings.rs:388
-#: linux/src/snapshots.rs:243 linux/src/snapshots.rs:410
+#: linux/src/window.rs:538 linux/src/new_machine.rs:405
+#: linux/src/settings.rs:346 linux/src/settings.rs:389
+#: linux/src/snapshots.rs:243 linux/src/snapshots.rs:422
 #: linux/src/transfer.rs:75
 msgid "The operation failed unexpectedly."
 msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
 
-#: linux/src/window.rs:531
+#: linux/src/window.rs:556
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:532
+#: linux/src/window.rs:557
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:533
+#: linux/src/window.rs:558
 msgid "Quit"
 msgstr "Beenden"
 
-#: linux/src/window.rs:553
+#: linux/src/window.rs:578
 msgid ""
 "The shared folder was not found. The virtual machine started without it."
 msgstr ""
@@ -445,68 +591,72 @@ msgstr "Ein Netzwerk mit Brücke benötigt den Namen der Brücke."
 msgid "The network address (MAC) is invalid."
 msgstr "Die Netzwerkadresse (MAC) ist ungültig."
 
-#: linux/src/machine_page.rs:42
+#: linux/src/machine_page.rs:43
 msgid "Running"
 msgstr "Läuft"
 
-#: linux/src/machine_page.rs:43
+#: linux/src/machine_page.rs:44
 msgid "Paused"
 msgstr "Pausiert"
 
-#: linux/src/machine_page.rs:44
+#: linux/src/machine_page.rs:45
 msgid "Stopped"
 msgstr "Ausgeschaltet"
 
-#: linux/src/machine_page.rs:45 linux/src/system_check/texts.rs:290
+#: linux/src/machine_page.rs:46 linux/src/system_check/texts.rs:290
 #: linux/src/system_check/texts.rs:347
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
-#: linux/src/machine_page.rs:74
+#: linux/src/machine_page.rs:76
 msgid "Shut Down"
 msgstr "Herunterfahren"
 
-#: linux/src/machine_page.rs:78 linux/src/machine_page.rs:286
+#: linux/src/machine_page.rs:80 linux/src/machine_page.rs:306
 msgid "Pause"
 msgstr "Pausieren"
 
-#: linux/src/machine_page.rs:83
+#: linux/src/machine_page.rs:85
 msgid "_Settings"
 msgstr "_Einstellungen"
 
-#: linux/src/machine_page.rs:84
+#: linux/src/machine_page.rs:86
 msgid "S_napshots"
 msgstr "S_napshots"
 
-#: linux/src/machine_page.rs:86
+#: linux/src/machine_page.rs:88
 msgid "Install Guest _Tools"
 msgstr "Gast-_Tools installieren"
 
-#: linux/src/machine_page.rs:91 linux/src/transfer.rs:182
+#: linux/src/machine_page.rs:91
+msgid "_USB Devices"
+msgstr "_USB-Geräte"
+
+#: linux/src/machine_page.rs:94 linux/src/transfer.rs:182
 msgid "_Export…"
 msgstr "_Exportieren …"
 
-#: linux/src/machine_page.rs:92
+#: linux/src/machine_page.rs:95
 msgid "_Force Off"
 msgstr "Sofort _ausschalten"
 
-#: linux/src/machine_page.rs:93
+#: linux/src/machine_page.rs:96
 msgid "_Delete…"
 msgstr "_Löschen …"
 
-#: linux/src/machine_page.rs:97
+#: linux/src/machine_page.rs:100
 msgid "Machine Menu"
 msgstr "Menü der Maschine"
 
-#: linux/src/machine_page.rs:105
+#: linux/src/machine_page.rs:108
 msgid "_Start"
 msgstr "_Starten"
 
-#: linux/src/machine_page.rs:127
+#: linux/src/machine_page.rs:130
 msgid "Close"
 msgstr "Schliessen"
 
-#: linux/src/machine_page.rs:257 linux/src/transfer.rs:487
+#: linux/src/machine_page.rs:277 linux/src/transfer.rs:487
 msgid ""
 "This virtual machine was made for another processor architecture and cannot "
 "run on this computer."
@@ -514,11 +664,11 @@ msgstr ""
 "Diese virtuelle Maschine wurde für eine andere Prozessorarchitektur erstellt "
 "und kann auf diesem Computer nicht laufen."
 
-#: linux/src/machine_page.rs:282
+#: linux/src/machine_page.rs:302
 msgid "Resume"
 msgstr "Fortsetzen"
 
-#: linux/src/machine_page.rs:334
+#: linux/src/machine_page.rs:363
 msgid "The guest tools are already running."
 msgstr "Die Gast-Tools laufen bereits."
 
@@ -639,7 +789,9 @@ msgstr ""
 
 #: linux/src/guest_tools.rs:47
 msgid "In the virtual machine, open the CD “Hostel Tools” and start “install”."
-msgstr "Öffnen Sie in der virtuellen Maschine die CD «Hostel Tools» und starten Sie «install»."
+msgstr ""
+"Öffnen Sie in der virtuellen Maschine die CD «Hostel Tools» und starten Sie "
+"«install»."
 
 #: linux/src/guest_tools.rs:50
 #, rust-format
@@ -851,14 +1003,6 @@ msgstr ""
 "danach unter /mnt/hostel und erscheint in der Seitenleiste der "
 "Dateiverwaltung."
 
-#: linux/src/shared_folder.rs:201
-msgid "_Copy Command"
-msgstr "Befehl _kopieren"
-
-#: linux/src/shared_folder.rs:208
-msgid "Copied"
-msgstr "Kopiert"
-
 #: linux/src/shared_folder.rs:213
 msgid ""
 "Install the guest tools from the machine menu once. The folder then appears "
@@ -947,20 +1091,33 @@ msgstr "Wiederherstellen"
 msgid "Delete"
 msgstr "Löschen"
 
-#: linux/src/snapshots.rs:320
+#: linux/src/snapshots.rs:319
+msgid "A USB Device Is in Use"
+msgstr "Ein USB-Gerät wird verwendet"
+
+#: linux/src/snapshots.rs:321
+msgid ""
+"Eject the USB devices in the virtual machine, then switch them off under "
+"“USB Devices”. After the snapshot you can use them again."
+msgstr ""
+"Werfen Sie die USB-Geräte in der virtuellen Maschine aus und schalten Sie "
+"sie danach unter «USB-Geräte» aus. Nach dem Snapshot können Sie sie wieder "
+"verwenden."
+
+#: linux/src/snapshots.rs:332
 msgid "Taking snapshot…"
 msgstr "Snapshot wird aufgenommen …"
 
-#: linux/src/snapshots.rs:321
+#: linux/src/snapshots.rs:333
 msgid "Could Not Take the Snapshot"
 msgstr "Snapshot konnte nicht aufgenommen werden"
 
-#: linux/src/snapshots.rs:331
+#: linux/src/snapshots.rs:343
 #, rust-format
 msgid "Restore “{name}”?"
 msgstr "«{name}» wiederherstellen?"
 
-#: linux/src/snapshots.rs:335
+#: linux/src/snapshots.rs:347
 msgid ""
 "The virtual machine returns to this snapshot, including its settings. "
 "Everything that changed since the last snapshot is lost. Take a snapshot "
@@ -970,19 +1127,19 @@ msgstr ""
 "Einstellungen. Alles, was sich seit dem letzten Snapshot geändert hat, geht "
 "verloren. Nehmen Sie zuerst einen Snapshot auf, um es zu behalten."
 
-#: linux/src/snapshots.rs:340
+#: linux/src/snapshots.rs:352
 msgid "_Restore"
 msgstr "_Wiederherstellen"
 
-#: linux/src/snapshots.rs:349
+#: linux/src/snapshots.rs:361
 msgid "Restoring snapshot…"
 msgstr "Snapshot wird wiederhergestellt …"
 
-#: linux/src/snapshots.rs:350
+#: linux/src/snapshots.rs:362
 msgid "Could Not Restore the Snapshot"
 msgstr "Snapshot konnte nicht wiederhergestellt werden"
 
-#: linux/src/snapshots.rs:369
+#: linux/src/snapshots.rs:381
 msgid ""
 "You can no longer return to this snapshot. The virtual machine and the other "
 "snapshots stay as they are."
@@ -990,19 +1147,19 @@ msgstr ""
 "Sie können danach nicht mehr zu diesem Snapshot zurückkehren. Die virtuelle "
 "Maschine und die anderen Snapshots bleiben, wie sie sind."
 
-#: linux/src/snapshots.rs:383
+#: linux/src/snapshots.rs:395
 msgid "Deleting snapshot…"
 msgstr "Snapshot wird gelöscht …"
 
-#: linux/src/snapshots.rs:384
+#: linux/src/snapshots.rs:396
 msgid "Could Not Delete the Snapshot"
 msgstr "Snapshot konnte nicht gelöscht werden"
 
-#: linux/src/snapshots.rs:416
+#: linux/src/snapshots.rs:428
 msgid "Restored Without the Running State"
 msgstr "Ohne laufenden Zustand wiederhergestellt"
 
-#: linux/src/snapshots.rs:418
+#: linux/src/snapshots.rs:430
 #, rust-format
 msgid ""
 "The disks are restored, but the saved memory could not be loaded. Start the "

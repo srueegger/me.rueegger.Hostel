@@ -187,6 +187,7 @@ fn prepare(config: &MachineConfig, package: &Path) -> Result<Environment, String
         kvm: Path::new("/dev/kvm").exists(),
         spice_socket: socket,
         share_helper: share_helper(config),
+        usb_devices: crate::usb::available(config),
     })
 }
 

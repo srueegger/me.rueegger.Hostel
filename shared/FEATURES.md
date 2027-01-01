@@ -54,4 +54,4 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Gast-Tools anbieten | 🟢 Popup, wenn ein installiertes System ohne SPICE-Agent läuft, und Menüeintrag; Windows (x86_64): CD aus dem Flatpak, Linux: Befehl der Distribution; pro VM abschaltbar | ❓ | – |
 | Geteilter Ordner | 🟢 virtiofs, im laufenden Betrieb schaltbar, auf Wunsch nur lesen; mit Landlock auf den Ordner beschränkt; nicht mit dem Systemdienst | ✅ `VZVirtioFileSystemDeviceConfiguration` | Linux: einmaliger Befehl; Windows: WinFsp und virtio-win (Gast-Tools-CD) |
 | Auflösung automatisch anpassen | 🟢 SPICE-Agent, in Gerätepixeln (fraktionale Skalierung); pro VM abschaltbar | ✅ `automaticallyReconfiguresDisplay` (macOS 14+) | `spice-vdagent` (Linux-Gäste) |
-| USB-Weiterleitung | ⚠️ SPICE usbredir, braucht `--device=usb` | ❌ | – |
+| USB-Weiterleitung | ✅ SPICE usbredir, Gerät über das USB-Portal (`--usb=all`, Flatpak 1.16); braucht einmalig eine Systemregel | ❌ | – |

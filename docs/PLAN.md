@@ -253,7 +253,7 @@ Entschieden (D12): Variante C (Hybrid). Die Abwägung bleibt zur Nachvollziehbar
 | | A: alles mitbringen (wie Boxes) | B: nur Host-libvirt (wie virt-manager) | C: Hybrid |
 |---|---|---|---|
 | Einrichtung | keine | libvirt auf dem Host nötig, Gruppen | keine für session, Host für system |
-| Rechte | `--device=kvm`, `dri`, (`usb`) | `--filesystem=/run/libvirt`, `xdg-run/libvirt`, `dri` | beides |
+| Rechte | `--device=kvm`, `dri`, `--usb=all` (Portal) | `--filesystem=/run/libvirt`, `xdg-run/libvirt`, `dri` | beides |
 | Grösse | ~300–500 MB, langer CI-Build | ~30–60 MB | gross (oder per Extension aufteilbar) |
 | Netzwerk | nur User-Mode (passt/slirp) | alles, inkl. Bridge | session: User-Mode, system: alles |
 | virtiofs, TPM, UEFI | selbst mitbringen (virtiofsd, swtpm, edk2) | vom Host | session: mitbringen, system: Host |
@@ -265,13 +265,13 @@ Entschieden (D12): Variante C (Hybrid). Die Abwägung bleibt zur Nachvollziehbar
 läuft ohne Einrichtung auf `qemu:///session` im Sandbox, so wie Boxes, aber aktuell und mit UEFI,
 Secure Boot und TPM. Zusätzlich erhält sie `--filesystem=/run/libvirt`, um optional mit dem
 `qemu:///system` des Hosts zu sprechen, für Bridge-Netzwerk und VMs, die weiterlaufen sollen.
-Die Rechte bleiben eng (`kvm`, `dri`, `usb`, kein `host`, kein `device=all`), und der Systemcheck erklärt beide Wege.
+Die Rechte bleiben eng (`kvm`, `dri`, USB nur über das Portal, kein `host`, kein `device=all`), und der Systemcheck erklärt beide Wege.
 Den mitgebrachten QEMU-Teil später in eine eigene Extension auszulagern, ist möglich, aber für 51.0
 nicht nötig.
 
 Offene Prüfpunkte zu C:
 - virtiofs in der Session im Sandbox (unprivilegierter virtiofsd)
-- USB-Weiterleitung über SPICE usbredir mit `--device=usb`
+- USB-Weiterleitung über SPICE usbredir, Geräte über das USB-Portal (`--usb=all`)
 - Pfade zu Disk-Images, die der Host-Daemon im system-Modus lesen kann (Sandbox-Pfade sind dort unsichtbar)
 
 ### E2 – Gemeinsamer Rust-Kern über UniFFI

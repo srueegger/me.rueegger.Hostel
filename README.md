@@ -13,7 +13,7 @@ Hostel is a native app on two platforms:
 ![Fedora running in Hostel](docs/screenshots/en/fedora.png)
 
 > **Status: early preview (51.alpha).** The Linux app creates, configures
-> and runs virtual machines. USB devices follow.
+> and runs virtual machines. It can also use the USB devices of the computer.
 > See [docs/PLAN.md](docs/PLAN.md) and the
 > [feature matrix](shared/FEATURES.md).
 

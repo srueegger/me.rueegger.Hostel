@@ -19,6 +19,7 @@ use crate::display::HostelDisplay;
 use crate::guest_tools::{self, Answer};
 use crate::machines::Machine;
 use crate::machines::runtime::{self, State};
+use crate::usb::{self, Redirection};
 
 /// What the page asks the window to do.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -53,6 +54,7 @@ pub struct MachinePage {
     stack: gtk::Stack,
     stopped: adw::StatusPage,
     display: HostelDisplay,
+    usb: Rc<Redirection>,
     /// What to do in the guest to install its tools.
     guide: adw::Banner,
     pause_button: gtk::Button,
@@ -86,6 +88,7 @@ impl MachinePage {
             Some(&gettext("Install Guest _Tools")),
             Some("machine.install-tools"),
         );
+        section.append(Some(&gettext("_USB Devices")), Some("machine.usb"));
         menu.append_section(None, &section);
         let section = gio::Menu::new();
         section.append(Some(&gettext("_Export…")), Some("machine.export"));
@@ -145,6 +148,7 @@ impl MachinePage {
             title,
             stack,
             stopped,
+            usb: Redirection::new(&display),
             display,
             guide,
             pause_button,
@@ -178,6 +182,16 @@ impl MachinePage {
             this.actions.add_action(&entry);
         }
         {
+            let entry = gio::SimpleAction::new("usb", None);
+            let weak = Rc::downgrade(&this);
+            entry.connect_activate(move |_, _| {
+                if let Some(this) = weak.upgrade() {
+                    usb::present(&this.page, &this.usb);
+                }
+            });
+            this.actions.add_action(&entry);
+        }
+        {
             let send = send.clone();
             start_button.connect_clicked(move |_| send(Action::Start));
         }
@@ -206,6 +220,7 @@ impl MachinePage {
             this.display.connect_disconnected(move |_| {
                 if let Some(this) = weak.upgrade() {
                     this.connected.set(false);
+                    this.usb.clear();
                     let weak = Rc::downgrade(&this);
                     glib::timeout_add_local_once(Duration::from_secs(1), move || {
                         if let Some(this) = weak.upgrade() {
@@ -237,6 +252,11 @@ impl MachinePage {
 
     pub fn id(&self) -> String {
         self.machine.borrow().id.clone()
+    }
+
+    /// Whether the machine has a USB device of this computer.
+    pub fn uses_usb(&self) -> bool {
+        self.usb.is_in_use()
     }
 
     /// The machine changed (e.g. its settings were saved).
@@ -307,6 +327,15 @@ impl MachinePage {
             let machine = self.machine.borrow();
             let config = machine.config.as_ref();
             action.set_enabled(running && config.is_ok_and(guest_tools::available));
+        }
+        if let Some(action) = self
+            .actions
+            .lookup_action("usb")
+            .and_downcast::<gio::SimpleAction>()
+        {
+            let machine = self.machine.borrow();
+            let config = machine.config.as_ref();
+            action.set_enabled(running && config.is_ok_and(usb::available));
         }
         // These need a stopped machine, and exporting one that can be read.
         for (name, possible) in [
@@ -387,6 +416,7 @@ impl MachinePage {
         let running = matches!(self.state.get(), Some(State::Running | State::Paused));
         if !running {
             if self.connected.replace(false) {
+                self.usb.clear();
                 self.display.disconnect();
             }
             self.stack.set_visible_child_name("stopped");

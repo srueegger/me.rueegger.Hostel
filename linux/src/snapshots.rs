@@ -311,6 +311,18 @@ impl SnapshotsDialog {
     }
 
     fn ask_name(self: &Rc<Self>) {
+        // The guest would find a device that is long gone when it returns to
+        // the snapshot, and could damage the files on it.
+        let window = self.window.upgrade();
+        if window.is_some_and(|window| window.uses_usb(&self.machine.id)) {
+            self.show_error(
+                &gettext("A USB Device Is in Use"),
+                &gettext(
+                    "Eject the USB devices in the virtual machine, then switch them off under “USB Devices”. After the snapshot you can use them again.",
+                ),
+            );
+            return;
+        }
         let (dialog, name) = name_dialog(&suggested_name(&self.snapshots.borrow()));
         let this = self.clone();
         dialog.connect_response(Some("take"), move |_, _| {

@@ -36,6 +36,8 @@ pub struct Environment {
     pub spice_socket: PathBuf,
     /// The program `hostel-share`, if folders can be shared here.
     pub share_helper: Option<PathBuf>,
+    /// Whether QEMU can take USB devices of the computer over SPICE.
+    pub usb_devices: bool,
 }
 
 pub(crate) fn escape(text: &str) -> String {
@@ -314,7 +316,15 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
         let _ = writeln!(x, "    <controller type='scsi' model='virtio-scsi'/>");
     }
 
-    let _ = writeln!(x, "    <controller type='usb' model='qemu-xhci'/>");
+    let _ = writeln!(
+        x,
+        "    <controller type='usb' model='qemu-xhci' ports='15'/>"
+    );
+    if env.usb_devices {
+        for _ in 0..crate::usb::MAX_DEVICES {
+            let _ = writeln!(x, "    <redirdev bus='usb' type='spicevmc'/>");
+        }
+    }
     // Absolute pointer: the pointer follows the host's without capturing.
     let _ = writeln!(x, "    <input type='tablet' bus='usb'/>");
     let _ = writeln!(x, "    <input type='keyboard' bus='usb'/>");
@@ -439,6 +449,7 @@ mod tests {
             kvm: true,
             spice_socket: PathBuf::from("/run/user/1000/hostel/6f1c.spice"),
             share_helper: None,
+            usb_devices: false,
         }
     }
 
@@ -540,6 +551,16 @@ mod tests {
         let xml = domain_xml(&config, &env);
         assert!(crate::shared_folder::find_device(&xml).is_none());
         assert!(crate::shared_folder::can_attach(&xml));
+    }
+
+    #[test]
+    fn usb_devices() {
+        let mut env = env();
+        assert!(!domain_xml(&linux(), &env).contains("redirdev"));
+        env.usb_devices = true;
+        let xml = domain_xml(&linux(), &env);
+        assert_well_formed(&xml);
+        assert_eq!(xml.matches("<redirdev").count(), crate::usb::MAX_DEVICES);
     }
 
     #[test]
