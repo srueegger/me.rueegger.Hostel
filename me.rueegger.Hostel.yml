@@ -106,9 +106,12 @@ modules:
       - name: slirp
         buildsystem: meson
         sources:
-          - type: archive
-            url: https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.1.tar.gz
-            sha256: 9aef0c439abb5126f935ffec56be7da45a3dec7b8ba4a163d7ede74749f97d56
+          # Git instead of GitLab's archive: that is generated, and its
+          # checksum changed while the content stayed the same.
+          - type: git
+            url: https://gitlab.freedesktop.org/slirp/libslirp.git
+            tag: v4.9.1
+            commit: 9c744e1e52aa0d9646ed91d789d588696292c21e
       - name: spice-server
         buildsystem: autotools
         config-opts:
