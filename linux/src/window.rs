@@ -63,6 +63,9 @@ mod imp {
             klass.install_action("win.new-machine", None, |window, _, _| {
                 crate::new_machine::present(window);
             });
+            klass.install_action("win.import", None, |window, _, _| {
+                crate::transfer::choose_import(window);
+            });
         }
 
         fn instance_init(obj: &glib::subclass::InitializingObject<Self>) {
@@ -285,6 +288,16 @@ impl HostelWindow {
         imp.page.replace(Some(page));
     }
 
+    /// The names of all machines, to suggest a new one.
+    pub fn machine_names(&self) -> Vec<String> {
+        self.imp()
+            .machines
+            .borrow()
+            .iter()
+            .map(Machine::name)
+            .collect()
+    }
+
     fn machine(&self, id: &str) -> Option<Machine> {
         self.imp()
             .machines
@@ -315,6 +328,10 @@ impl HostelWindow {
                 self.decline_tools(machine);
                 return;
             }
+            Action::Export => {
+                crate::transfer::present_export(self, machine);
+                return;
+            }
             Action::Delete => {
                 self.confirm_delete(machine);
                 return;
@@ -340,6 +357,7 @@ impl HostelWindow {
                     | Action::Snapshots
                     | Action::InstallTools
                     | Action::DeclineTools
+                    | Action::Export
                     | Action::Delete => Ok(()),
                 })
                 .await
@@ -419,9 +437,11 @@ impl HostelWindow {
             Action::Pause => fill(gettext("Could Not Pause “{name}”"), &[("name", name)]),
             Action::Resume => fill(gettext("Could Not Resume “{name}”"), &[("name", name)]),
             Action::InstallTools => gettext("Could Not Insert the CD With the Guest Tools"),
-            Action::Settings | Action::Snapshots | Action::DeclineTools | Action::Delete => {
-                name.to_string()
-            }
+            Action::Settings
+            | Action::Snapshots
+            | Action::DeclineTools
+            | Action::Export
+            | Action::Delete => name.to_string(),
         };
         let body = format!(
             "{}\n\n{}",

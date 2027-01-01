@@ -337,6 +337,17 @@ fn carry_out(
     remove_folder(&core::folder(package, &cleanup.id))
 }
 
+/// For tests of other modules: no libvirt needed.
+#[cfg(test)]
+pub(super) fn take_stopped(package: &Path, name: &str) -> Result<(), String> {
+    take_with(package, name, |_, _, _| Ok(()), false)
+}
+
+#[cfg(test)]
+pub(super) fn restore_stopped(package: &Path, id: &str) -> Result<(), String> {
+    restore_files(package, id).map(|_| ())
+}
+
 #[cfg(test)]
 mod tests {
     use hostel_core::config::Architecture;

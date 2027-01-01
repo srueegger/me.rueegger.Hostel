@@ -12,7 +12,9 @@ use std::path::Path;
 use hostel_core::config::{MachineConfig, validate};
 use hostel_core::libvirt_xml::domain_name;
 
-use super::{runtime, snapshots};
+use hostel_core::transfer::{self as core, EXTENSION, Progress};
+
+use super::{runtime, snapshots, transfer};
 
 /// The configuration the assistant suggests for `image`.
 fn suggested(image: &Path) -> MachineConfig {
@@ -110,6 +112,29 @@ pub fn restore_newest(package: &Path) -> u8 {
         let newest = all.last().ok_or("There is no snapshot")?;
         snapshots::restore(package, &newest.id).map(|restored| format!("restored: {restored:?}"))
     }))
+}
+
+/// `--test-export`
+pub fn export(package: &Path) -> u8 {
+    let target = package.with_extension(EXTENSION);
+    report(
+        transfer::export(package, true, &target, &Progress::default())
+            .map(|()| format!("exported: {}", target.display()))
+            .map_err(|e| e.to_string()),
+    )
+}
+
+/// `--test-import`: with a library of its own in the current folder.
+pub fn import(file: &Path) -> u8 {
+    let result = std::env::current_dir()
+        .map_err(|e| e.to_string())
+        .and_then(|folder| {
+            let name = core::summary(file).map_err(|e| e.to_string())?.config.name;
+            let data = folder.join("library");
+            transfer::import_in(file, &name, &folder, &data, &Progress::default())
+                .map_err(|e| e.to_string())
+        });
+    report(result.map(|id| format!("imported: {id}")))
 }
 
 #[cfg(test)]

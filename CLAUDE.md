@@ -137,6 +137,18 @@ builds on the Mac itself:
   installer; the debug build has none. With a real guest: `tools` in
   `scripts/guest-test.sh`.
 
+## Export and import
+- `hostel_core::transfer` packs, unpacks and checks `.hostel-export` files
+  (format: config-format.md); `linux/src/machines/transfer.rs` flattens disks
+  with qemu-img and adds the machine to the library; dialogs:
+  `linux/src/transfer.rs`.
+- **An export file can come from anybody.** Whatever a package gets that
+  refers to something outside (a new path, a setting, a file) needs a rule in
+  `is_known`, `check` or `adopt` and a forged file in `transfer/tests.rs`.
+  The memory of snapshots never goes in: libvirt trusts the machine
+  description in it.
+- With a real guest: `hostel --test-export <package>`, `--test-import <file>`.
+
 ## Product screenshots
 - `docs/screenshots/{en,de}/`, used by the README and, through the raw GitHub
   address of `main`, by the metainfo (`scripts/check-screenshots.py` checks

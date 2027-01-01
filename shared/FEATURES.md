@@ -43,6 +43,7 @@ Legende: 🟢 umgesetzt · ✅ geplant und umsetzbar · ⚠️ mit Einschränkun
 | Bootreihenfolge | 🟢 Datenträger zuerst (leer: Installationsabbild) / Installationsabbild zuerst | ❌ nicht konfigurierbar |
 | Starten, Stoppen, Pausieren | 🟢 | ✅ |
 | Snapshots | 🟢 extern (qcow2), bei laufender VM mit Arbeitsspeicher; nur mit Hostels eigenem libvirt-Dienst | ⚠️ Maschinenzustand (macOS 14+) und eigene Disk-Kopien per APFS-Clone |
+| Export und Import als eine Datei | 🟢 `.hostel-export` (tar mit zstd), auf Wunsch mit Snapshots ohne Arbeitsspeicher; fremde Dateien werden geprüft | ✅ dasselbe Format, Disks werden in Raw umgewandelt; nur ARM-Gäste |
 | Eingebettete Anzeige | 🟢 eigenes GTK4-Widget auf `spice-client-glib` ([shared/docs/display.md](docs/display.md)) | ✅ `VZVirtualMachineView` |
 
 ## Gast einrichten (Funktionen auf Knopfdruck)

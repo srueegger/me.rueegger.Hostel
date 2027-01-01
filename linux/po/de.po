@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:30+0100\n"
+"POT-Creation-Date: 2027-01-01 14:39+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -27,7 +27,7 @@ msgid "Run and manage virtual machines"
 msgstr "Virtuelle Maschinen ausführen und verwalten"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: linux/data/me.rueegger.Hostel.desktop.in:11
+#: linux/data/me.rueegger.Hostel.desktop.in:12
 msgid "vm;virtual;machine;virtualization;qemu;kvm;libvirt;emulator;"
 msgstr "vm;virtuell;maschine;virtualisierung;qemu;kvm;libvirt;emulator;"
 
@@ -74,7 +74,14 @@ msgstr "Zwischenablage, Ton und Mikrofon teilen, jeweils mit eigenem Schalter"
 msgid "The guest follows the size of the window"
 msgstr "Der Gast passt sich der Fenstergrösse an"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:29
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:28
+msgid ""
+"Export a virtual machine into one file and import it on another computer"
+msgstr ""
+"Virtuelle Maschine in eine Datei exportieren und auf einem anderen Computer "
+"importieren"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:30
 msgid ""
 "A system check tells you whether your computer is ready for virtual machines "
 "and, if it is not, exactly what to do about it."
@@ -82,31 +89,31 @@ msgstr ""
 "Ein Systemcheck zeigt, ob Ihr Computer für virtuelle Maschinen bereit ist, "
 "und wenn nicht, was genau zu tun ist."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:43
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:44
 msgid "Fedora running in Hostel"
 msgstr "Fedora läuft in Hostel"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:48
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:49
 msgid "Windows 11 with the offer to install the guest tools"
 msgstr "Windows 11 mit dem Angebot, die Gast-Tools zu installieren"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:53
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:54
 msgid "Snapshots of a virtual machine"
 msgstr "Snapshots einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:58
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:59
 msgid "Settings of a virtual machine"
 msgstr "Einstellungen einer virtuellen Maschine"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:63
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:64
 msgid "List of virtual machines"
 msgstr "Liste der virtuellen Maschinen"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:79
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:80
 msgid "First preview: the system check."
 msgstr "Erste Vorschau: der Systemcheck."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:81
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
 msgid ""
 "Checks processor virtualization, KVM, VirtualBox modules, the virtual "
 "machine service, sandbox permissions and free disk space"
@@ -114,16 +121,20 @@ msgstr ""
 "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für "
 "virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
 msgid ""
 "Shows advanced features: device passthrough (IOMMU) and nested virtualization"
 msgstr ""
 "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte "
 "Virtualisierung"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:84
 msgid "Explains every problem and offers a command to fix it"
 msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
+
+#: linux/data/me.rueegger.Hostel.mime.xml.in:4
+msgid "Hostel virtual machine"
+msgstr "Virtuelle Maschine von Hostel"
 
 #: linux/data/me.rueegger.Hostel.gschema.xml:7
 msgid "Window width"
@@ -146,31 +157,35 @@ msgid "The system check opens by itself on the first start."
 msgstr "Der Systemcheck öffnet sich beim ersten Start von selbst."
 
 #: linux/data/ui/window.ui:9
+msgid "_Import…"
+msgstr "_Importieren …"
+
+#: linux/data/ui/window.ui:15
 msgid "_System Check"
 msgstr "_Systemcheck"
 
-#: linux/data/ui/window.ui:15
+#: linux/data/ui/window.ui:21
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastenkürzel"
 
-#: linux/data/ui/window.ui:19
+#: linux/data/ui/window.ui:25
 msgid "_About Hostel"
 msgstr "_Info zu Hostel"
 
-#: linux/data/ui/window.ui:44 linux/src/new_machine.rs:94
+#: linux/data/ui/window.ui:50 linux/src/new_machine.rs:94
 #: linux/src/new_machine.rs:187 linux/src/new_machine.rs:336
 msgid "New Virtual Machine"
 msgstr "Neue virtuelle Maschine"
 
-#: linux/data/ui/window.ui:51
+#: linux/data/ui/window.ui:57
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
-#: linux/data/ui/window.ui:67
+#: linux/data/ui/window.ui:73
 msgid "No Virtual Machines"
 msgstr "Keine virtuellen Maschinen"
 
-#: linux/data/ui/window.ui:68
+#: linux/data/ui/window.ui:74
 msgid ""
 "Create a virtual machine from an installation image, for example the ISO "
 "file of a Linux distribution or of Windows."
@@ -178,15 +193,15 @@ msgstr ""
 "Erstellen Sie eine virtuelle Maschine aus einem Installationsabbild, zum "
 "Beispiel der ISO-Datei einer Linux-Distribution oder von Windows."
 
-#: linux/data/ui/window.ui:76
+#: linux/data/ui/window.ui:82
 msgid "_Create Virtual Machine"
 msgstr "Virtuelle Maschine _erstellen"
 
-#: linux/data/ui/window.ui:87
+#: linux/data/ui/window.ui:93
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:482
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:502
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -204,64 +219,64 @@ msgstr "Systemcheck ausgeben und beenden"
 
 #. Translators: Replace "translator-credits" with your name/username,
 #. and optionally an email or URL.
-#: linux/src/application.rs:225
+#: linux/src/application.rs:245
 msgid "translator-credits"
 msgstr "Samuel Rüegger"
 
-#: linux/src/application.rs:234
+#: linux/src/application.rs:254
 msgid "Built On"
 msgstr "Basiert auf"
 
 #. Translators: The row in the About dialog that shows the release notes;
 #. the underscore marks the keyboard shortcut.
-#: linux/src/application.rs:257
+#: linux/src/application.rs:277
 msgid "What’s _New"
 msgstr "_Neuigkeiten"
 
-#: linux/src/window.rs:416
+#: linux/src/window.rs:434
 #, rust-format
 msgid "Could Not Start “{name}”"
 msgstr "«{name}» konnte nicht gestartet werden"
 
-#: linux/src/window.rs:417
+#: linux/src/window.rs:435
 #, rust-format
 msgid "Could Not Shut Down “{name}”"
 msgstr "«{name}» konnte nicht heruntergefahren werden"
 
-#: linux/src/window.rs:418
+#: linux/src/window.rs:436
 #, rust-format
 msgid "Could Not Switch Off “{name}”"
 msgstr "«{name}» konnte nicht ausgeschaltet werden"
 
-#: linux/src/window.rs:419
+#: linux/src/window.rs:437
 #, rust-format
 msgid "Could Not Pause “{name}”"
 msgstr "«{name}» konnte nicht pausiert werden"
 
-#: linux/src/window.rs:420
+#: linux/src/window.rs:438
 #, rust-format
 msgid "Could Not Resume “{name}”"
 msgstr "«{name}» konnte nicht fortgesetzt werden"
 
-#: linux/src/window.rs:421
+#: linux/src/window.rs:439
 msgid "Could Not Insert the CD With the Guest Tools"
 msgstr "CD mit den Gast-Tools konnte nicht eingelegt werden"
 
-#: linux/src/window.rs:429 linux/src/snapshots.rs:424
+#: linux/src/window.rs:449 linux/src/snapshots.rs:424 linux/src/transfer.rs:42
 #, rust-format
 msgid "Details: {details}"
 msgstr "Details: {details}"
 
-#: linux/src/window.rs:432 linux/src/snapshots.rs:436
+#: linux/src/window.rs:452 linux/src/snapshots.rs:436 linux/src/transfer.rs:51
 msgid "_Close"
 msgstr "_Schliessen"
 
-#: linux/src/window.rs:439 linux/src/snapshots.rs:365
+#: linux/src/window.rs:459 linux/src/snapshots.rs:365
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "«{name}» löschen?"
 
-#: linux/src/window.rs:443
+#: linux/src/window.rs:463
 msgid ""
 "The virtual machine and its disks are moved to the trash. You can restore "
 "them from there."
@@ -269,30 +284,31 @@ msgstr ""
 "Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
 "verschoben. Von dort können Sie sie wiederherstellen."
 
-#: linux/src/window.rs:447 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
-#: linux/src/snapshots.rs:373
+#: linux/src/window.rs:467 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
+#: linux/src/snapshots.rs:373 linux/src/transfer.rs:94
+#: linux/src/transfer.rs:181
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: linux/src/window.rs:448 linux/src/snapshots.rs:374
+#: linux/src/window.rs:468 linux/src/snapshots.rs:374
 msgid "_Delete"
 msgstr "_Löschen"
 
-#: linux/src/window.rs:465 linux/src/new_machine.rs:405
+#: linux/src/window.rs:485 linux/src/new_machine.rs:405
 #: linux/src/settings.rs:333 linux/src/snapshots.rs:243
-#: linux/src/snapshots.rs:410
+#: linux/src/snapshots.rs:410 linux/src/transfer.rs:75
 msgid "The operation failed unexpectedly."
 msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
 
-#: linux/src/window.rs:483
+#: linux/src/window.rs:503
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:484
+#: linux/src/window.rs:504
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:485
+#: linux/src/window.rs:505
 msgid "Quit"
 msgstr "Beenden"
 
@@ -403,64 +419,68 @@ msgstr "Ein Netzwerk mit Brücke benötigt den Namen der Brücke."
 msgid "The network address (MAC) is invalid."
 msgstr "Die Netzwerkadresse (MAC) ist ungültig."
 
-#: linux/src/machine_page.rs:41
+#: linux/src/machine_page.rs:42
 msgid "Running"
 msgstr "Läuft"
 
-#: linux/src/machine_page.rs:42
+#: linux/src/machine_page.rs:43
 msgid "Paused"
 msgstr "Pausiert"
 
-#: linux/src/machine_page.rs:43
+#: linux/src/machine_page.rs:44
 msgid "Stopped"
 msgstr "Ausgeschaltet"
 
-#: linux/src/machine_page.rs:44 linux/src/system_check/texts.rs:290
+#: linux/src/machine_page.rs:45 linux/src/system_check/texts.rs:290
 #: linux/src/system_check/texts.rs:347
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
-#: linux/src/machine_page.rs:73
+#: linux/src/machine_page.rs:74
 msgid "Shut Down"
 msgstr "Herunterfahren"
 
-#: linux/src/machine_page.rs:77 linux/src/machine_page.rs:283
+#: linux/src/machine_page.rs:78 linux/src/machine_page.rs:286
 msgid "Pause"
 msgstr "Pausieren"
 
-#: linux/src/machine_page.rs:82
+#: linux/src/machine_page.rs:83
 msgid "_Settings"
 msgstr "_Einstellungen"
 
-#: linux/src/machine_page.rs:83
+#: linux/src/machine_page.rs:84
 msgid "S_napshots"
 msgstr "S_napshots"
 
-#: linux/src/machine_page.rs:85
+#: linux/src/machine_page.rs:86
 msgid "Install Guest _Tools"
 msgstr "Gast-_Tools installieren"
 
-#: linux/src/machine_page.rs:90
+#: linux/src/machine_page.rs:91 linux/src/transfer.rs:182
+msgid "_Export…"
+msgstr "_Exportieren …"
+
+#: linux/src/machine_page.rs:92
 msgid "_Force Off"
 msgstr "Sofort _ausschalten"
 
-#: linux/src/machine_page.rs:91
+#: linux/src/machine_page.rs:93
 msgid "_Delete…"
 msgstr "_Löschen …"
 
-#: linux/src/machine_page.rs:95
+#: linux/src/machine_page.rs:97
 msgid "Machine Menu"
 msgstr "Menü der Maschine"
 
-#: linux/src/machine_page.rs:103
+#: linux/src/machine_page.rs:105
 msgid "_Start"
 msgstr "_Starten"
 
-#: linux/src/machine_page.rs:125
+#: linux/src/machine_page.rs:127
 msgid "Close"
 msgstr "Schliessen"
 
-#: linux/src/machine_page.rs:254
+#: linux/src/machine_page.rs:257 linux/src/transfer.rs:487
 msgid ""
 "This virtual machine was made for another processor architecture and cannot "
 "run on this computer."
@@ -468,11 +488,11 @@ msgstr ""
 "Diese virtuelle Maschine wurde für eine andere Prozessorarchitektur erstellt "
 "und kann auf diesem Computer nicht laufen."
 
-#: linux/src/machine_page.rs:279
+#: linux/src/machine_page.rs:282
 msgid "Resume"
 msgstr "Fortsetzen"
 
-#: linux/src/machine_page.rs:328
+#: linux/src/machine_page.rs:335
 msgid "The guest tools are already running."
 msgstr "Die Gast-Tools laufen bereits."
 
@@ -494,11 +514,12 @@ msgstr ""
 
 #. Page 2: the settings
 #: linux/src/new_machine.rs:99 linux/src/settings.rs:58
-#: linux/src/snapshots.rs:56
+#: linux/src/snapshots.rs:56 linux/src/transfer.rs:370
 msgid "Name"
 msgstr "Name"
 
 #: linux/src/new_machine.rs:101 linux/src/settings.rs:65
+#: linux/src/transfer.rs:376
 msgid "Operating System"
 msgstr "Betriebssystem"
 
@@ -538,7 +559,7 @@ msgstr "TPM 2.0"
 msgid "Needed by Windows 11"
 msgstr "Wird von Windows 11 benötigt"
 
-#: linux/src/new_machine.rs:137
+#: linux/src/new_machine.rs:137 linux/src/transfer.rs:386
 msgid "Location"
 msgstr "Speicherort"
 
@@ -570,11 +591,11 @@ msgstr "Installationsabbilder"
 msgid "Choose Installation Image"
 msgstr "Installationsabbild wählen"
 
-#: linux/src/new_machine.rs:242
+#: linux/src/new_machine.rs:242 linux/src/transfer.rs:455
 msgid "Choose Location"
 msgstr "Speicherort wählen"
 
-#: linux/src/new_machine.rs:304
+#: linux/src/new_machine.rs:304 linux/src/transfer.rs:503
 msgid "Hostel’s folder"
 msgstr "Ordner von Hostel"
 
@@ -796,7 +817,7 @@ msgstr ""
 "Diese virtuelle Maschine läuft mit dem Systemdienst. Stellen Sie in ihren "
 "Einstellungen «Ausführen mit» auf Hostel, um Snapshots zu verwenden."
 
-#: linux/src/snapshots.rs:191
+#: linux/src/snapshots.rs:191 linux/src/transfer.rs:380
 msgid "Snapshots"
 msgstr "Snapshots"
 
@@ -1311,6 +1332,147 @@ msgstr "Warnung"
 #: linux/src/system_check/texts.rs:350
 msgid "Problem"
 msgstr "Problem"
+
+#: linux/src/transfer.rs:28
+msgid "This file is not an exported virtual machine."
+msgstr "Diese Datei ist keine exportierte virtuelle Maschine."
+
+#: linux/src/transfer.rs:30
+msgid ""
+"This file was created with a newer version of Hostel. Update Hostel to "
+"import it."
+msgstr ""
+"Diese Datei wurde mit einer neueren Version von Hostel erstellt. "
+"Aktualisieren Sie Hostel, um sie zu importieren."
+
+#: linux/src/transfer.rs:33
+msgid ""
+"This file is incomplete or damaged. Copy it again, or export the virtual "
+"machine again."
+msgstr ""
+"Diese Datei ist unvollständig oder beschädigt. Kopieren Sie sie erneut oder "
+"exportieren Sie die virtuelle Maschine noch einmal."
+
+#: linux/src/transfer.rs:36
+msgid ""
+"This file tries to access files outside of the virtual machine. Hostel does "
+"not import it."
+msgstr ""
+"Diese Datei versucht, auf Dateien ausserhalb der virtuellen Maschine "
+"zuzugreifen. Hostel importiert sie nicht."
+
+#: linux/src/transfer.rs:38 linux/src/transfer.rs:490
+msgid "There is not enough free space."
+msgstr "Es ist nicht genügend Speicherplatz frei."
+
+#: linux/src/transfer.rs:40
+msgid ""
+"This disk does not support files of this size. USB drives are often "
+"formatted with FAT32, which allows 4 GB at most."
+msgstr ""
+"Dieser Datenträger unterstützt keine so grossen Dateien. USB-Sticks sind oft "
+"mit FAT32 formatiert, das höchstens 4 GB erlaubt."
+
+#: linux/src/transfer.rs:137
+msgid "Exported Virtual Machines"
+msgstr "Exportierte virtuelle Maschinen"
+
+#: linux/src/transfer.rs:156
+#, rust-format
+msgid "Export “{name}”?"
+msgstr "«{name}» exportieren?"
+
+#: linux/src/transfer.rs:158
+msgid ""
+"The virtual machine with its disks and settings becomes one file, to keep it "
+"or to pass it on. Installation images are not included."
+msgstr ""
+"Die virtuelle Maschine wird mit Datenträgern und Einstellungen zu einer "
+"einzigen Datei, zum Aufbewahren oder Weitergeben. Installationsabbilder sind "
+"nicht enthalten."
+
+#: linux/src/transfer.rs:163
+msgid "Include Snapshots"
+msgstr "Snapshots mitnehmen"
+
+#: linux/src/transfer.rs:166
+#, rust-format
+msgid ""
+"Snapshots: {count}. They start from their disk, without the saved memory."
+msgstr ""
+"Anzahl: {count}. Sie starten von ihrem Datenträger, ohne den gesicherten "
+"Arbeitsspeicher."
+
+#: linux/src/transfer.rs:213
+msgid "Export Virtual Machine"
+msgstr "Virtuelle Maschine exportieren"
+
+#: linux/src/transfer.rs:231
+#, rust-format
+msgid "Exporting “{name}”"
+msgstr "«{name}» wird exportiert"
+
+#: linux/src/transfer.rs:237
+#, rust-format
+msgid "“{name}” was exported"
+msgstr "«{name}» wurde exportiert"
+
+#: linux/src/transfer.rs:239
+#, rust-format
+msgid "Could Not Export “{name}”"
+msgstr "«{name}» konnte nicht exportiert werden"
+
+#: linux/src/transfer.rs:250 linux/src/transfer.rs:422
+msgid "Import Virtual Machine"
+msgstr "Virtuelle Maschine importieren"
+
+#: linux/src/transfer.rs:315
+msgid "Could Not Import the Virtual Machine"
+msgstr "Virtuelle Maschine konnte nicht importiert werden"
+
+#: linux/src/transfer.rs:343
+#, rust-format
+msgid "Importing “{name}”"
+msgstr "«{name}» wird importiert"
+
+#: linux/src/transfer.rs:344
+#, rust-format
+msgid "Could Not Import “{name}”"
+msgstr "«{name}» konnte nicht importiert werden"
+
+#: linux/src/transfer.rs:384
+msgid "Required Space"
+msgstr "Benötigter Speicherplatz"
+
+#: linux/src/transfer.rs:394
+msgid ""
+"This virtual machine exists here already. It is imported as an independent "
+"copy."
+msgstr ""
+"Diese virtuelle Maschine gibt es hier bereits. Sie wird als unabhängige "
+"Kopie importiert."
+
+#: linux/src/transfer.rs:399
+msgid ""
+"For your security, access to the microphone and a network bridge is switched "
+"off. You can switch it on again in the settings."
+msgstr ""
+"Zu Ihrer Sicherheit wird der Zugriff auf das Mikrofon und eine "
+"Netzwerkbrücke ausgeschaltet. Sie können ihn in den Einstellungen wieder "
+"einschalten."
+
+#: linux/src/transfer.rs:403
+msgid "Only start virtual machines from people you trust."
+msgstr "Starten Sie nur virtuelle Maschinen von Personen, denen Sie vertrauen."
+
+#: linux/src/transfer.rs:410
+msgid "_Import"
+msgstr "_Importieren"
+
+#: linux/src/transfer.rs:480
+#, rust-format
+msgid "{needed} ({free} free)"
+msgstr "{needed} ({free} frei)"
 
 #~ msgid "Both need the SPICE agent (spice-vdagent) in the guest"
 #~ msgstr "Beides benötigt den SPICE-Agenten (spice-vdagent) im Gast"

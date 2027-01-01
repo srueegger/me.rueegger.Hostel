@@ -1,5 +1,6 @@
 linux/data/me.rueegger.Hostel.desktop.in
 linux/data/me.rueegger.Hostel.metainfo.xml.in
+linux/data/me.rueegger.Hostel.mime.xml.in
 linux/data/me.rueegger.Hostel.gschema.xml
 linux/data/ui/window.ui
 linux/data/ui/system_check_page.ui
@@ -14,3 +15,4 @@ linux/src/snapshots.rs
 linux/src/system_check/mod.rs
 linux/src/system_check/report.rs
 linux/src/system_check/texts.rs
+linux/src/transfer.rs

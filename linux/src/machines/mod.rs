@@ -9,6 +9,7 @@
 pub mod guest_test;
 pub mod runtime;
 pub mod snapshots;
+pub mod transfer;
 
 use std::path::{Path, PathBuf};
 use std::process::Command;

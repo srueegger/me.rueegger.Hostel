@@ -17,6 +17,7 @@ mod snapshots;
 mod system_check;
 #[cfg(test)]
 mod test_support;
+mod transfer;
 mod window;
 
 use gettextrs::LocaleCategory;

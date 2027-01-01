@@ -33,6 +33,7 @@ pub enum Action {
     InstallTools,
     /// Never offer the guest tools again.
     DeclineTools,
+    Export,
     Delete,
 }
 
@@ -87,6 +88,7 @@ impl MachinePage {
         );
         menu.append_section(None, &section);
         let section = gio::Menu::new();
+        section.append(Some(&gettext("_Export…")), Some("machine.export"));
         section.append(Some(&gettext("_Force Off")), Some("machine.force-off"));
         section.append(Some(&gettext("_Delete…")), Some("machine.delete"));
         menu.append_section(None, &section);
@@ -167,6 +169,7 @@ impl MachinePage {
             ("snapshots", Action::Snapshots),
             ("force-off", Action::ForceOff),
             ("install-tools", Action::InstallTools),
+            ("export", Action::Export),
             ("delete", Action::Delete),
         ] {
             let entry = gio::SimpleAction::new(name, None);
@@ -305,14 +308,18 @@ impl MachinePage {
             let config = machine.config.as_ref();
             action.set_enabled(running && config.is_ok_and(guest_tools::available));
         }
-        // Settings and deleting need a stopped machine.
-        for name in ["settings", "delete"] {
+        // These need a stopped machine, and exporting one that can be read.
+        for (name, possible) in [
+            ("settings", true),
+            ("delete", true),
+            ("export", self.machine.borrow().config.is_ok()),
+        ] {
             if let Some(action) = self
                 .actions
                 .lookup_action(name)
                 .and_downcast::<gio::SimpleAction>()
             {
-                action.set_enabled(!running);
+                action.set_enabled(!running && possible);
             }
         }
         if let Some(start) = self.stopped.child() {

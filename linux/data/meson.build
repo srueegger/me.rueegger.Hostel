@@ -12,6 +12,16 @@ if desktop_utils.found()
   test('Validate desktop file', desktop_utils, args: [desktop_file])
 endif
 
+# The type of export files. The name starts with the application id, otherwise
+# Flatpak does not export it.
+i18n.merge_file(
+  input: application_id + '.mime.xml.in',
+  output: application_id + '.xml',
+  po_dir: '../po',
+  install: true,
+  install_dir: datadir / 'mime' / 'packages',
+)
+
 metainfo_file = i18n.merge_file(
   input: application_id + '.metainfo.xml.in',
   output: application_id + '.metainfo.xml',

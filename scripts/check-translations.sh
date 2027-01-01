@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
 # Regenerates linux/po/hostel.pot (ignored by git) from the sources.
 meson compile -C "$BUILD_DIR" hostel-pot >/dev/null
 
+python3 scripts/check-gettext.py
+
 status=0
 for lang in $(cat linux/po/LINGUAS); do
     merged="$(mktemp)"

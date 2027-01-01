@@ -67,6 +67,14 @@ mod imp {
                     "Insert the CD with the guest tools into the running machine",
                 ),
                 (
+                    "test-export",
+                    "Export the machine in a package, with its snapshots, next to it",
+                ),
+                (
+                    "test-import",
+                    "Import an export file into the current folder",
+                ),
+                (
                     "test-restore",
                     "Restore the newest snapshot of the machine in a package",
                 ),
@@ -123,6 +131,8 @@ mod imp {
                 ),
                 ("test-tools", crate::machines::guest_test::insert_tools),
                 ("test-restore", crate::machines::guest_test::restore_newest),
+                ("test-export", crate::machines::guest_test::export),
+                ("test-import", crate::machines::guest_test::import),
             ] {
                 let package = options.lookup::<std::path::PathBuf>(name).ok().flatten();
                 if let Some(package) = package {
@@ -138,6 +148,16 @@ mod imp {
                 self.prototype_iso.replace(Some(iso));
             }
             self.parent_handle_local_options(options)
+        }
+
+        /// Export files from the file manager.
+        fn open(&self, files: &[gio::File], _hint: &str) {
+            self.activate();
+            let window = self.obj().active_window().and_downcast::<HostelWindow>();
+            let file = files.first().and_then(|file| file.path());
+            if let (Some(window), Some(file)) = (window, file) {
+                crate::transfer::present_import(&window, file);
+            }
         }
 
         fn activate(&self) {
@@ -171,7 +191,7 @@ impl Default for HostelApplication {
 
 impl HostelApplication {
     pub fn new() -> Self {
-        Self::with_flags(gio::ApplicationFlags::FLAGS_NONE)
+        Self::with_flags(gio::ApplicationFlags::HANDLES_OPEN)
     }
 
     /// The application for these command line arguments. The display
@@ -184,7 +204,7 @@ impl HostelApplication {
         Self::with_flags(if prototype {
             gio::ApplicationFlags::NON_UNIQUE
         } else {
-            gio::ApplicationFlags::FLAGS_NONE
+            gio::ApplicationFlags::HANDLES_OPEN
         })
     }
 
@@ -313,6 +333,7 @@ mod tests {
         let args = |list: &[&str]| list.iter().map(|a| a.to_string()).collect::<Vec<_>>();
         let normal = HostelApplication::for_args(&args(&["hostel"]));
         assert!(!normal.flags().contains(gio::ApplicationFlags::NON_UNIQUE));
+        assert!(normal.flags().contains(gio::ApplicationFlags::HANDLES_OPEN));
         for prototype in [
             args(&["hostel", "--prototype-vm", "a.iso"]),
             args(&["hostel", "--prototype-vm=a.iso"]),

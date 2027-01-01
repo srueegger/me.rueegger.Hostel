@@ -13,7 +13,7 @@ Hostel is a native app on two platforms:
 ![Fedora running in Hostel](docs/screenshots/en/fedora.png)
 
 > **Status: early preview (51.alpha).** The Linux app creates, configures
-> and runs virtual machines. Export, shared folders and USB devices follow.
+> and runs virtual machines. Shared folders and USB devices follow.
 > See [docs/PLAN.md](docs/PLAN.md) and the
 > [feature matrix](shared/FEATURES.md).
 
@@ -29,6 +29,8 @@ Hostel is a native app on two platforms:
   them.
 - **Sharp display:** the guest follows the size of the window, also with
   fractional scaling.
+- **Export and import:** a whole machine in one file, to keep it or to move it
+  to another computer. Files from others are checked before the import.
 - **All the settings that matter:** processor cores, memory, disk size,
   firmware, Secure Boot, TPM and networking.
 - **System check:** shows whether this computer can run virtual machines and

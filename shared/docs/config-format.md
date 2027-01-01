@@ -94,7 +94,7 @@ Fedora 45.hostel/
 ├── config.json
 ├── disks/system.qcow2
 ├── nvram.fd            (UEFI-Variablen)
-├── tpm/                (swtpm-Zustand)
+├── tpm/                (swtpm-Zustand, z. B. Schlüssel von BitLocker)
 └── snapshots/<id>/     (D17, siehe «Snapshots»)
     ├── snapshot.json
     ├── memory.save     (Arbeitsspeicher, nur bei laufender VM)
@@ -158,6 +158,38 @@ entfernen.
 `Name.hostel-export` ist eine einzelne Datei zum Weitergeben und
 Archivieren: ein komprimiertes Archiv (tar mit zstd) mit dem Inhalt des
 Pakets. Disks stehen darin als qcow2, also nur mit belegten Blöcken.
+Reihenfolge im Archiv: `export.json`, `config.json`, dann der Rest. So lässt
+sich der Inhalt anzeigen, ohne alles zu entpacken.
+
+```json
+{
+  "format": "hostel-export",
+  "format_version": 1,
+  "content_bytes": 9126805504,
+  "disk_bytes": 9122611200,
+  "snapshots": 2
+}
+```
+
+`content_bytes` ist die Summe aller Dateigrössen (mehr wird nicht entpackt),
+`disk_bytes` der belegte Platz.
+
+**Nicht dabei** sind Installationsmedien, Pfade dieses Computers und der
+Arbeitsspeicher von Snapshots: Er enthält eine Maschinenbeschreibung, der
+libvirt und QEMU vertrauen. Auf Wunsch fehlen auch die Snapshots; dann wird
+jede Disk mit ihren Grundlagen zu einer Datei zusammengefasst.
+
+**Beim Import** vertraut Hostel der Datei nicht (`hostel_core::transfer`):
+
+- nur bekannte Dateien an bekannten Orten, keine Links, keine doppelten Namen;
+- Disks dürfen nur auf qcow2-Dateien im selben Ordner aufbauen und keine
+  externen Datendateien nennen; Kennungen dürfen keine Pfade sein;
+- Netzwerkbrücke, Systemdienst und Mikrofon werden ausgeschaltet, auch in den
+  Einstellungen der Snapshots;
+- gibt es die Maschine (`id`) hier schon, erhält die Kopie eine neue Kennung
+  und Netzwerkadresse;
+- das Paket entsteht erst, wenn alles geprüft ist.
+
 «Importieren» entpackt sie wieder zu einem Paket `Name.hostel`; auf macOS
 wird dabei qcow2 in Raw umgewandelt (D16).
 
