@@ -7,6 +7,7 @@
 #   key <KEY_…> [KEY_…]   press keys together (virsh send-key names)
 #   snapshot              take a snapshot like the snapshots dialog
 #   restore               go back to the newest snapshot
+#   tools                 insert the CD with the guest tools (Windows)
 #   virsh <arguments>     any virsh command, {} stands for the domain
 # The machine is switched off at the end of the input; its disk stays in
 # <folder>.
@@ -38,6 +39,7 @@ exec scripts/private-session.sh bash -c '
                 key) v send-key "$d" $rest > /dev/null ;;
                 virsh) v ${rest//\{\}/$d} ;;
                 snapshot) hostel --test-snapshot "$(ls -d "$PWD"/*.hostel | head -n 1)" ;;
+                tools) hostel --test-tools "$(ls -d "$PWD"/*.hostel | head -n 1)" ;;
                 restore) hostel --test-restore "$(ls -d "$PWD"/*.hostel | head -n 1)" ;;
                 "" | \#*) ;;
                 *) echo "Unknown command: $command" >&2 ;;

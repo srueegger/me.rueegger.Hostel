@@ -257,6 +257,9 @@
         "microphone": {
           "type": "boolean"
         },
+        "offer_tools": {
+          "type": "boolean"
+        },
         "usb_redirection": {
           "type": "boolean"
         },

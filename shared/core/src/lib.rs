@@ -10,6 +10,7 @@
 pub mod config;
 pub mod defaults;
 pub mod firmware;
+pub mod guest_tools;
 pub mod libvirt_xml;
 pub mod osinfo;
 pub mod snapshots;

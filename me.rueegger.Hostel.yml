@@ -315,7 +315,7 @@ modules:
     build-commands:
       - cp boot-logo.bmp MdeModulePkg/Logo/Logo.bmp
       - mkdir -p ${FLATPAK_DEST}/share/edk2/ovmf
-      - ./build.sh ${FLATPAK_DEST}/share/edk2/ovmf
+      - bash ./build.sh ${FLATPAK_DEST}/share/edk2/ovmf
       - bsdtar -xf edk2-ovmf.rpm
       - install -Dm644 -t ${FLATPAK_DEST}/share/edk2/ovmf usr/share/edk2/ovmf/OVMF_VARS.secboot.fd
       - install -Dm644 -t ${FLATPAK_DEST}/share/qemu/firmware 30-hostel-x86_64-secure.json
@@ -362,8 +362,15 @@ modules:
         url: https://kojipkgs.fedoraproject.org/packages/edk2/20261117/3.fc45/noarch/edk2-ovmf-20261117-3.fc45.noarch.rpm
         sha256: 2587f55a163a28fdfd1ea41a5426738001a3b32d4491d2356b9c0185af1d6d2c
         dest-filename: edk2-ovmf.rpm
-      - type: dir
-        path: build-aux/flatpak/firmware
+      # Single files: a folder would be built again every time
+      - type: file
+        path: build-aux/flatpak/firmware/build.sh
+      - type: file
+        path: build-aux/flatpak/firmware/boot-logo.bmp
+      - type: file
+        path: build-aux/flatpak/firmware/30-hostel-x86_64-secure.json
+      - type: file
+        path: build-aux/flatpak/firmware/40-hostel-x86_64.json
     modules:
       # Build tool only (iasl, compiles the ACPI tables)
       - name: acpica
@@ -379,6 +386,26 @@ modules:
             sha256: 6c448eb13612a3bceba017021f2da88fea0de1323a072f91295b4f339ed30e5a
         cleanup:
           - '*'
+
+  # CD with the guest tools for Windows: SPICE agent, QEMU agent and drivers,
+  # signed, from Fedora's virtio-win project. Offered in running machines.
+  - name: guest-tools-windows
+    buildsystem: simple
+    only-arches:
+      - x86_64
+    build-commands:
+      - install -d cd "${FLATPAK_DEST}/share/hostel"
+      - install -m644 virtio-win-guest-tools.exe autorun.inf README.txt cd/
+      - bsdtar -cf "${FLATPAK_DEST}/share/hostel/guest-tools-windows.iso" --format=iso9660
+        --options 'volume-id=HOSTEL_TOOLS' -C cd virtio-win-guest-tools.exe autorun.inf README.txt
+    sources:
+      - type: file
+        url: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.302-1/virtio-win-guest-tools.exe
+        sha256: d8ae9ea1e943384ac195e012cd36f82c3161620e5fc9529be4e42e6f420e222d
+      - type: file
+        path: build-aux/flatpak/guest-tools/autorun.inf
+      - type: file
+        path: build-aux/flatpak/guest-tools/README.txt
 
   - name: hostel
     buildsystem: meson

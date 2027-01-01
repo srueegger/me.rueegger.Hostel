@@ -51,6 +51,7 @@
   "integrations": {
     "clipboard": true,
     "microphone": true,
+    "offer_tools": true,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false

@@ -6,6 +6,7 @@
 mod application;
 mod config;
 mod display;
+mod guest_tools;
 mod libvirt;
 mod machine_list;
 mod machine_page;

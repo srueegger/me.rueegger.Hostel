@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 
 use gtk::glib;
 use hostel_core::config::{LibvirtConnection, MachineConfig};
+use hostel_core::guest_tools;
 use hostel_core::libvirt_xml::{self, Environment};
 use hostel_core::system_check::libvirt::{SESSION_URI, SYSTEM_URI};
 use virt::connect::Connect;
@@ -81,6 +82,7 @@ pub fn start(package: &Path) -> Result<(), String> {
         return Ok(());
     }
     super::snapshots::clean_up(package)?;
+    let _ = std::fs::remove_file(package.join(TOOLS_CD));
     // Cleaning up changes what the disks are based on, not the disks.
     let conn = connect(config.linux.connection)?;
     let env = prepare(&config, package)?;
@@ -149,6 +151,56 @@ fn prepare(config: &MachineConfig, package: &Path) -> Result<Environment, String
         kvm: Path::new("/dev/kvm").exists(),
         spice_socket: socket,
     })
+}
+
+/// The copy of the CD with the guest tools for machines of the system's
+/// libvirt, which cannot see into the Flatpak.
+const TOOLS_CD: &str = "guest-tools.iso";
+
+/// Inserts the CD `image` with the guest tools into the running machine. It
+/// is gone when the machine is switched off.
+pub fn insert_tools_cd(config: &MachineConfig, package: &Path, image: &Path) -> Result<(), String> {
+    let conn = connect(config.linux.connection)?;
+    let domain = domain(&conn, config).ok_or("The machine is not running")?;
+    let xml = domain.xml_desc(0).map_err(|e| e.message().to_string())?;
+    if xml.contains(&format!("<target dev='{}'", guest_tools::CD_DEVICE)) {
+        return Ok(());
+    }
+    let image = match config.linux.connection {
+        LibvirtConnection::Session => image.to_path_buf(),
+        LibvirtConnection::System => {
+            let copy = package.join(TOOLS_CD);
+            std::fs::copy(image, &copy).map_err(|e| e.to_string())?;
+            copy
+        }
+    };
+    domain
+        .attach_device_flags(
+            &guest_tools::cd_xml(&image),
+            virt::sys::VIR_DOMAIN_AFFECT_LIVE,
+        )
+        .map_err(|e| e.message().to_string())
+}
+
+/// Whether the running machine has started an installed system.
+pub fn runs_from_disk(config: &MachineConfig) -> bool {
+    let Ok(conn) = connect(config.linux.connection) else {
+        return false;
+    };
+    let Some(domain) = domain(&conn, config) else {
+        return false;
+    };
+    let read = |devices: Vec<String>| -> u64 {
+        devices
+            .iter()
+            .filter_map(|device| domain.block_stats(device).ok())
+            .map(|stats| stats.rd_bytes.max(0) as u64)
+            .sum()
+    };
+    guest_tools::runs_from_disk(
+        read(libvirt_xml::disk_devices(config)),
+        read(libvirt_xml::media_devices(config)),
+    )
 }
 
 /// Asks the guest to shut down (ACPI power button).

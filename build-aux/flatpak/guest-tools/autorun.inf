@@ -1,0 +1,4 @@
+[autorun]
+label=Hostel Tools
+open=virtio-win-guest-tools.exe
+action=Hostel Tools

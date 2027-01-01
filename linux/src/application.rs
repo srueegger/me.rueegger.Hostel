@@ -63,6 +63,10 @@ mod imp {
                     "Take a snapshot of the machine in a package",
                 ),
                 (
+                    "test-tools",
+                    "Insert the CD with the guest tools into the running machine",
+                ),
+                (
                     "test-restore",
                     "Restore the newest snapshot of the machine in a package",
                 ),
@@ -117,6 +121,7 @@ mod imp {
                     "test-snapshot",
                     crate::machines::guest_test::take_snapshot as fn(&std::path::Path) -> u8,
                 ),
+                ("test-tools", crate::machines::guest_test::insert_tools),
                 ("test-restore", crate::machines::guest_test::restore_newest),
             ] {
                 let package = options.lookup::<std::path::PathBuf>(name).ok().flatten();

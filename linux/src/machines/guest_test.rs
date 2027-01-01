@@ -91,6 +91,19 @@ pub fn take_snapshot(package: &Path) -> u8 {
     report(snapshots::take(package, "Test").map(|()| "snapshot taken".into()))
 }
 
+/// `--test-tools`: also tells whether Hostel sees an installed system.
+pub fn insert_tools(package: &Path) -> u8 {
+    report(
+        hostel_core::config::load(package)
+            .map_err(|e| e.to_string())
+            .and_then(|config| {
+                let from_disk = runtime::runs_from_disk(&config);
+                runtime::insert_tools_cd(&config, package, &crate::guest_tools::windows_cd())?;
+                Ok(format!("tools inserted, installed system: {from_disk}"))
+            }),
+    )
+}
+
 /// `--test-restore`
 pub fn restore_newest(package: &Path) -> u8 {
     report(snapshots::list(package).and_then(|all| {

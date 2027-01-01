@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hostel 51.alpha\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:47+0100\n"
+"POT-Creation-Date: 2027-01-01 13:30+0100\n"
 "PO-Revision-Date: 2026-12-17\n"
 "Last-Translator: Samuel Rüegger\n"
 "Language-Team: German\n"
@@ -43,6 +43,38 @@ msgstr ""
 "TPM, Netzwerk und Anzeige."
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:21
+msgid "Features:"
+msgstr "Funktionen:"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:23
+msgid ""
+"Create a virtual machine from an installation image; Hostel recognises the "
+"system and suggests suitable settings"
+msgstr ""
+"Virtuelle Maschine aus einem Installationsabbild erstellen; Hostel erkennt "
+"das System und schlägt passende Einstellungen vor"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:24
+msgid "Run Windows 11 with Secure Boot and TPM 2.0"
+msgstr "Windows 11 mit Secure Boot und TPM 2.0 ausführen"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:25
+msgid ""
+"Take snapshots, even while the machine is running, and return to them at any "
+"time"
+msgstr ""
+"Snapshots aufnehmen, auch im laufenden Betrieb, und jederzeit dorthin "
+"zurückkehren"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:26
+msgid "Share the clipboard, sound and the microphone, each with its own switch"
+msgstr "Zwischenablage, Ton und Mikrofon teilen, jeweils mit eigenem Schalter"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:27
+msgid "The guest follows the size of the window"
+msgstr "Der Gast passt sich der Fenstergrösse an"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:29
 msgid ""
 "A system check tells you whether your computer is ready for virtual machines "
 "and, if it is not, exactly what to do about it."
@@ -51,10 +83,30 @@ msgstr ""
 "und wenn nicht, was genau zu tun ist."
 
 #: linux/data/me.rueegger.Hostel.metainfo.xml.in:43
+msgid "Fedora running in Hostel"
+msgstr "Fedora läuft in Hostel"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:48
+msgid "Windows 11 with the offer to install the guest tools"
+msgstr "Windows 11 mit dem Angebot, die Gast-Tools zu installieren"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:53
+msgid "Snapshots of a virtual machine"
+msgstr "Snapshots einer virtuellen Maschine"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:58
+msgid "Settings of a virtual machine"
+msgstr "Einstellungen einer virtuellen Maschine"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:63
+msgid "List of virtual machines"
+msgstr "Liste der virtuellen Maschinen"
+
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:79
 msgid "First preview: the system check."
 msgstr "Erste Vorschau: der Systemcheck."
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:45
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:81
 msgid ""
 "Checks processor virtualization, KVM, VirtualBox modules, the virtual "
 "machine service, sandbox permissions and free disk space"
@@ -62,14 +114,14 @@ msgstr ""
 "Prüft Prozessorvirtualisierung, KVM, VirtualBox-Module, den Dienst für "
 "virtuelle Maschinen, Sandbox-Berechtigungen und freien Speicherplatz"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:46
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:82
 msgid ""
 "Shows advanced features: device passthrough (IOMMU) and nested virtualization"
 msgstr ""
 "Zeigt erweiterte Funktionen: Geräte-Durchreichung (IOMMU) und verschachtelte "
 "Virtualisierung"
 
-#: linux/data/me.rueegger.Hostel.metainfo.xml.in:47
+#: linux/data/me.rueegger.Hostel.metainfo.xml.in:83
 msgid "Explains every problem and offers a command to fix it"
 msgstr "Erklärt jedes Problem und bietet einen Befehl zur Behebung an"
 
@@ -134,7 +186,7 @@ msgstr "Virtuelle Maschine _erstellen"
 msgid "_Run System Check"
 msgstr "Systemcheck _ausführen"
 
-#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:409
+#: linux/data/ui/system_check_page.ui:7 linux/src/window.rs:482
 msgid "System Check"
 msgstr "Systemcheck"
 
@@ -152,60 +204,64 @@ msgstr "Systemcheck ausgeben und beenden"
 
 #. Translators: Replace "translator-credits" with your name/username,
 #. and optionally an email or URL.
-#: linux/src/application.rs:220
+#: linux/src/application.rs:225
 msgid "translator-credits"
 msgstr "Samuel Rüegger"
 
-#: linux/src/application.rs:229
+#: linux/src/application.rs:234
 msgid "Built On"
 msgstr "Basiert auf"
 
 #. Translators: The row in the About dialog that shows the release notes;
 #. the underscore marks the keyboard shortcut.
-#: linux/src/application.rs:252
+#: linux/src/application.rs:257
 msgid "What’s _New"
 msgstr "_Neuigkeiten"
 
-#: linux/src/window.rs:346
+#: linux/src/window.rs:416
 #, rust-format
 msgid "Could Not Start “{name}”"
 msgstr "«{name}» konnte nicht gestartet werden"
 
-#: linux/src/window.rs:347
+#: linux/src/window.rs:417
 #, rust-format
 msgid "Could Not Shut Down “{name}”"
 msgstr "«{name}» konnte nicht heruntergefahren werden"
 
-#: linux/src/window.rs:348
+#: linux/src/window.rs:418
 #, rust-format
 msgid "Could Not Switch Off “{name}”"
 msgstr "«{name}» konnte nicht ausgeschaltet werden"
 
-#: linux/src/window.rs:349
+#: linux/src/window.rs:419
 #, rust-format
 msgid "Could Not Pause “{name}”"
 msgstr "«{name}» konnte nicht pausiert werden"
 
-#: linux/src/window.rs:350
+#: linux/src/window.rs:420
 #, rust-format
 msgid "Could Not Resume “{name}”"
 msgstr "«{name}» konnte nicht fortgesetzt werden"
 
-#: linux/src/window.rs:356 linux/src/snapshots.rs:417
+#: linux/src/window.rs:421
+msgid "Could Not Insert the CD With the Guest Tools"
+msgstr "CD mit den Gast-Tools konnte nicht eingelegt werden"
+
+#: linux/src/window.rs:429 linux/src/snapshots.rs:424
 #, rust-format
 msgid "Details: {details}"
 msgstr "Details: {details}"
 
-#: linux/src/window.rs:359 linux/src/snapshots.rs:429
+#: linux/src/window.rs:432 linux/src/snapshots.rs:436
 msgid "_Close"
 msgstr "_Schliessen"
 
-#: linux/src/window.rs:366 linux/src/snapshots.rs:358
+#: linux/src/window.rs:439 linux/src/snapshots.rs:365
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "«{name}» löschen?"
 
-#: linux/src/window.rs:370
+#: linux/src/window.rs:443
 msgid ""
 "The virtual machine and its disks are moved to the trash. You can restore "
 "them from there."
@@ -213,30 +269,30 @@ msgstr ""
 "Die virtuelle Maschine und ihre Datenträger werden in den Papierkorb "
 "verschoben. Von dort können Sie sie wiederherstellen."
 
-#: linux/src/window.rs:374 linux/src/snapshots.rs:297
-#: linux/src/snapshots.rs:332 linux/src/snapshots.rs:366
+#: linux/src/window.rs:447 linux/src/snapshots.rs:73 linux/src/snapshots.rs:339
+#: linux/src/snapshots.rs:373
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: linux/src/window.rs:375 linux/src/snapshots.rs:367
+#: linux/src/window.rs:448 linux/src/snapshots.rs:374
 msgid "_Delete"
 msgstr "_Löschen"
 
-#: linux/src/window.rs:392 linux/src/new_machine.rs:405
-#: linux/src/settings.rs:325 linux/src/snapshots.rs:208
-#: linux/src/snapshots.rs:403
+#: linux/src/window.rs:465 linux/src/new_machine.rs:405
+#: linux/src/settings.rs:333 linux/src/snapshots.rs:243
+#: linux/src/snapshots.rs:410
 msgid "The operation failed unexpectedly."
 msgstr "Der Vorgang ist unerwartet fehlgeschlagen."
 
-#: linux/src/window.rs:410
+#: linux/src/window.rs:483
 msgid "Show Keyboard Shortcuts"
 msgstr "Tastenkürzel anzeigen"
 
-#: linux/src/window.rs:411
+#: linux/src/window.rs:484
 msgid "Close Window"
 msgstr "Fenster schliessen"
 
-#: linux/src/window.rs:412
+#: linux/src/window.rs:485
 msgid "Quit"
 msgstr "Beenden"
 
@@ -347,56 +403,64 @@ msgstr "Ein Netzwerk mit Brücke benötigt den Namen der Brücke."
 msgid "The network address (MAC) is invalid."
 msgstr "Die Netzwerkadresse (MAC) ist ungültig."
 
-#: linux/src/machine_page.rs:36
+#: linux/src/machine_page.rs:41
 msgid "Running"
 msgstr "Läuft"
 
-#: linux/src/machine_page.rs:37
+#: linux/src/machine_page.rs:42
 msgid "Paused"
 msgstr "Pausiert"
 
-#: linux/src/machine_page.rs:38
+#: linux/src/machine_page.rs:43
 msgid "Stopped"
 msgstr "Ausgeschaltet"
 
-#: linux/src/machine_page.rs:39 linux/src/system_check/texts.rs:290
+#: linux/src/machine_page.rs:44 linux/src/system_check/texts.rs:290
 #: linux/src/system_check/texts.rs:347
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
-#: linux/src/machine_page.rs:66
+#: linux/src/machine_page.rs:73
 msgid "Shut Down"
 msgstr "Herunterfahren"
 
-#: linux/src/machine_page.rs:70 linux/src/machine_page.rs:250
+#: linux/src/machine_page.rs:77 linux/src/machine_page.rs:283
 msgid "Pause"
 msgstr "Pausieren"
 
-#: linux/src/machine_page.rs:75
+#: linux/src/machine_page.rs:82
 msgid "_Settings"
 msgstr "_Einstellungen"
 
-#: linux/src/machine_page.rs:76
+#: linux/src/machine_page.rs:83
 msgid "S_napshots"
 msgstr "S_napshots"
 
-#: linux/src/machine_page.rs:79
+#: linux/src/machine_page.rs:85
+msgid "Install Guest _Tools"
+msgstr "Gast-_Tools installieren"
+
+#: linux/src/machine_page.rs:90
 msgid "_Force Off"
 msgstr "Sofort _ausschalten"
 
-#: linux/src/machine_page.rs:80
+#: linux/src/machine_page.rs:91
 msgid "_Delete…"
 msgstr "_Löschen …"
 
-#: linux/src/machine_page.rs:84
+#: linux/src/machine_page.rs:95
 msgid "Machine Menu"
 msgstr "Menü der Maschine"
 
-#: linux/src/machine_page.rs:92
+#: linux/src/machine_page.rs:103
 msgid "_Start"
 msgstr "_Starten"
 
-#: linux/src/machine_page.rs:221
+#: linux/src/machine_page.rs:125
+msgid "Close"
+msgstr "Schliessen"
+
+#: linux/src/machine_page.rs:254
 msgid ""
 "This virtual machine was made for another processor architecture and cannot "
 "run on this computer."
@@ -404,9 +468,13 @@ msgstr ""
 "Diese virtuelle Maschine wurde für eine andere Prozessorarchitektur erstellt "
 "und kann auf diesem Computer nicht laufen."
 
-#: linux/src/machine_page.rs:246
+#: linux/src/machine_page.rs:279
 msgid "Resume"
 msgstr "Fortsetzen"
+
+#: linux/src/machine_page.rs:328
+msgid "The guest tools are already running."
+msgstr "Die Gast-Tools laufen bereits."
 
 #: linux/src/new_machine.rs:79
 msgid "_Choose Installation Image…"
@@ -426,7 +494,7 @@ msgstr ""
 
 #. Page 2: the settings
 #: linux/src/new_machine.rs:99 linux/src/settings.rs:58
-#: linux/src/snapshots.rs:280
+#: linux/src/snapshots.rs:56
 msgid "Name"
 msgstr "Name"
 
@@ -490,7 +558,7 @@ msgstr "Speicher"
 msgid "_Create"
 msgstr "_Erstellen"
 
-#: linux/src/new_machine.rs:178 linux/src/settings.rs:241
+#: linux/src/new_machine.rs:178 linux/src/settings.rs:248
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -520,6 +588,60 @@ msgstr "Unbekannt"
 msgid "This image is for {arch} and cannot run on this computer."
 msgstr ""
 "Dieses Abbild ist für {arch} und kann auf diesem Computer nicht laufen."
+
+#: linux/src/guest_tools.rs:47
+msgid ""
+"In the virtual machine, open the CD “Hostel Tools” and start “virtio-win-"
+"guest-tools”."
+msgstr ""
+"Öffnen Sie in der virtuellen Maschine die CD «Hostel Tools» und starten Sie "
+"«virtio-win-guest-tools»."
+
+#: linux/src/guest_tools.rs:50
+#, rust-format
+msgid "Enter in a terminal of the virtual machine, then restart it: {command}"
+msgstr ""
+"In einem Terminal der virtuellen Maschine eingeben und sie danach neu "
+"starten: {command}"
+
+#: linux/src/guest_tools.rs:54
+msgid ""
+"Install the package “spice-vdagent” in the virtual machine, then restart it."
+msgstr ""
+"Installieren Sie in der virtuellen Maschine das Paket «spice-vdagent» und "
+"starten Sie sie danach neu."
+
+#: linux/src/guest_tools.rs:71
+msgid ""
+"The shared clipboard needs a small program in the virtual machine. Hostel "
+"inserts a CD with it."
+msgstr ""
+"Die gemeinsame Zwischenablage benötigt ein kleines Programm in der "
+"virtuellen Maschine. Hostel legt dafür eine CD ein."
+
+#: linux/src/guest_tools.rs:74
+msgid ""
+"The shared clipboard and the adjustment to the window size need a small "
+"program in the virtual machine."
+msgstr ""
+"Die gemeinsame Zwischenablage und die Anpassung an die Fenstergrösse "
+"benötigen ein kleines Programm in der virtuellen Maschine."
+
+#: linux/src/guest_tools.rs:77
+msgid "Install Guest Tools?"
+msgstr "Gast-Tools installieren?"
+
+#: linux/src/guest_tools.rs:79
+msgid "Do _Not Ask Again"
+msgstr "_Nicht mehr fragen"
+
+#: linux/src/guest_tools.rs:80
+msgid "_Later"
+msgstr "_Später"
+
+#: linux/src/guest_tools.rs:81
+msgid "_Install"
+msgstr "_Installieren"
 
 #: linux/src/settings.rs:95
 msgid "Can only grow; enlarge the partition in the guest afterwards"
@@ -610,8 +732,16 @@ msgid "Display and Integration"
 msgstr "Anzeige und Integration"
 
 #: linux/src/settings.rs:222
-msgid "Both need the SPICE agent (spice-vdagent) in the guest"
-msgstr "Beides benötigt den SPICE-Agenten (spice-vdagent) im Gast"
+msgid "The resolution and the clipboard need the guest tools (spice-vdagent)"
+msgstr "Auflösung und Zwischenablage benötigen die Gast-Tools (spice-vdagent)"
+
+#: linux/src/settings.rs:228
+msgid "Offer Guest Tools"
+msgstr "Gast-Tools anbieten"
+
+#: linux/src/settings.rs:229
+msgid "Asks when they are missing in the virtual machine"
+msgstr "Fragt nach, wenn sie in der virtuellen Maschine fehlen"
 
 #: linux/src/snapshots.rs:33
 msgid "While running"
@@ -626,19 +756,26 @@ msgstr "Ausgeschaltet"
 msgid "Snapshot {number}"
 msgstr "Snapshot {number}"
 
-#: linux/src/snapshots.rs:79 linux/src/snapshots.rs:290
+#: linux/src/snapshots.rs:66 linux/src/snapshots.rs:114
 msgid "Take Snapshot"
 msgstr "Snapshot aufnehmen"
 
-#: linux/src/snapshots.rs:101 linux/src/snapshots.rs:298
+#: linux/src/snapshots.rs:68
+msgid ""
+"A running virtual machine pauses for a moment while its memory is saved."
+msgstr ""
+"Eine laufende virtuelle Maschine hält kurz an, während ihr Arbeitsspeicher "
+"gesichert wird."
+
+#: linux/src/snapshots.rs:74 linux/src/snapshots.rs:136
 msgid "_Take Snapshot"
 msgstr "Snapshot _aufnehmen"
 
-#: linux/src/snapshots.rs:109
+#: linux/src/snapshots.rs:144
 msgid "No Snapshots"
 msgstr "Keine Snapshots"
 
-#: linux/src/snapshots.rs:111
+#: linux/src/snapshots.rs:146
 msgid ""
 "A snapshot keeps the virtual machine as it is now, even while it is running. "
 "You can return to it at any time, for example after a failed update."
@@ -647,11 +784,11 @@ msgstr ""
 "während sie läuft. Sie können jederzeit dorthin zurückkehren, zum Beispiel "
 "nach einem missglückten Update."
 
-#: linux/src/snapshots.rs:119
+#: linux/src/snapshots.rs:154
 msgid "Snapshots Not Available"
 msgstr "Snapshots nicht verfügbar"
 
-#: linux/src/snapshots.rs:121
+#: linux/src/snapshots.rs:156
 msgid ""
 "This virtual machine runs with the system service. Set “Run With” to Hostel "
 "in its settings to use snapshots."
@@ -659,47 +796,40 @@ msgstr ""
 "Diese virtuelle Maschine läuft mit dem Systemdienst. Stellen Sie in ihren "
 "Einstellungen «Ausführen mit» auf Hostel, um Snapshots zu verwenden."
 
-#: linux/src/snapshots.rs:156
+#: linux/src/snapshots.rs:191
 msgid "Snapshots"
 msgstr "Snapshots"
 
-#: linux/src/snapshots.rs:214
+#: linux/src/snapshots.rs:249
 msgid "Could Not Read the Snapshots"
 msgstr "Snapshots konnten nicht gelesen werden"
 
-#: linux/src/snapshots.rs:245
+#: linux/src/snapshots.rs:280
 msgid "The virtual machine continues from this snapshot"
 msgstr "Die virtuelle Maschine baut auf diesem Snapshot auf"
 
-#: linux/src/snapshots.rs:259
+#: linux/src/snapshots.rs:294
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: linux/src/snapshots.rs:260
+#: linux/src/snapshots.rs:295
 msgid "Delete"
 msgstr "Löschen"
 
-#: linux/src/snapshots.rs:292
-msgid ""
-"A running virtual machine pauses for a moment while its memory is saved."
-msgstr ""
-"Eine laufende virtuelle Maschine hält kurz an, während ihr Arbeitsspeicher "
-"gesichert wird."
-
-#: linux/src/snapshots.rs:313
+#: linux/src/snapshots.rs:320
 msgid "Taking snapshot…"
 msgstr "Snapshot wird aufgenommen …"
 
-#: linux/src/snapshots.rs:314
+#: linux/src/snapshots.rs:321
 msgid "Could Not Take the Snapshot"
 msgstr "Snapshot konnte nicht aufgenommen werden"
 
-#: linux/src/snapshots.rs:324
+#: linux/src/snapshots.rs:331
 #, rust-format
 msgid "Restore “{name}”?"
 msgstr "«{name}» wiederherstellen?"
 
-#: linux/src/snapshots.rs:328
+#: linux/src/snapshots.rs:335
 msgid ""
 "The virtual machine returns to this snapshot, including its settings. "
 "Everything that changed since the last snapshot is lost. Take a snapshot "
@@ -709,19 +839,19 @@ msgstr ""
 "Einstellungen. Alles, was sich seit dem letzten Snapshot geändert hat, geht "
 "verloren. Nehmen Sie zuerst einen Snapshot auf, um es zu behalten."
 
-#: linux/src/snapshots.rs:333
+#: linux/src/snapshots.rs:340
 msgid "_Restore"
 msgstr "_Wiederherstellen"
 
-#: linux/src/snapshots.rs:342
+#: linux/src/snapshots.rs:349
 msgid "Restoring snapshot…"
 msgstr "Snapshot wird wiederhergestellt …"
 
-#: linux/src/snapshots.rs:343
+#: linux/src/snapshots.rs:350
 msgid "Could Not Restore the Snapshot"
 msgstr "Snapshot konnte nicht wiederhergestellt werden"
 
-#: linux/src/snapshots.rs:362
+#: linux/src/snapshots.rs:369
 msgid ""
 "You can no longer return to this snapshot. The virtual machine and the other "
 "snapshots stay as they are."
@@ -729,19 +859,19 @@ msgstr ""
 "Sie können danach nicht mehr zu diesem Snapshot zurückkehren. Die virtuelle "
 "Maschine und die anderen Snapshots bleiben, wie sie sind."
 
-#: linux/src/snapshots.rs:376
+#: linux/src/snapshots.rs:383
 msgid "Deleting snapshot…"
 msgstr "Snapshot wird gelöscht …"
 
-#: linux/src/snapshots.rs:377
+#: linux/src/snapshots.rs:384
 msgid "Could Not Delete the Snapshot"
 msgstr "Snapshot konnte nicht gelöscht werden"
 
-#: linux/src/snapshots.rs:409
+#: linux/src/snapshots.rs:416
 msgid "Restored Without the Running State"
 msgstr "Ohne laufenden Zustand wiederhergestellt"
 
-#: linux/src/snapshots.rs:411
+#: linux/src/snapshots.rs:418
 #, rust-format
 msgid ""
 "The disks are restored, but the saved memory could not be loaded. Start the "
@@ -1181,6 +1311,9 @@ msgstr "Warnung"
 #: linux/src/system_check/texts.rs:350
 msgid "Problem"
 msgstr "Problem"
+
+#~ msgid "Both need the SPICE agent (spice-vdagent) in the guest"
+#~ msgstr "Beides benötigt den SPICE-Agenten (spice-vdagent) im Gast"
 
 #~ msgid ""
 #~ "Creating virtual machines follows in a later version. You can already "

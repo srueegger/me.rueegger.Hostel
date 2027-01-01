@@ -13,8 +13,10 @@ use gettextrs::gettext;
 use gtk::{gio, glib};
 
 use hostel_core::config::Resolution;
+use hostel_core::guest_tools::{self as tools, Offer};
 
 use crate::display::HostelDisplay;
+use crate::guest_tools::{self, Answer};
 use crate::machines::Machine;
 use crate::machines::runtime::{self, State};
 
@@ -28,6 +30,9 @@ pub enum Action {
     Resume,
     Settings,
     Snapshots,
+    InstallTools,
+    /// Never offer the guest tools again.
+    DeclineTools,
     Delete,
 }
 
@@ -47,6 +52,8 @@ pub struct MachinePage {
     stack: gtk::Stack,
     stopped: adw::StatusPage,
     display: HostelDisplay,
+    /// What to do in the guest to install its tools.
+    guide: adw::Banner,
     pause_button: gtk::Button,
     shutdown_button: gtk::Button,
     actions: gio::SimpleActionGroup,
@@ -74,6 +81,10 @@ impl MachinePage {
         let section = gio::Menu::new();
         section.append(Some(&gettext("_Settings")), Some("machine.settings"));
         section.append(Some(&gettext("S_napshots")), Some("machine.snapshots"));
+        section.append(
+            Some(&gettext("Install Guest _Tools")),
+            Some("machine.install-tools"),
+        );
         menu.append_section(None, &section);
         let section = gio::Menu::new();
         section.append(Some(&gettext("_Force Off")), Some("machine.force-off"));
@@ -109,6 +120,12 @@ impl MachinePage {
 
         let toolbar = adw::ToolbarView::new();
         toolbar.add_top_bar(&header);
+        let guide = adw::Banner::builder()
+            .use_markup(false)
+            .button_label(gettext("Close"))
+            .build();
+        guide.connect_button_clicked(|guide| guide.set_revealed(false));
+        toolbar.add_top_bar(&guide);
         toolbar.set_content(Some(&stack));
 
         let page = adw::NavigationPage::builder()
@@ -127,6 +144,7 @@ impl MachinePage {
             stack,
             stopped,
             display,
+            guide,
             pause_button,
             shutdown_button,
             actions,
@@ -148,6 +166,7 @@ impl MachinePage {
             ("settings", Action::Settings),
             ("snapshots", Action::Snapshots),
             ("force-off", Action::ForceOff),
+            ("install-tools", Action::InstallTools),
             ("delete", Action::Delete),
         ] {
             let entry = gio::SimpleAction::new(name, None);
@@ -191,6 +210,20 @@ impl MachinePage {
                         }
                     });
                 }
+            });
+        }
+
+        {
+            let weak = Rc::downgrade(&this);
+            let send = Rc::new(send);
+            let interval = Duration::from_secs(Offer::INTERVAL_SECONDS.into());
+            glib::timeout_add_local(interval, move || {
+                let Some(this) = weak.upgrade() else {
+                    return glib::ControlFlow::Break;
+                };
+                let send = send.clone();
+                this.check_tools(move |action| send(action));
+                glib::ControlFlow::Continue
             });
         }
 
@@ -263,6 +296,15 @@ impl MachinePage {
         {
             action.set_enabled(usable);
         }
+        if let Some(action) = self
+            .actions
+            .lookup_action("install-tools")
+            .and_downcast::<gio::SimpleAction>()
+        {
+            let machine = self.machine.borrow();
+            let config = machine.config.as_ref();
+            action.set_enabled(running && config.is_ok_and(guest_tools::available));
+        }
         // Settings and deleting need a stopped machine.
         for name in ["settings", "delete"] {
             if let Some(action) = self
@@ -277,6 +319,62 @@ impl MachinePage {
             start.set_sensitive(usable);
         }
         self.update_display();
+    }
+
+    /// Shows what to do in the guest, or that there is nothing to do.
+    pub fn show_tools_guide(&self, how: tools::Install) {
+        if self.display.is_agent_connected() {
+            self.guide
+                .set_title(&gettext("The guest tools are already running."));
+        } else {
+            self.guide.set_title(&guest_tools::guide(how));
+        }
+        self.guide.set_revealed(true);
+    }
+
+    /// Offers the guest tools when an installed system runs without them.
+    fn check_tools(self: &Rc<Self>, send: impl Fn(Action) + 'static) {
+        let id = self.id();
+        match self.state.get() {
+            Some(State::Running) if self.connected.get() => {}
+            Some(State::Stopped) => {
+                guest_tools::with_offer(&id, Offer::reset);
+                self.guide.set_revealed(false);
+                return;
+            }
+            _ => return,
+        }
+        if self.display.is_agent_connected() {
+            guest_tools::with_offer(&id, Offer::finish);
+            self.guide.set_revealed(false);
+            return;
+        }
+        let Ok(config) = self.machine.borrow().config.clone() else {
+            return;
+        };
+        if !tools::wanted(&config)
+            || !guest_tools::available(&config)
+            || guest_tools::with_offer(&id, |offer| offer.is_done())
+        {
+            return;
+        }
+        let this = self.clone();
+        glib::spawn_future_local(async move {
+            let from_disk = {
+                let config = config.clone();
+                gio::spawn_blocking(move || runtime::runs_from_disk(&config)).await
+            };
+            let missing = from_disk.unwrap_or(false) && !this.display.is_agent_connected();
+            let offer = guest_tools::with_offer(&id, |offer| offer.check(missing));
+            if let (true, Some(how)) = (offer, tools::install(&config)) {
+                guest_tools::popup(how, move |answer| match answer {
+                    Answer::Install => send(Action::InstallTools),
+                    Answer::Never => send(Action::DeclineTools),
+                    Answer::Later => {}
+                })
+                .present(Some(&this.page));
+            }
+        });
     }
 
     fn update_display(&self) {
@@ -306,5 +404,53 @@ impl MachinePage {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use hostel_core::config::{Architecture, MachineConfig, OsFamily, OsInfo};
+
+    use super::*;
+
+    #[test]
+    fn guest_tools_are_installed_in_running_machines() {
+        crate::test_support::run_ui_test(|| {
+            let mut config =
+                MachineConfig::new("m", "VM", "now", Architecture::host(), "52:54:00:00:00:01");
+            config.os = Some(OsInfo {
+                id: "http://debian.org/debian/13".into(),
+                name: "Debian 13".into(),
+                family: OsFamily::Linux,
+                extra: Default::default(),
+            });
+            let how = tools::install(&config).unwrap();
+            let machine = Machine {
+                id: "m".into(),
+                package: "/nonexistent/VM.hostel".into(),
+                config: Ok(config),
+            };
+            let sent = Rc::new(RefCell::new(0));
+            let page = MachinePage::new(machine, {
+                let sent = sent.clone();
+                move |_, action| {
+                    assert!(matches!(action, Action::InstallTools));
+                    *sent.borrow_mut() += 1;
+                }
+            });
+            let enabled = || page.actions.is_action_enabled("install-tools");
+            assert!(!enabled());
+            page.set_state(Some(State::Running));
+            assert!(enabled());
+            page.actions.activate_action("install-tools", None);
+            assert_eq!(*sent.borrow(), 1);
+
+            page.show_tools_guide(how);
+            assert!(page.guide.is_revealed());
+            assert!(page.guide.title().contains("apt install spice-vdagent"));
+            page.set_state(Some(State::Stopped));
+            page.check_tools(|_| panic!("nothing to offer"));
+            assert!(!page.guide.is_revealed());
+        });
     }
 }

@@ -258,6 +258,10 @@ pub struct SharedFolder {
     pub extra: Extra,
 }
 
+fn yes() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Integrations {
     pub clipboard: bool,
@@ -265,6 +269,9 @@ pub struct Integrations {
     /// The guest may use the microphone.
     #[serde(default)]
     pub microphone: bool,
+    /// Hostel offers the guest tools when they are missing.
+    #[serde(default = "yes")]
+    pub offer_tools: bool,
     #[serde(default)]
     pub shared_folders: Vec<SharedFolder>,
     #[serde(default)]
@@ -382,6 +389,7 @@ impl MachineConfig {
                 clipboard: true,
                 auto_resize: true,
                 microphone: false,
+                offer_tools: true,
                 shared_folders: Vec::new(),
                 usb_redirection: false,
                 extra: Extra::new(),

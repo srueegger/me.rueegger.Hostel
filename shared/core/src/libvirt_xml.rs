@@ -35,7 +35,7 @@ pub struct Environment {
     pub spice_socket: PathBuf,
 }
 
-fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
@@ -77,6 +77,25 @@ fn disk_bus(config: &MachineConfig) -> (&'static str, &'static str) {
     } else {
         ("virtio", "vd")
     }
+}
+
+/// The names of the disks in the domain.
+pub fn disk_devices(config: &MachineConfig) -> Vec<String> {
+    let (_, prefix) = disk_bus(config);
+    (0..config.disks.len())
+        .map(|index| device_name(prefix, index))
+        .collect()
+}
+
+/// The names of the installation media, behind disks on the same bus.
+pub fn media_devices(config: &MachineConfig) -> Vec<String> {
+    let offset = match disk_bus(config) {
+        ("sata", _) => config.disks.len(),
+        _ => 0,
+    };
+    (offset..offset + config.media.len())
+        .map(|index| device_name("sd", index))
+        .collect()
 }
 
 /// The XML for a snapshot of the running machine `config`: its memory goes
@@ -265,13 +284,8 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
     }
 
     // Installation media: SATA on x86 (q35), SCSI on Arm (virt has no AHCI).
-    let (media_bus, media_offset) = if arm {
-        ("scsi", 0)
-    } else if disk_bus == "sata" {
-        ("sata", config.disks.len())
-    } else {
-        ("sata", 0)
-    };
+    let media_bus = if arm { "scsi" } else { "sata" };
+    let media_devices = media_devices(config);
     for (index, media) in config.media.iter().enumerate() {
         let _ = writeln!(x, "    <disk type='file' device='cdrom'>");
         let _ = writeln!(x, "      <driver name='qemu' type='raw'/>");
@@ -279,7 +293,7 @@ pub fn domain_xml(config: &MachineConfig, env: &Environment) -> String {
         let _ = writeln!(
             x,
             "      <target dev='{}' bus='{media_bus}'/>",
-            device_name("sd", media_offset + index)
+            media_devices[index]
         );
         let _ = writeln!(x, "      <readonly/>");
         if let Some(order) = boot_index(config, &BootEntry::Media(media.id.clone())) {
@@ -464,6 +478,21 @@ mod tests {
         assert!(
             xml[disk..].find("<boot order='1'/>").unwrap() < xml[disk..].find("</disk>").unwrap()
         );
+    }
+
+    #[test]
+    fn device_names_are_those_of_the_domain() {
+        for family in [OsFamily::Linux, OsFamily::Windows] {
+            let mut config = linux();
+            config.os.as_mut().unwrap().family = family;
+            let xml = domain_xml(&config, &env());
+            let names = [disk_devices(&config), media_devices(&config)].concat();
+            assert_eq!(names.len(), 2);
+            assert_ne!(names[0], names[1]);
+            for name in names {
+                assert!(xml.contains(&format!("<target dev='{name}'")), "{name}");
+            }
+        }
     }
 
     #[test]

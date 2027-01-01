@@ -8,6 +8,7 @@ linux/src/window.rs
 linux/src/machine_list.rs
 linux/src/machine_page.rs
 linux/src/new_machine.rs
+linux/src/guest_tools.rs
 linux/src/settings.rs
 linux/src/snapshots.rs
 linux/src/system_check/mod.rs

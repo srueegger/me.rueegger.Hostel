@@ -230,6 +230,12 @@ impl HostelDisplay {
         self.imp().auto_resize_disabled.set(!auto_resize);
     }
 
+    /// Whether the guest tools (SPICE agent) run in the guest.
+    pub fn is_agent_connected(&self) -> bool {
+        let main = self.imp().main.borrow();
+        main.as_ref().is_some_and(|main| main.is_agent_connected())
+    }
+
     pub fn connect_disconnected<F: Fn(&Self) + 'static>(&self, f: F) -> glib::SignalHandlerId {
         self.connect_local("disconnected", false, move |values| {
             let display = values[0].get::<Self>().expect("signal emitter");

@@ -219,11 +219,18 @@ pub fn present(window: &HostelWindow, machine: Machine) {
     let integration = adw::PreferencesGroup::builder()
         .title(gettext("Display and Integration"))
         .description(gettext(
-            "Both need the SPICE agent (spice-vdagent) in the guest",
+            "The resolution and the clipboard need the guest tools (spice-vdagent)",
         ))
         .build();
     integration.add(&auto_resize);
     integration.add(&clipboard);
+    let offer_tools = adw::SwitchRow::builder()
+        .title(gettext("Offer Guest Tools"))
+        .subtitle(gettext("Asks when they are missing in the virtual machine"))
+        .active(config.integrations.offer_tools)
+        .visible(crate::guest_tools::available(&config))
+        .build();
+    integration.add(&offer_tools);
 
     let page = adw::PreferencesPage::new();
     for group in [
@@ -303,6 +310,7 @@ pub fn present(window: &HostelWindow, machine: Machine) {
         };
         changed.integrations.auto_resize = auto_resize.is_active();
         changed.display.resolution = Resolution::Auto;
+        changed.integrations.offer_tools = offer_tools.is_active();
         changed.integrations.microphone = microphone.is_active();
         changed.integrations.clipboard = clipboard.is_active();
 

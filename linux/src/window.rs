@@ -10,6 +10,8 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
+use hostel_core::guest_tools;
+
 use crate::application::HostelApplication;
 use crate::config::APP_ID;
 use crate::machine_page::{Action, MachinePage};
@@ -305,6 +307,14 @@ impl HostelWindow {
                 crate::snapshots::present(self, machine);
                 return;
             }
+            Action::InstallTools => {
+                self.install_tools(machine);
+                return;
+            }
+            Action::DeclineTools => {
+                self.decline_tools(machine);
+                return;
+            }
             Action::Delete => {
                 self.confirm_delete(machine);
                 return;
@@ -326,7 +336,11 @@ impl HostelWindow {
                     Action::ForceOff => runtime::force_off(&config),
                     Action::Pause => runtime::pause(&config),
                     Action::Resume => runtime::resume(&config),
-                    Action::Settings | Action::Snapshots | Action::Delete => Ok(()),
+                    Action::Settings
+                    | Action::Snapshots
+                    | Action::InstallTools
+                    | Action::DeclineTools
+                    | Action::Delete => Ok(()),
                 })
                 .await
                 .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
@@ -334,6 +348,62 @@ impl HostelWindow {
                     window.show_action_error(action, &name, &message);
                 }
                 window.refresh_states();
+            }
+        ));
+    }
+
+    /// Inserts the CD if the guest needs one and shows what to do next.
+    fn install_tools(&self, machine: Machine) {
+        let Ok(config) = machine.config.clone() else {
+            return;
+        };
+        let Some(how) = guest_tools::install(&config) else {
+            return;
+        };
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let package = machine.package.clone();
+                let result = gio::spawn_blocking(move || match how {
+                    guest_tools::Install::Cd => {
+                        let image = crate::guest_tools::windows_cd();
+                        runtime::insert_tools_cd(&config, &package, &image)
+                    }
+                    guest_tools::Install::Package(_) => Ok(()),
+                })
+                .await
+                .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
+                if let Err(message) = result {
+                    window.show_action_error(Action::InstallTools, &machine.name(), &message);
+                    return;
+                }
+                let page = window.imp().page.borrow().clone();
+                if let Some(page) = page.filter(|page| page.id() == machine.id) {
+                    page.show_tools_guide(how);
+                }
+            }
+        ));
+    }
+
+    /// Remembers in the machine's settings not to offer the tools again.
+    fn decline_tools(&self, machine: Machine) {
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let result = gio::spawn_blocking(move || {
+                    let mut config =
+                        hostel_core::config::load(&machine.package).map_err(|e| e.to_string())?;
+                    config.integrations.offer_tools = false;
+                    machines::save(&machine, &config)
+                })
+                .await
+                .unwrap_or_else(|_| Err(gettext("The operation failed unexpectedly.")));
+                match result {
+                    Ok(()) => window.reload_machines(),
+                    Err(message) => window.toast(&message),
+                }
             }
         ));
     }
@@ -348,7 +418,10 @@ impl HostelWindow {
             Action::ForceOff => fill(gettext("Could Not Switch Off “{name}”"), &[("name", name)]),
             Action::Pause => fill(gettext("Could Not Pause “{name}”"), &[("name", name)]),
             Action::Resume => fill(gettext("Could Not Resume “{name}”"), &[("name", name)]),
-            Action::Settings | Action::Snapshots | Action::Delete => name.to_string(),
+            Action::InstallTools => gettext("Could Not Insert the CD With the Guest Tools"),
+            Action::Settings | Action::Snapshots | Action::DeclineTools | Action::Delete => {
+                name.to_string()
+            }
         };
         let body = format!(
             "{}\n\n{}",

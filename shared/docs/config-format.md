@@ -44,6 +44,7 @@ das Format (D13).
   "integrations": {
     "clipboard": true,
     "microphone": false,
+    "offer_tools": true,
     "auto_resize": true,
     "shared_folders": [],
     "usb_redirection": false
