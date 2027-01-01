@@ -29,7 +29,7 @@ jobs:
   test:
     name: Tests
     runs-on: ubuntu-24.04
-    # Same distribution as the Multipass dev VM (hostel-dev, GNOME 51)
+    # Same distribution as the development machine (GNOME 51)
     container: ubuntu:26.10
     steps:
       - name: Install build dependencies
@@ -54,7 +54,7 @@ jobs:
 
       # Unit tests, UI tests under Xvfb, formatting, lints, core dependency
       # check, Meson tests, metainfo, version and translation checks: the
-      # same script as scripts/vm-test.sh runs locally.
+      # same script as scripts/test.sh runs locally.
       - name: Test suite
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"

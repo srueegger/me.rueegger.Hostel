@@ -44,3 +44,6 @@ linux/po/hostel.pot
 
 # Python
 __pycache__/
+
+# Screenshots from scripts/run.sh
+/screenshots/run.png

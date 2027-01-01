@@ -10,9 +10,8 @@ Hostel is a native app on two platforms:
 - **macOS (Apple Silicon):** Swift and SwiftUI, with Apple's Virtualization
   framework (planned)
 
-> **Status: early preview (51.alpha).** The Linux app has its system check
-> and a working prototype of its own VM display; creating and running
-> virtual machines follows. See [docs/PLAN.md](docs/PLAN.md)
+> **Status: early preview (51.alpha).** The Linux app creates, configures
+> and runs virtual machines; snapshots, export and guest integration follow. See [docs/PLAN.md](docs/PLAN.md)
 > and the [feature matrix](shared/FEATURES.md).
 
 ## Features
@@ -48,8 +47,9 @@ meson compile -C build
 ```
 
 Requirements: GTK ≥ 4.24, libadwaita ≥ 1.10, libvirt ≥ 6.0, Rust (Edition
-2024). On a Mac the Linux app is built in a Multipass VM through the scripts
-in `scripts/`; see [CLAUDE.md](CLAUDE.md) for the development setup.
+2024). `scripts/build.sh`, `scripts/test.sh` and `scripts/flatpak.sh` wrap the
+build, the test suite and the Flatpak; see [CLAUDE.md](CLAUDE.md) for the
+development setup, also on a Mac.
 
 ## Repository layout
 

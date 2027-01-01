@@ -21,7 +21,7 @@ Hostel ist kein eigener Hypervisor.
 | D3 | Konventionen | Wo sich Cargo und Boot Mate unterscheiden, gilt **die Variante von Cargo** (siehe Abschnitt 2). |
 | D4 | Commits | Englisch, Conventional Commits (`feat(linux): …`, `fix(macos): …`), ohne jeden Hinweis auf KI |
 | D5 | Versionen | GNOME-Schema. Erste Release **51.0**, Bugfixes 51.1, 51.2, Vorabversionen 51.alpha, 51.beta, 51.rc. Linux und macOS tragen dieselbe Nummer. |
-| D6 | Linux-Tests | UI, Build und Systemcheck laufen in der Multipass-VM auf dem Mac. Echte Gast-VMs (mit KVM) laufen auf einem eigenen Linux-Rechner, den Samuel gerade einrichtet. Ab Phase 4 kommen dafür Skripte nach dem Muster `scripts/vm-*.sh`. |
+| D6 | Linux-Tests | UI, Build und Systemcheck laufen in der Multipass-VM auf dem Mac. Echte Gast-VMs (mit KVM) laufen auf einem eigenen Linux-Rechner, den Samuel gerade einrichtet. Ab Phase 4 kommen dafür Skripte nach dem Muster `scripts/vm-*.sh`. **Nachtrag 2027-01-01:** Entwickelt und getestet wird jetzt direkt auf einem Linux-Rechner mit GNOME 51 und KVM (`scripts/build.sh`, `test.sh`, `run.sh`, `flatpak.sh`); die Linux-Version hat Vorrang, Phase 5 (macOS) ruht so lange. |
 | D7 | macOS-Backend | Virtualization.framework, mit Fokus auf Apple Silicon |
 | D9 | macOS-Mindestversion | **macOS 27**, nur Apple Silicon (arm64). Keine `#available`-Weichen für ältere Systeme. |
 | D10 | Konfigurationsformat | **Ein** versioniertes JSON-Format (`config.json` pro VM) ist auf beiden Plattformen die einzige Quelle. Daraus erzeugt Hostel die native Konfiguration: libvirt-Domain-XML auf Linux, `VZVirtualMachineConfiguration` auf macOS. |
@@ -56,7 +56,7 @@ und hat bereits einen toolkit-freien Rust-Kern mit nativer macOS-App.
 **Flatpak**
 - YAML-Manifest `me.rueegger.Hostel.yml`, `runtime-version: '51'`, `org.freedesktop.Sdk.Extension.rust-stable`
 - Es wird offline gebaut (`CARGO_NET_OFFLINE`). Ein committetes `cargo-sources.json`
-  wird mit `flatpak-cargo-generator.py` erzeugt (`scripts/vm-sources.sh`).
+  wird mit `flatpak-cargo-generator.py` erzeugt (`scripts/sources.sh`).
 - `skip:` hält Build-Ausgaben und `macos/` aus der Quellkopie heraus.
 
 **CI und Veröffentlichung** (`.github/workflows/flatpak.yml`, aus Cargo übernommen)

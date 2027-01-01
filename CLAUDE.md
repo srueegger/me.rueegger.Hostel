@@ -1,48 +1,50 @@
 # Development Notes for Claude Code
 
-Plan, decisions (D1–D13) and phases: [docs/PLAN.md](docs/PLAN.md). Feature
+Plan, decisions (D1–D18) and phases: [docs/PLAN.md](docs/PLAN.md). Feature
 matrix (keep it current with every feature change): [shared/FEATURES.md](shared/FEATURES.md).
 
 ## Environment
-- Development host: macOS (Apple Silicon)
-- **The GNOME app is not built on the host.** Linux builds run in the
-  Multipass VM `hostel-dev` (Ubuntu 26.10, GNOME 51: GTK 4.24, libadwaita
-  1.10, libvirt 12) through `scripts/vm-*.sh`. Rust comes from rustup in the
-  VM (`scripts/vm-update.sh` updates it).
-- The VM has **no KVM** (no nested virtualization through Multipass on Apple
-  Silicon). Builds, unit/UI tests and the system check work there; real
-  guests run on the KVM test machine below.
-
-### KVM test machine
-- `compresso@minix1` (Minix, i5-12600H, 14 GB, Ubuntu 26.04, GNOME on
-  Wayland), reached by SSH key; override with `HOSTEL_KVM_HOST`.
-- **No sudo** (it asks for a password): everything runs as user Flatpaks.
-  `org.flatpak.Builder`, `org.gnome.Sdk//51` and the rust-stable extension
-  are user installations there. Ubuntu's own GTK (4.22) is too old to build
-  Hostel directly.
-- `scripts/kvm-flatpak.sh` syncs the tree (`kvm-sync.sh`) and builds and
-  installs the x86_64 Flatpak there; `scripts/kvm-prototype.sh <iso>` starts
-  the display prototype on its desktop (ISOs in `~/Downloads`, e.g.
-  `Fedora-Workstation-Live-45-1.4.x86_64.iso`). Samuel looks at the screen;
-  screenshots from outside are not possible under Wayland.
-- `flatpak run me.rueegger.Hostel --check` prints the system check over SSH.
-- The repo is mounted at `/home/ubuntu/hostel`. Build dirs stay in the VM's
-  own home (`~/build`, `~/build-run`, `~/flatpak`); `sed -i` fails on the mount.
-- The VM has no graphical session: `scripts/vm-run.sh [seconds] [locale]`
-  installs the debug build into `~/hostel-prefix`, starts it under Xvfb and
-  writes `screenshots/vm-run.png`.
-- The core (`shared/core`) also builds and tests on the Mac:
-  `PATH="/opt/homebrew/opt/rustup/bin:$PATH" cargo test -p hostel-core`
+Development happens directly on a Linux machine with GNOME 51 and KVM
+(Ubuntu 26.10: GTK 4.24, libadwaita 1.10, libvirt 12); the focus is the Linux
+version. Build output goes to `build/` in the repository, Flatpak build state
+to `~/.cache/hostel-flatpak` (override: `HOSTEL_FLATPAK_DIR`).
 
 ```bash
-scripts/vm-setup.sh          # one-time: create the VM, mount the repo, install the toolchain
-scripts/vm-build.sh          # meson compile (debug); release: scripts/vm-build.sh release
-scripts/vm-test.sh           # the full test suite (scripts/ci-test.sh), as in CI
-scripts/vm-run.sh            # run under Xvfb and take a screenshot
-scripts/vm-sources.sh        # regenerate cargo-sources.json after every Cargo.lock change
-scripts/vm-flatpak.sh        # local flatpak-builder test build (aarch64)
-scripts/vm-enter.sh          # shell inside the VM
+scripts/build.sh             # meson compile (debug); release: scripts/build.sh release
+scripts/test.sh              # the full test suite (scripts/ci-test.sh), as in CI
+scripts/run.sh               # start the debug build on the desktop
+scripts/run.sh --screenshot 6 de_CH.UTF-8   # under Xvfb, writes screenshots/run.png
+scripts/sources.sh           # regenerate cargo-sources.json after every Cargo.lock change
+scripts/flatpak.sh           # build and install the Flatpak (user, branch "devel")
 ```
+
+- Packages: the apt list of the `test` job in `.github/workflows/flatpak.yml`
+  plus `flatpak-builder`, `imagemagick`, `python3-aiohttp`, `python3-tomlkit`
+  and, for bridged networking, `libvirt-daemon-system`. Rust comes from
+  rustup (`rustup update stable`). The GNOME SDK and the Rust extension are
+  user Flatpaks (see `scripts/flatpak.sh`).
+- **Test guests with the Flatpak**, not with `scripts/run.sh`: the debug build
+  uses the QEMU, libvirt and firmware of the machine, users get the bundled ones.
+  Users need no packages on their system, only KVM.
+- `flatpak run --branch=devel me.rueegger.Hostel --check` prints the system check.
+- Headless runs go through `scripts/private-session.sh <command>` (own D-Bus
+  and `XDG_RUNTIME_DIR`), never plain `dbus-run-session`: a second document
+  portal would unmount `/run/user/<uid>/doc` of the desktop, and no Flatpak
+  starts any more.
+
+### Second test machine
+`compresso@minix1` (Ubuntu 26.04, GNOME on Wayland, no sudo, no system
+libvirt), reached by SSH key; override with `HOSTEL_KVM_HOST`. Good for a
+check on a machine without development packages before a release:
+`scripts/kvm-flatpak.sh` syncs, builds and installs there,
+`scripts/kvm-prototype.sh <iso>` starts the display prototype on its desktop.
+
+### On a Mac
+The GNOME app is not built on macOS. `scripts/vm-*.sh` do the same as the
+scripts above in the Multipass VM `hostel-dev` (Ubuntu 26.10, no KVM; the
+repo is mounted at `/home/ubuntu/hostel`, where `sed -i` fails). The core
+builds on the Mac itself:
+`PATH="/opt/homebrew/opt/rustup/bin:$PATH" cargo test -p hostel-core`.
 
 ## App Identity
 - App ID: `me.rueegger.Hostel` (capital H, decided; appstreamcli --pedantic
@@ -70,8 +72,8 @@ scripts/vm-enter.sh          # shell inside the VM
 - `scripts/ci-test.sh <builddir>` is the whole suite: version consistency,
   release script, `cargo fmt --check`, `cargo clippy -D warnings`, unit and
   UI tests under Xvfb, core dependency check, Meson tests (desktop file,
-  schema, metainfo) and translation completeness. `scripts/vm-test.sh` runs it
-  in the VM, the workflow's `test` job in `ubuntu:26.10`.
+  schema, metainfo) and translation completeness. `scripts/test.sh` runs it
+  locally, the workflow's `test` job in `ubuntu:26.10`.
 - UI tests use `crate::test_support::run_ui_test`: GTK test thread, memory
   GSettings backend, schema compiled by `build.rs`. They skip without a
   display, except when `HOSTEL_REQUIRE_UI_TESTS` is set (scripts and CI set it).
@@ -110,13 +112,13 @@ scripts/vm-enter.sh          # shell inside the VM
 - English source, German (`linux/po/de.po`) always complete, Swiss spelling
   (ss, no ß), formal "Sie", quotes «…».
 - Placeholders are named (`{module}`), filled with `texts::fill`.
-- After changing texts: `meson compile -C ~/build hostel-update-po` in the VM,
-  translate, then `scripts/check-translations.sh ~/build`.
+- After changing texts: `meson compile -C build hostel-update-po`,
+  translate, then `scripts/check-translations.sh build`.
 
 ## Versioning
 - GNOME scheme: `MAJOR.MINOR` (51.0, 51.1), pre-releases `51.alpha`,
   `51.beta`, `51.rc`. **The file `VERSION` is the only source.**
-- Bump with `scripts/release.sh X.Y "changelog"` (Python, runs on the Mac):
+- Bump with `scripts/release.sh X.Y "changelog"` (Python):
   VERSION, Cargo.toml/Cargo.lock (SemVer 51.0.0 / 51.0.0-beta), po headers,
   metainfo release (`type="development"` for pre-releases), later
   `macos/project.yml`. `scripts/check-version.sh` verifies them in CI.
@@ -131,7 +133,7 @@ scripts/vm-enter.sh          # shell inside the VM
   never `--device=all` or `--filesystem=host` (Flathub later).
 - All sources pinned with sha256, the build is offline (`cargo-sources.json`).
 - **No blanket `cargo update`**; update crates one by one and run
-  `scripts/vm-sources.sh` afterwards.
+  `scripts/sources.sh` afterwards.
 
 ## Distribution
 - Flatpak repository `https://flatpak.rueegger.dev` (shared with Cargo and

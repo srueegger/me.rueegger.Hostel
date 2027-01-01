@@ -104,9 +104,9 @@ MPL-2.0.
 ## Ausprobieren
 
 ```bash
-scripts/kvm-flatpak.sh                                            # bauen und installieren auf dem KVM-Rechner
-scripts/kvm-prototype.sh Fedora-Workstation-Live-45-1.4.x86_64.iso
+scripts/flatpak.sh   # bauen und installieren (Branch «devel»)
+flatpak run --branch=devel --filesystem=xdg-download:ro me.rueegger.Hostel --prototype-vm ~/Downloads/<iso>
 ```
 
-Auf dem Rechner selbst: `flatpak run --filesystem=xdg-download:ro
-me.rueegger.Hostel --prototype-vm ~/Downloads/<iso>`.
+Auf dem zweiten Testrechner: `scripts/kvm-flatpak.sh` und
+`scripts/kvm-prototype.sh <iso>`.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# The test suite, shared by scripts/vm-test.sh and the GitHub workflow.
+# The test suite, shared by scripts/test.sh, scripts/vm-test.sh
+# and the GitHub workflow.
 # Usage: scripts/ci-test.sh <meson build dir>
 set -euo pipefail
 
@@ -27,7 +28,7 @@ echo "== Lints"
 cargo clippy --workspace --all-targets --locked -- -D warnings
 
 echo "== Unit and UI tests"
-dbus-run-session -- xvfb-run -a cargo test --workspace --locked
+scripts/private-session.sh xvfb-run -a cargo test --workspace --locked
 
 echo "== Domain XML is valid for libvirt"
 for example in shared/schema/examples/*.json; do
